@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMGT Pro - My licence</title>
+<meta name="description" content="Check your DMGT Pro licence, days left and version, download the latest panel, renew, and tell us what to improve.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314161c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' fill='%23e8b63e' text-anchor='middle'%3EDM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+  /* Same system as the landing and order pages: graphite + gold, Geist, pills for buttons/chips, 20px cards, 12px inputs/tiles. */
+  :root {
+    --bg: #0b0c0f; --panel: #13151a; --panel2: #181b21; --line: rgba(255,255,255,.07); --line2: rgba(255,255,255,.13);
+    --text: #eceef3; --dim: #9aa0ae; --mute: #6d7382; --gold: #e8b63e; --gold2: #f4cf72; --ink: #17140c;
+    --ok: #3ccf8e; --bad: #ff7a85; --berry: #c7363f; --cream: #f3ecdc;
+    --ease: cubic-bezier(.16, 1, .3, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; line-height: 1.5; min-height: 100dvh; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(1000px 480px at 80% -200px, rgba(232,182,62,.12), transparent 70%); }
+  .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  i.ph, i.ph-bold, i.ph-fill { line-height: 1; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+  [hidden] { display: none !important; }
+  a { color: inherit; }
+
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
+  .logo b { font-weight: 800; font-size: 21px; letter-spacing: .4px; color: var(--gold); }
+  .logo span { font-weight: 600; font-size: 11px; letter-spacing: 4px; }
+  .who { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--dim); }
+  .who b { color: var(--text); font-weight: 500; max-width: 26ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 99px;
+         border: 0; cursor: pointer; font: 700 15px "Geist", sans-serif; text-decoration: none; white-space: nowrap;
+         transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s, border-color .2s, color .2s, opacity .2s; }
+  .btn i { font-size: 17px; }
+  .btn:active { transform: scale(.97); }
+  .btn.sm { height: 38px; padding: 0 15px; font-size: 13.5px; }
+  .btn-gold { color: var(--ink); background: linear-gradient(180deg, var(--gold2), var(--gold) 55%, #d9a22c);
+              box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(120,80,10,.35), 0 12px 30px -12px rgba(232,182,62,.55); }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(120,80,10,.35), 0 18px 40px -12px rgba(232,182,62,.75); }
+  .btn-ghost { background: rgba(255,255,255,.02); color: var(--text); border: 1px solid var(--line2); }
+  .btn-ghost:hover { border-color: rgba(232,182,62,.6); color: var(--gold2); }
+  .btn-quiet { background: transparent; color: var(--dim); height: 38px; padding: 0 12px; font-weight: 600; font-size: 13.5px; }
+  .btn-quiet:hover { color: var(--text); }
+  .btn[disabled] { opacity: .55; pointer-events: none; }
+  .btn .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; display: none; }
+  .btn.busy .spin { display: inline-block; } .btn.busy i { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .card { border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, var(--panel2), var(--panel)); }
+  .kicker { font: 600 12.5px "Geist Mono", monospace; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); }
+  h1 { font-size: clamp(34px, 4.6vw, 52px); line-height: 1.04; letter-spacing: -1.8px; font-weight: 700; margin: 14px 0 14px; max-width: 14ch; }
+  h1 b { color: var(--gold); font-weight: 700; }
+  h2 { font-size: 24px; letter-spacing: -.6px; }
+  .lead { color: var(--dim); font-size: 17px; max-width: 44ch; }
+
+  /* ---------- sign in ---------- */
+  .gate { display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: center; padding: 56px 0 80px; min-height: calc(100dvh - 72px - 80px); }
+  .perks { display: grid; gap: 14px; margin-top: 30px; }
+  .perks div { display: flex; gap: 12px; align-items: flex-start; color: #c9cdd6; font-size: 15px; }
+  .perks i { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--line2); color: var(--gold); font-size: 17px; background: #0f1115; }
+  .perks b { display: block; color: var(--text); font-weight: 600; }
+  .perks span { color: var(--dim); font-size: 14px; }
+  .signin { padding: 30px; }
+  .signin h2 { margin-bottom: 6px; } .signin p.sub { color: var(--dim); font-size: 14.5px; margin-bottom: 22px; }
+  label.lbl { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 7px; color: #c9cdd6; }
+  input[type=email], input.txt, textarea, select { width: 100%; height: 50px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line2); background: #0c0d11; color: var(--text);
+         font: 500 16px "Geist", sans-serif; transition: border-color .2s, box-shadow .2s; }
+  textarea { height: 104px; padding: 13px 16px; resize: vertical; line-height: 1.5; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--dim) 50%), linear-gradient(135deg, var(--dim) 50%, transparent 50%);
+           background-position: calc(100% - 20px) 22px, calc(100% - 15px) 22px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: rgba(232,182,62,.7); box-shadow: 0 0 0 4px rgba(232,182,62,.12); }
+  .otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .otp input { height: 58px; padding: 0; text-align: center; border-radius: 12px; border: 1px solid var(--line2); background: #0c0d11; color: var(--gold2);
+               font: 700 24px "Geist Mono", monospace; transition: border-color .2s, box-shadow .2s, transform .2s var(--ease); }
+  .otp input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(232,182,62,.12); }
+  .otp.shake { animation: shake .4s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  .signin .btn { width: 100%; margin-top: 16px; height: 52px; }
+  .msg { font-size: 13.5px; margin-top: 12px; min-height: 20px; color: var(--dim); }
+  .msg.no { color: var(--bad); } .msg.ok { color: var(--ok); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: 13.5px; color: var(--dim); }
+  .link { background: none; border: 0; color: var(--gold2); font: 600 13.5px "Geist", sans-serif; cursor: pointer; padding: 4px 0; }
+  .link[disabled] { color: var(--mute); cursor: default; }
+  .sentto { font-size: 14.5px; color: var(--dim); margin-bottom: 16px; } .sentto b { color: var(--text); }
+
+  /* ---------- signed in ---------- */
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; padding: 34px 0 22px; }
+  .top h1 { font-size: clamp(30px, 4vw, 42px); margin: 8px 0 0; max-width: none; }
+  .seg { display: inline-grid; grid-auto-flow: column; padding: 4px; gap: 4px; background: #0c0d11; border: 1px solid var(--line); border-radius: 99px; }
+  .seg button { height: 40px; padding: 0 18px; border: 0; border-radius: 99px; background: transparent; color: var(--dim); font: 600 14px "Geist", sans-serif; cursor: pointer;
+                display: inline-flex; align-items: center; gap: 8px; transition: background .2s, color .2s; }
+  .seg button i { font-size: 16px; }
+  .seg button:hover { color: var(--text); }
+  .seg button[aria-selected="true"] { background: #262a33; color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 6px 16px rgba(0,0,0,.35); }
+  .seg .count { font: 600 11.5px "Geist Mono", monospace; padding: 1px 7px; border-radius: 99px; background: rgba(255,255,255,.08); color: var(--dim); }
+
+  .xmas { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; padding: 13px 18px 13px 26px; margin-bottom: 18px; border-radius: 16px; background: var(--cream); color: #2a1f12;
+          position: relative; overflow: hidden; font-size: 14.5px; }
+  .xmas::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 9px; background: repeating-linear-gradient(135deg, var(--berry) 0 7px, var(--cream) 7px 13px); }
+  .xmas i { font-size: 20px; color: var(--berry); } .xmas b { font-weight: 700; }
+  .xmas code { font: 800 14px "Geist Mono", monospace; letter-spacing: 1px; padding: 2px 8px; border-radius: 6px; border: 1.5px dashed #b9ab8a; }
+
+  .lics { display: grid; gap: 14px; }
+  .lic { padding: 24px; display: grid; grid-template-columns: 132px 1fr auto; gap: 24px; align-items: center; position: relative; overflow: hidden;
+         animation: rise .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  .lic.expired, .lic.disabled { border-color: rgba(255,122,133,.25); }
+  .ring { width: 132px; height: 132px; position: relative; display: grid; place-items: center; }
+  .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 8; }
+  .ring .bg { stroke: rgba(255,255,255,.06); }
+  .ring .fg { stroke: var(--gold); stroke-linecap: round; transition: stroke-dashoffset 1.2s var(--ease); }
+  .ring.low .fg { stroke: var(--bad); } .ring.mid .fg { stroke: var(--gold2); }
+  .ring .mid-txt { text-align: center; }
+  .ring b { display: block; font: 700 34px "Geist Mono", monospace; letter-spacing: -1.5px; line-height: 1; }
+  .ring span { font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; }
+  .ring .inf { font-size: 40px; color: var(--gold); }
+  .lic .hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ed { height: 26px; padding: 0 11px; border-radius: 99px; display: inline-flex; align-items: center; font: 800 12.5px "Geist", sans-serif; letter-spacing: .8px; background: #262a33; }
+  .ed.pro { background: var(--gold); color: var(--ink); }
+  .st { height: 26px; padding: 0 11px; border-radius: 99px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; border: 1px solid; }
+  .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .st.active { color: var(--ok); border-color: rgba(60,207,142,.35); } .st.soon { color: var(--gold2); border-color: rgba(232,182,62,.4); }
+  .st.expired, .st.disabled { color: var(--bad); border-color: rgba(255,122,133,.35); }
+  .keyline { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .keyline code { font: 600 17px "Geist Mono", monospace; letter-spacing: .5px; color: var(--gold2); }
+  .icon-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line2); background: transparent; color: var(--dim); cursor: pointer; display: grid; place-items: center;
+              font-size: 16px; transition: color .2s, border-color .2s, transform .2s var(--ease); }
+  .icon-btn:hover { color: var(--gold2); border-color: rgba(232,182,62,.5); } .icon-btn:active { transform: scale(.92); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 13.5px; color: var(--dim); }
+  .facts span { display: inline-flex; align-items: center; gap: 6px; } .facts i { font-size: 15px; } .facts b { color: var(--text); font-weight: 500; }
+  .facts .upd { color: var(--gold2); }
+  .acts { display: flex; flex-direction: column; gap: 8px; min-width: 200px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--mute); font-weight: 600; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  td { padding: 14px 18px; border-bottom: 1px solid var(--line); color: #c9cdd6; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  td.m { font-family: "Geist Mono", monospace; font-size: 13px; }
+  .pill { display: inline-flex; height: 24px; align-items: center; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.06); }
+  .pill.ok { color: var(--ok); background: rgba(60,207,142,.1); } .pill.no { color: var(--bad); background: rgba(255,122,133,.1); }
+  .tablewrap { overflow-x: auto; }
+
+  .empty { padding: 40px 28px; text-align: center; color: var(--dim); }
+  .empty i { font-size: 34px; color: var(--gold); display: block; margin-bottom: 10px; }
+  .empty b { display: block; color: var(--text); font-size: 17px; margin-bottom: 4px; }
+
+  /* ---------- feedback ---------- */
+  .fb { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0; overflow: hidden; }
+  .fb .side { padding: 32px; border-right: 1px solid var(--line); background: radial-gradient(500px 300px at 0% 0%, rgba(232,182,62,.08), transparent 70%); }
+  .fb .side h2 { font-size: 28px; letter-spacing: -.8px; line-height: 1.1; margin: 10px 0 10px; }
+  .fb .side p { color: var(--dim); font-size: 15px; }
+  .fb .side ul { list-style: none; display: grid; gap: 10px; margin-top: 22px; font-size: 14px; color: #c9cdd6; }
+  .fb .side li { display: flex; gap: 10px; } .fb .side li i { color: var(--gold); font-size: 16px; margin-top: 3px; }
+  .fb form { padding: 32px; display: grid; gap: 22px; }
+  .stars { display: inline-flex; gap: 4px; }
+  .stars button { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 32px; color: #3a3e48; transition: transform .25s var(--spring), color .15s; display: grid; place-items: center; }
+  .stars button.on { color: var(--gold); }
+  .stars button:hover { transform: scale(1.18) rotate(-6deg); }
+  .stars button.pop { animation: pop .45s var(--spring); }
+  @keyframes pop { 40% { transform: scale(1.35) rotate(8deg); } }
+  .rate-txt { font-size: 13.5px; color: var(--dim); margin-left: 8px; min-width: 9ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button { height: 36px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line2); background: transparent; color: var(--dim); cursor: pointer;
+                  font: 600 13.5px "Geist", sans-serif; display: inline-flex; align-items: center; gap: 6px; transition: color .2s, border-color .2s, background .2s, transform .2s var(--ease); }
+  .chips button i { font-size: 14px; display: none; }
+  .chips button:hover { color: var(--text); border-color: rgba(255,255,255,.25); }
+  .chips button:active { transform: scale(.95); }
+  .chips button[aria-pressed="true"] { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+  .chips button[aria-pressed="true"] i { display: inline; }
+  .hint { font-size: 12.5px; color: var(--mute); margin-top: 6px; display: flex; justify-content: space-between; }
+  .thanks { padding: 60px 32px; text-align: center; display: grid; place-items: center; gap: 10px; }
+  .thanks .badge { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: rgba(60,207,142,.12); color: var(--ok); font-size: 32px; animation: pop .6s var(--spring); }
+  .thanks h2 { font-size: 26px; } .thanks p { color: var(--dim); max-width: 40ch; }
+  .askey { font-size: 13.5px; color: var(--dim); padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--line2); }
+  .askey b { color: var(--gold2); font-family: "Geist Mono", monospace; font-weight: 600; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .skel { height: 180px; border-radius: 20px; background: linear-gradient(90deg, #14161b 0%, #1b1e25 50%, #14161b 100%); background-size: 200% 100%; animation: sk 1.4s linear infinite; }
+  @keyframes sk { to { background-position: -200% 0; } }
+
+  footer { padding: 46px 0 40px; color: var(--mute); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 24px; }
+  footer a { color: var(--dim); text-decoration: none; } footer a:hover { color: var(--gold2); }
+  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; padding: 12px 18px; border-radius: 99px;
+           background: var(--cream); color: #241a0e; font-size: 14px; font-weight: 600; box-shadow: 0 20px 40px -10px rgba(0,0,0,.6); transition: opacity .3s, transform .5s var(--spring);
+           display: flex; gap: 8px; align-items: center; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); } .toast i { color: var(--ok); font-size: 18px; }
+  .view { animation: fade .5s var(--ease) both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
+
+  @media (max-width: 900px) {
+    .gate { grid-template-columns: 1fr; gap: 30px; padding: 30px 0 50px; min-height: 0; }
+    .lic { grid-template-columns: 96px 1fr; } .lic .acts { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; min-width: 0; } .lic .acts .btn { flex: 1 1 160px; }
+    .ring { width: 96px; height: 96px; } .ring b { font-size: 26px; } .ring .inf { font-size: 30px; }
+    .fb { grid-template-columns: 1fr; } .fb .side { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; } .signin, .fb .side, .fb form { padding: 22px 18px; } .lic { padding: 18px; gap: 16px; }
+    .who b { display: none; } .seg button { padding: 0 12px; font-size: 13px; } .seg button i { display: none; }
+    .otp { gap: 6px; } .otp input { height: 52px; font-size: 21px; }
+    .keyline code { font-size: 14.5px; }
+    th:nth-child(4), td:nth-child(4), th:nth-child(5), td:nth-child(5) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="./"><b>DMGT</b><span>PRO</span></a>
+    <div class="who" id="who" hidden><i class="ph ph-user-circle"></i><b id="whoEmail"></b><button class="btn btn-quiet" type="button" id="logout">Sign out</button></div>
+    <a class="btn btn-ghost sm" href="order" id="orderLink">Order<i class="ph-bold ph-arrow-right"></i></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== signed out ===== -->
+  <section class="gate view" id="gate" hidden>
+    <div>
+      <div class="kicker">My licence</div>
+      <h1>Your licences, <b>in one place.</b></h1>
+      <p class="lead">Sign in with the email you bought with. No password: we send you a 6-digit code.</p>
+      <div class="perks">
+        <div><i class="ph-bold ph-hourglass-medium"></i><div><b>Days left at a glance</b><span>Valid-until date, computer link and the version you run.</span></div></div>
+        <div><i class="ph-bold ph-download-simple"></i><div><b>Download the latest panel</b><span>A fresh link any time, your key stays the same.</span></div></div>
+        <div><i class="ph-bold ph-arrows-clockwise"></i><div><b>Renew in one click</b><span>Your key is filled in for you.</span></div></div>
+        <div><i class="ph-bold ph-chat-circle-text"></i><div><b>Tell us what to improve</b><span>Every message is read, and the good ideas go into the next version.</span></div></div>
+      </div>
+    </div>
+
+    <div class="card signin">
+      <div id="step1">
+        <h2>Sign in</h2>
+        <p class="sub">Enter the email on your licence or order.</p>
+        <form id="emailForm" novalidate>
+          <label class="lbl" for="email">Email</label>
+          <input type="email" id="email" autocomplete="email" placeholder="you@example.com" maxlength="160" required>
+          <button class="btn btn-gold" type="submit" id="sendBtn"><span class="spin"></span><span>Email me a code</span><i class="ph-bold ph-arrow-right"></i></button>
+          <div class="msg" id="msg1" aria-live="polite"></div>
+        </form>
+      </div>
+      <div id="step2" hidden>
+        <h2>Check your email</h2>
+        <p class="sentto">We sent a 6-digit code to <b id="sentTo"></b> if it has a DMGT Pro licence or order. It works for 10 minutes.</p>
+        <form id="codeForm" novalidate>
+          <div class="otp" id="otp" role="group" aria-label="6-digit code">
+            <input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          </div>
+          <button class="btn btn-gold" type="submit" id="verifyBtn"><span class="spin"></span><span>Sign in</span><i class="ph-bold ph-sign-in"></i></button>
+          <div class="msg" id="msg2" aria-live="polite"></div>
+          <div class="row"><button class="link" type="button" id="changeEmail">Use another email</button><button class="link" type="button" id="resend">Send a new code</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== signed in ===== -->
+  <section id="app" hidden>
+    <div class="top">
+      <div><div class="kicker" id="hello">Welcome back</div><h1 id="appTitle">My licences</h1></div>
+      <div class="seg" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" data-tab="lic" aria-selected="true"><i class="ph ph-key"></i>Licences <span class="count" id="nLic">0</span></button>
+        <button type="button" role="tab" data-tab="ord" aria-selected="false"><i class="ph ph-receipt"></i>Orders</button>
+        <button type="button" role="tab" data-tab="fb" aria-selected="false"><i class="ph ph-chat-circle-text"></i>Feedback</button>
+      </div>
+    </div>
+
+    <div id="tab-lic" class="view">
+      <div class="xmas" id="xmas" hidden><i class="ph-fill ph-gift"></i><span><b id="xLabel">Christmas offer</b>: renew with <code id="xCode">XMAS50</code> for <b id="xPct">50% off</b> until <span id="xEnd">1 Jan</span>. It is filled in when you press Renew.</span></div>
+      <div class="lics" id="lics"><div class="skel"></div></div>
+    </div>
+
+    <div id="tab-ord" class="view" hidden>
+      <div class="card tablewrap"><table>
+        <thead><tr><th>Date</th><th>Order</th><th>Plan</th><th>Paid with</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody id="ords"></tbody>
+      </table></div>
+    </div>
+
+    <div id="tab-fb" class="view" hidden></div>
+  </section>
+
+  <!-- feedback form (moved into the Feedback tab, or shown alone from an email link) -->
+  <div id="fbStandalone" class="view" hidden style="padding: 34px 0 10px"></div>
+  <template id="fbTpl">
+    <div class="card fb">
+      <div class="side">
+        <div class="kicker">Feedback</div>
+        <h2>What should DMGT Pro do better?</h2>
+        <p>Tell us what you like and what you miss. We read every message and answer by email if you ask something.</p>
+        <ul>
+          <li><i class="ph-bold ph-check"></i>Ideas from users shaped the GUARD tab, Clear &amp; keep and the runner mode.</li>
+          <li><i class="ph-bold ph-check"></i>Found a bug? Say what you pressed and what happened.</li>
+          <li><i class="ph-bold ph-check"></i>Only the questions you want to answer. All are optional.</li>
+        </ul>
+      </div>
+      <form novalidate data-fb>
+        <div class="askey" data-askey hidden>Sending as licence <b data-askeyval></b>. <a href="account">Sign in</a> to see your licences.</div>
+        <div data-licpick hidden>
+          <label class="lbl">About which licence?</label>
+          <select data-lic></select>
+        </div>
+        <div>
+          <label class="lbl">How happy are you with DMGT Pro?</label>
+          <div style="display:flex;align-items:center"><div class="stars" data-stars role="radiogroup" aria-label="Rating"></div><span class="rate-txt" data-ratetxt></span></div>
+        </div>
+        <div>
+          <label class="lbl">Which functions do you like most?</label>
+          <div class="chips" data-chips></div>
+        </div>
+        <div>
+          <label class="lbl" for="fbImprove">What should we improve?</label>
+          <textarea id="fbImprove" data-improve maxlength="2000" placeholder="Something slow, confusing or not working the way you expect"></textarea>
+        </div>
+        <div>
+          <label class="lbl" for="fbIdeas">What should we add?</label>
+          <textarea id="fbIdeas" data-ideas maxlength="2000" placeholder="A function, a setting, a Telegram command, a new panel design..."></textarea>
+          <div class="hint"><span>Your email is attached so we can answer.</span><span data-left></span></div>
+        </div>
+        <div class="hp" aria-hidden="true"><input type="text" tabindex="-1" autocomplete="off" data-hp></div>
+        <div><button class="btn btn-gold" type="submit" data-send><span class="spin"></span><span>Send feedback</span><i class="ph-bold ph-paper-plane-tilt"></i></button>
+          <div class="msg" data-msg aria-live="polite"></div></div>
+      </form>
+    </div>
+  </template>
+</main>
+
+<footer><div class="wrap"><span>DMGT Pro manages your existing MT5 positions. It does not open trades. Trading involves risk.</span>
+  <span><a href="./">Home</a> · <a href="order">Order</a> · <a href="order?type=renew">Renew</a></span></div></footer>
+<div class="toast" id="toast" role="status"><i class="ph-fill ph-check-circle"></i><span id="toastTxt"></span></div>
+
+<script>
+  var API = "https://knzonoqeccgkrumpjfrc.supabase.co/functions/v1/dmgt-order";
+  var TK = "dmgt_token";
+  var LIKES = ["Break-even", "Trailing", "Claim profit", "Clear & keep", "News guard", "Auto claim", "Margin guard", "Time guard", "Telegram", "Presets", "Panel design", "Hotkeys"];
+  var RATE = ["", "Not good", "Could be better", "OK", "Good", "Love it"];
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var q = new URLSearchParams(location.search);
+  var LINK_KEY = (q.get("key") || "").toUpperCase().replace(/[^0-9A-Z-]/g, "").slice(0, 24);
+  var WANT_FB = location.hash === "#feedback" || q.get("feedback") === "1";
+  var token = ""; try { token = localStorage.getItem(TK) || ""; } catch (e) {}
+  var data = null, promo = null, emailSent = "", resendAt = 0;
+
+  function call(action, body) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ action: action }, body || {})) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: "Server error (" + r.status + ")" }; }); });
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function day(iso) { return iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "-"; }
+  function ago(iso) {
+    if (!iso) return "never"; var m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    return m < 2 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago";
+  }
+  function ver(v) { return String(v || "0").split(".").reduce(function (a, x, i) { return a + (parseInt(x, 10) || 0) / Math.pow(100, i); }, 0); }
+  function toast(t) { $("toastTxt").textContent = t; $("toast").classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { $("toast").classList.remove("on"); }, 2400); }
+  function busy(btn, on) { btn.disabled = on; btn.classList.toggle("busy", on); }
+  function setMsg(el, t, kind) { el.textContent = t || ""; el.className = "msg" + (kind ? " " + kind : ""); }
+  function copy(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("Key copied"); }, function () { toast(t); }); }
+
+  // ---------- sign in ----------
+  function showGate() { $("gate").hidden = false; $("app").hidden = true; $("who").hidden = true; $("orderLink").hidden = false; setTimeout(function () { $("email").focus(); }, 60); }
+  $("emailForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var em = $("email").value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) { setMsg($("msg1"), "Please enter a valid email.", "no"); return; }
+    busy($("sendBtn"), true); setMsg($("msg1"), "");
+    call("login_start", { email: em }).then(function (r) {
+      busy($("sendBtn"), false);
+      if (!r.ok) { setMsg($("msg1"), r.error || "Please try again.", "no"); return; }
+      emailSent = em; $("sentTo").textContent = em; $("step1").hidden = true; $("step2").hidden = false;
+      resendAt = Date.now() + 60000; resendTimer();
+      otp[0].focus();
+    }).catch(function () { busy($("sendBtn"), false); setMsg($("msg1"), "Connection problem. Please try again.", "no"); });
+  });
+  function resendTimer() {
+    var s = Math.ceil((resendAt - Date.now()) / 1000), b = $("resend");
+    if (s > 0) { b.disabled = true; b.textContent = "New code in " + s + " s"; setTimeout(resendTimer, 1000); }
+    else { b.disabled = false; b.textContent = "Send a new code"; }
+  }
+  $("resend").addEventListener("click", function () { $("email").value = emailSent; $("step2").hidden = true; $("step1").hidden = false; $("emailForm").requestSubmit(); });
+  $("changeEmail").addEventListener("click", function () { $("step2").hidden = true; $("step1").hidden = false; $("email").focus(); });
+
+  var otp = Array.prototype.slice.call(document.querySelectorAll("#otp input"));
+  function fillOtp(str, from) {
+    var d = str.replace(/\D/g, "").split(""); for (var i = from; i < 6 && d.length; i++) otp[i].value = d.shift();
+    var next = otp.findIndex(function (x) { return !x.value; }); (otp[next] || otp[5]).focus();
+    if (otp.every(function (x) { return x.value; })) $("codeForm").requestSubmit();
+  }
+  otp.forEach(function (inp, i) {
+    inp.addEventListener("input", function () { var v = inp.value; inp.value = ""; if (v) fillOtp(v, i); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Backspace" && !inp.value && i > 0) { otp[i - 1].value = ""; otp[i - 1].focus(); e.preventDefault(); }
+      if (e.key === "ArrowLeft" && i > 0) otp[i - 1].focus(); if (e.key === "ArrowRight" && i < 5) otp[i + 1].focus();
+    });
+    inp.addEventListener("paste", function (e) { e.preventDefault(); fillOtp((e.clipboardData || window.clipboardData).getData("text"), 0); });
+  });
+  $("codeForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var code = otp.map(function (x) { return x.value; }).join("");
+    if (code.length !== 6) { setMsg($("msg2"), "Enter all 6 digits.", "no"); return; }
+    busy($("verifyBtn"), true); setMsg($("msg2"), "");
+    call("login_verify", { email: emailSent, code: code }).then(function (r) {
+      busy($("verifyBtn"), false);
+      if (!r.ok) {
+        setMsg($("msg2"), r.error || "That code is not right.", "no");
+        var o = $("otp"); o.classList.remove("shake"); void o.offsetWidth; o.classList.add("shake");
+        otp.forEach(function (x) { x.value = ""; }); otp[0].focus(); return;
+      }
+      token = r.token; try { localStorage.setItem(TK, token); } catch (err) {}
+      loadAccount();
+    }).catch(function () { busy($("verifyBtn"), false); setMsg($("msg2"), "Connection problem. Please try again.", "no"); });
+  });
+  $("logout").addEventListener("click", function () {
+    call("logout", { token: token }).catch(function () {});
+    token = ""; try { localStorage.removeItem(TK); } catch (e) {}
+    data = null; $("step2").hidden = true; $("step1").hidden = false; showGate();
+  });
+
+  // ---------- account ----------
+  function loadAccount() {
+    $("gate").hidden = true; $("fbStandalone").hidden = true; $("app").hidden = false;
+    $("lics").innerHTML = '<div class="skel"></div>';
+    call("account", { token: token }).then(function (r) {
+      if (!r.ok) { if (r.error === "signed_out") { token = ""; try { localStorage.removeItem(TK); } catch (e) {} showGate(); } else $("lics").innerHTML = '<div class="card empty"><b>Could not load your licences</b>' + esc(r.error || "") + "</div>"; return; }
+      data = r;
+      $("who").hidden = false; $("whoEmail").textContent = r.email; $("orderLink").hidden = true;
+      $("hello").textContent = r.name ? "Welcome back, " + r.name.split(" ")[0] : "Welcome back";
+      renderLics(); renderOrders(); mountFeedback($("tab-fb"), null);
+      if (WANT_FB) { tab("fb"); WANT_FB = false; }
+    }).catch(function () { $("lics").innerHTML = '<div class="card empty"><i class="ph ph-wifi-slash"></i><b>Connection problem</b>Please refresh the page.</div>'; });
+  }
+
+  function renderLics() {
+    var L = data.licences || [], latest = data.latest || "";
+    $("nLic").textContent = L.length;
+    var renewable = L.some(function (l) { return l.duration !== "Lifetime"; });
+    $("xmas").hidden = !(promo && renewable);
+    if (!L.length) {
+      $("lics").innerHTML = '<div class="card empty"><i class="ph ph-key"></i><b>No licence on this email yet</b>Your paid orders are under Orders. Bought with another email? Sign out and use that one.<div style="margin-top:18px"><a class="btn btn-gold" href="order">Get DMGT Pro</a></div></div>';
+      return;
+    }
+    $("lics").innerHTML = L.map(function (l, i) {
+      var life = l.duration === "Lifetime" && !l.expires_at, now = Date.now();
+      var left = l.expires_at ? Math.max(0, Math.ceil((Date.parse(l.expires_at) - now) / 86400000)) : 0;
+      var total = l.duration === "Free Trial" ? 14 : 30;
+      var frac = life ? 1 : Math.min(1, left / total);
+      var state = l.state === "active" && !life && left <= 5 ? "soon" : l.state;
+      var stTxt = { active: "Active", soon: "Expires soon", expired: "Expired", disabled: "Disabled" }[state];
+      var C = 2 * Math.PI * 58, ringCls = life ? "" : left <= 3 ? "low" : left <= 7 ? "mid" : "";
+      var old = l.version && latest && ver(l.version) < ver(latest);
+      var renewHref = "order?type=renew&key=" + encodeURIComponent(l.key) + "&edition=" + encodeURIComponent(l.edition) + (promo ? "&code=" + encodeURIComponent(promo.code) : "");
+      var canRenew = l.state !== "disabled" && !life;
+      return '<article class="card lic ' + l.state + '" style="--i:' + i + '">' +
+        '<div class="ring ' + ringCls + '"><svg viewBox="0 0 132 132" width="100%" height="100%"><circle class="bg" cx="66" cy="66" r="58"/>' +
+          '<circle class="fg" cx="66" cy="66" r="58" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + (C * (1 - frac)).toFixed(1) + '"/></svg>' +
+          '<div class="mid-txt">' + (life ? '<i class="ph-bold ph-infinity inf"></i><span>Lifetime</span>' : "<b>" + left + "</b><span>" + (left === 1 ? "day left" : "days left") + "</span>") + "</div></div>" +
+        '<div><div class="hd"><span class="ed' + (l.edition === "PRO" ? " pro" : "") + '">' + esc(l.edition) + '</span><span class="st ' + state + '">' + stTxt + "</span>" +
+          '<span style="color:var(--dim);font-size:13.5px">' + esc(l.duration) + "</span></div>" +
+          '<div class="keyline"><code>' + esc(l.key) + '</code><button class="icon-btn" type="button" data-copy="' + esc(l.key) + '" aria-label="Copy key"><i class="ph ph-copy"></i></button></div>' +
+          '<div class="facts">' +
+            '<span><i class="ph ph-calendar-blank"></i>' + (life ? "Never expires" : (l.state === "expired" ? "Expired " : "Valid until ") + "<b>" + day(l.expires_at) + "</b>") + "</span>" +
+            '<span><i class="ph ph-desktop"></i>' + (l.bound ? "Linked to a computer, seen <b>" + ago(l.last_seen_at) + "</b>" : "Not used on a computer yet") + "</span>" +
+            '<span class="' + (old ? "upd" : "") + '"><i class="ph ph-' + (old ? "arrow-circle-up" : "check-circle") + '"></i>' +
+              (l.version ? "Panel v" + esc(l.version) + (old ? ", v" + esc(latest) + " is out" : ", up to date") : "Latest: v" + esc(latest || "-")) + "</span>" +
+          "</div></div>" +
+        '<div class="acts">' +
+          (canRenew ? '<a class="btn btn-gold" href="' + renewHref + '"><i class="ph-bold ph-arrows-clockwise"></i>' + (l.state === "expired" ? "Renew now" : "Renew") + (promo ? " · " + esc(promo.pct) : "") + "</a>" : "") +
+          (l.state !== "disabled" ? '<button class="btn ' + (old || !canRenew ? "btn-gold" : "btn-ghost") + '" type="button" data-dl="' + esc(l.key) + '"><span class="spin"></span><i class="ph-bold ph-download-simple"></i>' + (old ? "Download v" + esc(latest) : "Download") + "</button>" : "") +
+          '<button class="btn btn-quiet" type="button" data-fbkey="' + esc(l.key) + '"><i class="ph ph-chat-circle-text"></i>Give feedback</button>' +
+        "</div></article>";
+    }).join("");
+    requestAnimationFrame(function () { setTimeout(function () {
+      document.querySelectorAll(".ring .fg").forEach(function (c) { c.style.strokeDashoffset = c.dataset.off; });
+    }, reduce ? 0 : 120); });
+  }
+  $("lics").addEventListener("click", function (e) {
+    var c = e.target.closest("[data-copy]"); if (c) { copy(c.dataset.copy); return; }
+    var f = e.target.closest("[data-fbkey]"); if (f) { tab("fb"); var s = document.querySelector("#tab-fb [data-lic]"); if (s) s.value = f.dataset.fbkey; return; }
+    var d = e.target.closest("[data-dl]"); if (!d) return;
+    busy(d, true);
+    call("download", { token: token, key: d.dataset.dl }).then(function (r) {
+      busy(d, false);
+      if (!r.ok) { toast(r.error === "signed_out" ? "Please sign in again" : (r.error || "Download not available")); return; }
+      location.href = r.url; toast("Download started. Your key stays the same.");
+    }).catch(function () { busy(d, false); toast("Connection problem"); });
+  });
+
+  function renderOrders() {
+    var O = data.orders || [];
+    if (!O.length) { $("ords").innerHTML = '<tr><td colspan="6" class="empty"><i class="ph ph-receipt"></i><b>No orders yet</b>Free trials and licences added by hand do not show here.</td></tr>'; return; }
+    var st = { fulfilled: ["Done", "ok"], paid: ["Paid", "ok"], refunded: ["Refunded", "no"], error: ["Being checked", ""] };
+    var pay = { stripe: "Card", paypal: "PayPal", free: "Free code", manual: "Bank / manual" };
+    $("ords").innerHTML = O.map(function (o) {
+      var s = st[o.status] || [o.status, ""];
+      return "<tr><td>" + day(o.date) + '</td><td class="m">' + esc(o.ref) + "</td><td>" + esc(o.request) + " · " + esc(o.edition) + " " + esc(o.duration) + "</td>" +
+             "<td>" + esc(pay[o.payment] || o.payment) + (o.code ? ' <span class="pill">' + esc(o.code) + "</span>" : "") + '</td><td class="m">USD ' + (o.total / 100).toFixed(2) + "</td>" +
+             '<td><span class="pill ' + s[1] + '">' + esc(s[0]) + "</span></td></tr>";
+    }).join("");
+  }
+
+  function tab(t) {
+    document.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === t)); });
+    ["lic", "ord", "fb"].forEach(function (x) { $("tab-" + x).hidden = x !== t; });
+    $("appTitle").textContent = { lic: "My licences", ord: "My orders", fb: "Feedback" }[t];
+  }
+  document.querySelectorAll("[data-tab]").forEach(function (b) { b.addEventListener("click", function () { tab(b.dataset.tab); }); });
+
+  // ---------- feedback form (signed in, or by licence key from an email link) ----------
+  function mountFeedback(host, byKey) {
+    host.innerHTML = ""; host.appendChild($("fbTpl").content.cloneNode(true));
+    var f = host.querySelector("[data-fb]"), rating = 0, picked = [];
+    var g = function (s) { return f.querySelector(s); };
+    if (byKey) { g("[data-askey]").hidden = false; g("[data-askeyval]").textContent = byKey; }
+    else if (data && data.licences && data.licences.length > 1) {
+      g("[data-licpick]").hidden = false;
+      g("[data-lic]").innerHTML = data.licences.map(function (l) { return '<option value="' + esc(l.key) + '">' + esc(l.edition + " " + l.duration + " · " + l.key) + "</option>"; }).join("");
+    }
+    var stars = g("[data-stars]");
+    for (var i = 1; i <= 5; i++) stars.insertAdjacentHTML("beforeend", '<button type="button" role="radio" aria-checked="false" aria-label="' + i + " of 5: " + RATE[i] + '" data-v="' + i + '"><i class="ph-fill ph-star"></i></button>');
+    var paint = function (n) { stars.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", +b.dataset.v <= n); }); g("[data-ratetxt]").textContent = RATE[n] || ""; };
+    stars.addEventListener("mouseover", function (e) { var b = e.target.closest("button"); if (b) paint(+b.dataset.v); });
+    stars.addEventListener("mouseleave", function () { paint(rating); });
+    stars.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return; rating = +b.dataset.v; paint(rating);
+      stars.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-checked", String(+x.dataset.v === rating)); });
+      b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+    });
+    g("[data-chips]").innerHTML = LIKES.map(function (l) { return '<button type="button" aria-pressed="false" data-like="' + esc(l) + '"><i class="ph-bold ph-check"></i>' + esc(l) + "</button>"; }).join("");
+    g("[data-chips]").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on));
+      picked = on ? picked.concat(b.dataset.like) : picked.filter(function (x) { return x !== b.dataset.like; });
+    });
+    var left = function () { var n = g("[data-improve]").value.length + g("[data-ideas]").value.length; g("[data-left]").textContent = n ? n + " characters" : ""; };
+    g("[data-improve]").addEventListener("input", left); g("[data-ideas]").addEventListener("input", left);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var body = { rating: rating, likes: picked, improve: g("[data-improve]").value.trim(), ideas: g("[data-ideas]").value.trim(), website: g("[data-hp]").value };
+      if (!body.rating && !body.likes.length && !body.improve && !body.ideas) { setMsg(g("[data-msg]"), "Pick a few stars or write a few words first.", "no"); return; }
+      if (byKey) body.key = byKey; else { body.token = token; var sel = g("[data-lic]"); body.key = sel && !g("[data-licpick]").hidden ? sel.value : (data && data.licences[0] ? data.licences[0].key : ""); }
+      var btn = g("[data-send]"); busy(btn, true); setMsg(g("[data-msg]"), "");
+      call("feedback", body).then(function (r) {
+        busy(btn, false);
+        if (!r.ok) { setMsg(g("[data-msg]"), r.error || "Please try again.", "no"); return; }
+        host.innerHTML = '<div class="card thanks"><div class="badge"><i class="ph-bold ph-check"></i></div><h2>Thank you!</h2>' +
+          "<p>Your message is with us. If you asked a question, we answer by email.</p>" +
+          '<button class="btn btn-ghost" type="button" id="fbAgain">Send another</button></div>';
+        $("fbAgain").addEventListener("click", function () { mountFeedback(host, byKey); });
+      }).catch(function () { busy(btn, false); setMsg(g("[data-msg]"), "Connection problem. Please try again.", "no"); });
+    });
+  }
+
+  // ---------- Christmas code for the Renew buttons ----------
+  call("config").then(function (c) {
+    if (!c || !c.ok || !c.promo || !(Date.parse(c.promo.ends_at) > Date.now())) return;
+    promo = { code: c.promo.code, pct: c.promo.kind !== "fixed" ? Math.round(c.promo.amount) + "% off" : "discount" };
+    $("xLabel").textContent = c.promo.label || "Christmas offer"; $("xCode").textContent = promo.code; $("xPct").textContent = promo.pct;
+    try { $("xEnd").textContent = new Date(c.promo.ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" }); } catch (e) {}
+    if (data) renderLics();
+  }).catch(function () {});
+
+  // ---------- start ----------
+  if (token) loadAccount();
+  else if (LINK_KEY && /^DMGT-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(LINK_KEY) && WANT_FB) {
+    $("fbStandalone").hidden = false; mountFeedback($("fbStandalone"), LINK_KEY);   // from the link in our emails: no sign-in needed
+  }
+  else showGate();
+</script>
+</body>
+</html>
