@@ -193,7 +193,7 @@
   <section class="looks">
     <div><h2>Three looks for your chart</h2><p>The panel is light from 7:00 to 19:00 on your PC clock and dark at night. Or keep the look that suits your chart. One button on the panel switches it, and everything stays in the same place.</p>
       <div class="seg" role="group" aria-label="Panel design" id="designSeg"><button type="button" data-d="clock" aria-pressed="true">By the clock</button><button type="button" data-d="day" aria-pressed="false">Always day</button><button type="button" data-d="night" aria-pressed="false">Always night</button></div>
-      <p class="soon"><i class="ph-bold ph-clock"></i>New look comes with the next update</p></div>
+      <p class="soon" data-pre><i class="ph-bold ph-clock"></i>New look comes with the next update</p></div>
     <div class="frame" id="frame">
       <img class="on" data-d="clock" src="img/panel-clock.png" width="264" height="548" alt="GT ProDash panel, half in the day look and half in the night look" loading="lazy">
       <img data-d="day" src="img/panel-day.png" width="264" height="548" alt="GT ProDash panel in the light day look" loading="lazy">
@@ -210,7 +210,7 @@
         <p id="endsLbl" style="margin:16px 0 8px"></p><div class="digits" id="digits"><div><b>--</b><span>days</span></div><div><b>--</b><span>hours</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>sec</span></div></div></div>
     </div>
     <div class="tile"><h3>BASE</h3><p>The full trade panel</p>
-      <ul><li><i class="ph-bold ph-check"></i>Net break-even, 5 trailing modes, runners</li><li><i class="ph-bold ph-check"></i>Claim with preview, Clear &amp; keep</li><li><i class="ph-bold ph-check"></i>News, auto claim, margin and time guards</li><li><i class="ph-bold ph-check"></i>Day and night looks, presets, hotkeys</li></ul>
+      <ul><li><i class="ph-bold ph-check"></i>Net break-even, 5 trailing modes, runners</li><li><i class="ph-bold ph-check"></i>Claim with preview, Clear &amp; keep</li><li><i class="ph-bold ph-check"></i>News, auto claim, margin and time guards</li><li data-rel hidden><i class="ph-bold ph-check"></i>News orders: buy stop and sell stop with one press</li><li><i class="ph-bold ph-check"></i>Day and night looks, presets, hotkeys</li></ul>
       <div class="amt" data-amt="BASE"></div><div class="with" data-with="BASE"></div><a class="btn ink" data-buy="BASE" href="order?edition=BASE">Choose BASE</a></div>
     <div class="tile night"><h3>PRO</h3><p>The panel plus Telegram control</p>
       <ul><li><i class="ph-bold ph-check"></i>Everything in BASE</li><li><i class="ph-bold ph-check"></i>Manage trades from Telegram</li><li><i class="ph-bold ph-check"></i>Alerts, chart picture, daily summary</li><li><i class="ph-bold ph-check"></i>News heads-up 15 minutes before</li></ul>
@@ -221,11 +221,11 @@
   <section class="set"><h2>On your chart in five minutes</h2>
     <ol><li><span>Now</span><div><h3>Pick a plan and pay</h3><p id="setPay">By card, Apple Pay or Google Pay.</p></div></li>
       <li><span>1 minute</span><div><h3>Your key arrives by email</h3><p>With the download link and a setup guide with pictures.</p></div></li>
-      <li><span>5 minutes</span><div><h3>GT ProDash is on your chart</h3><p>Copy <code>DMGT_Pro.ex5</code> to MQL5\Experts, paste your key and attach it to the chart.</p></div></li></ol></section>
+      <li><span>5 minutes</span><div><h3>GT ProDash is on your chart</h3><p>Copy <code id="ex5">DMGT_Pro.ex5</code> to MQL5\Experts, paste your key and attach it to the chart.</p></div></li></ol></section>
 
   <section class="faq" id="faq"><h2>Before you buy</h2>
     <div>
-      <details><summary>Does GT ProDash open trades for me?<i class="ph-bold ph-plus"></i></summary><div class="a">No. It never opens a position. It manages the ones you open: stops, break-even, trailing, closing and claiming profit.</div></details>
+      <details><summary>Does GT ProDash open trades for me?<i class="ph-bold ph-plus"></i></summary><div class="a">No, never by itself. It manages the trades you open: stops, break-even, trailing, closing and claiming profit.<span data-rel hidden> News orders are placed only when you press the button.</span></div></details>
       <details><summary>Which brokers and accounts does it work with?<i class="ph-bold ph-plus"></i></summary><div class="a">Any MetaTrader 5 broker, demo or live, hedging or netting, on Windows desktop or a Windows VPS. You add one web address to MT5's WebRequest list for the licence check. The guide shows how.</div></details>
       <details id="faqPromoBox" hidden><summary><span>What does <span class="pcode">&nbsp;</span> do exactly?</span><i class="ph-bold ph-plus"></i></summary><div class="a" id="faqPromo"></div></details>
       <details><summary>What is the difference between BASE and PRO?<i class="ph-bold ph-plus"></i></summary><div class="a">BASE is the full panel. PRO adds Telegram: manage trades from your phone, get alerts, a /chart picture, a daily summary and a heads-up before news.</div></details>
@@ -237,7 +237,7 @@
   <section class="final"><h2>Sleep well. Wake up to a managed trade.</h2><p id="finalText">Your key arrives by email in about a minute.</p>
     <div class="c-cta"><a class="btn" href="order" data-order><span data-buytxt>Choose a plan</span></a><a class="btn line" href="order?type=renew">Renew a licence</a></div><div class="sun"></div></section>
 </main>
-<footer class="foot"><p>GT ProDash is the new name of DMGT Pro. GT ProDash is a trade management panel for MetaTrader 5. It does not open trades or give trading advice. Trading involves risk, and you can lose money. The day and the prices shown on this page are made-up examples, and real days also lose.</p>
+<footer class="foot"><p>GT ProDash is the new name of DMGT Pro. GT ProDash is a trade management panel for MetaTrader 5. It never opens trades by itself and gives no trading advice. Trading involves risk, and you can lose money. The day and the prices shown on this page are made-up examples, and real days also lose.</p>
   <div><a href="order">Order</a><a href="order?type=renew">Renew</a><a href="order?type=trial" data-trial>Free trial</a><a href="account">My licence</a><a href="account#feedback">Feedback</a></div></footer>
 <div class="toast" id="toast" role="status"><i class="ph-fill ph-check-circle"></i><span id="toastTxt"></span></div>
 <script src="season.js"></script>
@@ -522,5 +522,7 @@
   render();
   loadConfig();
 </script>
+<script>/* version 5.20 is released on 23 December 2026, 8:00 pm Malaysia time */
+if (Date.now() >= 1798027200000) { document.querySelectorAll("[data-pre]").forEach(function (e) { e.remove(); }); document.querySelectorAll("[data-rel]").forEach(function (e) { e.hidden = false; }); document.getElementById("ex5").textContent = "GT_ProDash.ex5"; }</script>
 </body>
 </html>
