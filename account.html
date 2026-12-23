@@ -392,7 +392,7 @@ select{appearance:none;background:#fff linear-gradient(45deg,transparent 50%,var
 
   // ---------- start ----------
   if (token) loadAccount();
-  else if (LINK_KEY && /^DMGT-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(LINK_KEY) && WANT_FB) {
+  else if (LINK_KEY && /^(?:GTPD|DMGT)-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(LINK_KEY) && WANT_FB) {
     document.body.classList.remove("gated"); $("fbStandalone").hidden = false; mountFeedback($("fbStandalone"), LINK_KEY);   // from the link in our emails: no sign-in needed
   }
   else showGate();

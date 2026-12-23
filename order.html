@@ -85,8 +85,8 @@ body{background:#ff9e7a;color:var(--ink);transition:color .4s;min-height:100vh}b
 
       <div class="sec field" id="keyBox" hidden>
         <label class="label" for="key">Licence key <small>from your welcome email</small></label>
-        <input type="text" id="key" class="mono" placeholder="DMGT-XXXX-XXXX-XXXX-XXXX" autocomplete="off" maxlength="24">
-        <div class="err">Enter your key in the form DMGT-XXXX-XXXX-XXXX-XXXX.</div>
+        <input type="text" id="key" class="mono" placeholder="GTPD-XXXX-XXXX-XXXX-XXXX" autocomplete="off" maxlength="24">
+        <div class="err">Copy the whole key from your email. It starts with GTPD- or DMGT-.</div>
       </div>
 
       <div class="sec" id="trialBox" hidden>
@@ -405,9 +405,7 @@ body{background:#ff9e7a;color:var(--ink);transition:color .4s;min-height:100vh}b
   $("code").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("applyCode").click(); } });
   $("key").addEventListener("input", function () {
     var v = this.value.toUpperCase().replace(/[^0-9A-Z]/g, "");
-    if (v.indexOf("DMGT") === 0) v = v.slice(4);
-    v = v.slice(0, 16); var parts = v.match(/.{1,4}/g) || [];
-    this.value = v ? "DMGT-" + parts.join("-") : "";
+    this.value = (v.slice(0, 20).match(/.{1,4}/g) || []).join("-");   // keys start with GTPD (new) or DMGT (older)
   });
 
   function bad(id, on) { $(id).classList.toggle("bad", on); return on; }
@@ -423,7 +421,7 @@ body{background:#ff9e7a;color:var(--ink);transition:color .4s;min-height:100vh}b
     var err = false;
     err = bad("nameBox", !d.name) || err;
     err = bad("emailBox", !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) || err;
-    if (d.type === "renew") err = bad("keyBox", !/^DMGT-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(d.key)) || err; else bad("keyBox", false);
+    if (d.type === "renew") err = bad("keyBox", !/^(?:GTPD|DMGT)-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(d.key)) || err; else bad("keyBox", false);
     err = bad("agreeBox", !$("agree").checked) || err;
     if (err) { var first = document.querySelector(".bad input, .bad"); if (first && first.focus) first.focus(); return; }
     var btn = $("go"); btn.disabled = true; btn.classList.add("busy");
