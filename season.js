@@ -1,4 +1,4 @@
-/* DMGT Pro landing hero: one gold trade through one day, in a scene that dresses itself for the season.
+/* GT ProDash landing hero: one gold trade through one day, in a scene that dresses itself for the season.
    Which look shows (Malaysia date, every year):
      Christmas 1-30 Dec, New Year 31 Dec - 4 Jan, Black Friday (day after the 4th Thursday of November) to Sunday, Cyber Monday + Tuesday.
      Black Friday and Cyber Monday only show while an offer is running. On any other day a running offer gives the Sale look.

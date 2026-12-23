@@ -1,4 +1,4 @@
-/* DMGT Pro, Day & Night. Shared by the landing, order and account pages.
+/* GT ProDash, Day & Night. Shared by the landing, order and account pages.
    Day = BASE, night = PRO. Orange is the stop line and the main button. Buttons are pills, cards are 30px, fields are 18px. */
 *{box-sizing:border-box;min-width:0}
 :root{--ink:#12274d;--pale:#e6eef8;--blue:#1f6fe0;--orange:#ff6d4d;--mid:#4e6588;--line:#a9bfdf;--bad:#b92c1b;--ok:#0f7a4c;

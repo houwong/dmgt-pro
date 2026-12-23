@@ -1,5 +1,5 @@
-# DMGT Pro - order page
+# GT ProDash - order page
 
-Order or renew a DMGT Pro licence: https://dmgt-pro.pages.dev/
+Order or renew a GT ProDash licence: https://dmgt-pro.pages.dev/
 
-Static page. Prices, discount codes and payments are handled by the DMGT Pro server.
+Static page. Prices, discount codes and payments are handled by the GT ProDash server.

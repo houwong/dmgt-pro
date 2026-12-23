@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DMGT Pro - My licence</title>
-<meta name="description" content="Check your DMGT Pro licence, days left and version, download the latest panel, renew, and tell us what to improve.">
+<title>GT ProDash - My licence</title>
+<meta name="description" content="Check your GT ProDash licence, days left and version, download the latest panel, renew, and tell us what to improve.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12274d">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -65,7 +65,7 @@ select{appearance:none;background:#fff linear-gradient(45deg,transparent 50%,var
 </head>
 <body class="gated">
 <header class="nav">
-  <a class="logo" href="./" aria-label="DMGT Pro, back to the home page"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="lm"><rect width="48" height="48" fill="#fff"/><path d="M-2 36H16V26H26V16H50" fill="none" stroke="#000" stroke-width="5"/></mask></defs><path d="M4 2H22A22 22 0 0 1 22 46H4Z" fill="currentColor" mask="url(#lm)"/></svg><span>DMGT<i>Pro</i></span></a>
+  <a class="logo" href="./" aria-label="GT ProDash, back to the home page"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="lm"><rect width="48" height="48" fill="#fff"/><path d="M-2 36H16V26H26V16H50" fill="none" stroke="#000" stroke-width="5"/></mask></defs><path d="M4 2H22A22 22 0 0 1 22 46H4Z" fill="currentColor" mask="url(#lm)"/></svg><span>GT<i>ProDash</i></span></a>
   <div class="who" id="who" hidden><i class="ph ph-user-circle"></i><b id="whoEmail"></b><button class="btn plain" type="button" id="logout">Sign out</button></div>
   <a class="btn white sm" href="order" id="orderLink">Order</a>
 </header>
@@ -93,7 +93,7 @@ select{appearance:none;background:#fff linear-gradient(45deg,transparent 50%,var
       </div>
       <div id="step2" hidden>
         <h2>Check your email</h2>
-        <p class="sentto">We sent a 6-digit code to <b id="sentTo"></b> if it has a DMGT Pro licence or order. It works for 10 minutes.</p>
+        <p class="sentto">We sent a 6-digit code to <b id="sentTo"></b> if it has a GT ProDash licence or order. It works for 10 minutes.</p>
         <form id="codeForm" novalidate>
           <div class="otp" id="otp" role="group" aria-label="6-digit code">
             <input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2">
@@ -132,7 +132,7 @@ select{appearance:none;background:#fff linear-gradient(45deg,transparent 50%,var
   <template id="fbTpl">
     <div class="card fb">
       <div class="side">
-        <h2>What should DMGT Pro do better?</h2>
+        <h2>What should GT ProDash do better?</h2>
         <p>Tell us what you like and what you miss. We read every message and answer by email if you ask something.</p>
         <ul>
           <li><i class="ph-bold ph-check"></i>Ideas from users shaped the GUARD tab, Clear &amp; keep and the runner mode.</li>
@@ -143,7 +143,7 @@ select{appearance:none;background:#fff linear-gradient(45deg,transparent 50%,var
       <form novalidate data-fb>
         <div class="askey" data-askey hidden>Sending as licence <b data-askeyval></b>. <a href="account">Sign in</a> to see your licences.</div>
         <div data-licpick hidden><label class="lbl" for="fbLic">About which licence?</label><select id="fbLic" data-lic></select></div>
-        <div><div class="lbl">How happy are you with DMGT Pro?</div>
+        <div><div class="lbl">How happy are you with GT ProDash?</div>
           <div style="display:flex;align-items:center;flex-wrap:wrap"><div class="stars" data-stars role="radiogroup" aria-label="Rating"></div><span class="rate-txt" data-ratetxt></span></div></div>
         <div><div class="lbl">Which functions do you like most?</div><div class="chips" data-chips></div></div>
         <div><label class="lbl" for="fbImprove">What should we improve?</label><textarea id="fbImprove" data-improve maxlength="2000" placeholder="Something slow, confusing or not working the way you expect"></textarea></div>
@@ -155,7 +155,7 @@ select{appearance:none;background:#fff linear-gradient(45deg,transparent 50%,var
     </div>
   </template>
 </main>
-<footer class="foot"><p>DMGT Pro manages your existing MT5 positions. It does not open trades. Trading involves risk, and you can lose money.</p><div><a href="./">Home</a><a href="order">Order</a><a href="order?type=renew">Renew</a></div></footer>
+<footer class="foot"><p>GT ProDash is the new name of DMGT Pro. GT ProDash manages your existing MT5 positions. It does not open trades. Trading involves risk, and you can lose money.</p><div><a href="./">Home</a><a href="order">Order</a><a href="order?type=renew">Renew</a></div></footer>
 <div class="toast" id="toast" role="status"><i class="ph-fill ph-check-circle"></i><span id="toastTxt"></span></div>
 
 <script>
@@ -267,7 +267,7 @@ select{appearance:none;background:#fff linear-gradient(45deg,transparent 50%,var
     var renewable = L.some(function (l) { return l.duration !== "Lifetime"; });
     $("xmas").hidden = !(promo && renewable);
     if (!L.length) {
-      $("lics").innerHTML = '<div class="card empty"><i class="ph ph-key"></i><b>No licence on this email yet</b>Your paid orders are under Orders. Bought with another email? Sign out and use that one.<div style="margin-top:18px"><a class="btn" href="order">Get DMGT Pro</a></div></div>';
+      $("lics").innerHTML = '<div class="card empty"><i class="ph ph-key"></i><b>No licence on this email yet</b>Your paid orders are under Orders. Bought with another email? Sign out and use that one.<div style="margin-top:18px"><a class="btn" href="order">Get GT ProDash</a></div></div>';
       return;
     }
     $("lics").innerHTML = L.map(function (l, i) {

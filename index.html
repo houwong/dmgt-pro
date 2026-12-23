@@ -8,10 +8,10 @@
   (function () { var s = location.search, h = location.hash;
     if (/[?&](paid|cancel|type|key)=/.test(s) || h === "#order") location.replace("order" + s); })();
 </script>
-<title>DMGT Pro - One-click trade manager for MT5</title>
-<meta name="description" content="DMGT Pro looks after your open MetaTrader 5 trades day and night: break-even after costs, 5 trailing modes, profit claiming, news, margin and time guards, Telegram control.">
+<title>GT ProDash - One-click trade manager for MT5</title>
+<meta name="description" content="GT ProDash looks after your open MetaTrader 5 trades day and night: break-even after costs, 5 trailing modes, profit claiming, news, margin and time guards, Telegram control.">
 <meta name="theme-color" content="#12274d">
-<meta property="og:title" content="DMGT Pro - You sleep. The trade doesn't.">
+<meta property="og:title" content="GT ProDash - You sleep. The trade doesn't.">
 <meta property="og:description" content="Break-even, trailing, profit claiming and four guards for MetaTrader 5.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://dmgt-pro.pages.dev/img/panel-clock.png">
@@ -111,14 +111,14 @@
   <svg id="scene" viewBox="0 0 1440 570" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <canvas id="fx" aria-hidden="true"></canvas>
   <header class="nav">
-    <a class="logo" href="./" aria-label="DMGT Pro"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="lm"><rect width="48" height="48" fill="#fff"/><path d="M-2 36H16V26H26V16H50" fill="none" stroke="#000" stroke-width="5"/></mask></defs><path d="M4 2H22A22 22 0 0 1 22 46H4Z" fill="currentColor" mask="url(#lm)"/></svg><span>DMGT<i>Pro</i></span></a>
+    <a class="logo" href="./" aria-label="GT ProDash"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="lm"><rect width="48" height="48" fill="#fff"/><path d="M-2 36H16V26H26V16H50" fill="none" stroke="#000" stroke-width="5"/></mask></defs><path d="M4 2H22A22 22 0 0 1 22 46H4Z" fill="currentColor" mask="url(#lm)"/></svg><span>GT<i>ProDash</i></span></a>
     <div id="greet" hidden><i class="ph-fill"></i><span><b></b><small>&nbsp;<span id="greetClock"></span></small></span></div>
     <nav aria-label="Sections"><a href="#day">Features</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="account">My licence</a><a class="btn sm" href="order" data-order>Get your key</a></nav>
   </header>
   <div class="c-main">
     <div>
       <h1>You sleep. The trade doesn't.</h1>
-      <p>Slide through one day and watch DMGT Pro look after a gold trade in MetaTrader 5 while you are away from the screen.</p>
+      <p>Slide through one day and watch GT ProDash look after a gold trade in MetaTrader 5 while you are away from the screen.</p>
       <div class="c-cta"><a class="btn" href="order" data-order><span data-buytxt>Choose a plan</span></a><a class="btn white" href="order?type=trial" data-trial><span data-trialtxt>Try BASE free for 14 days</span></a></div>
       <div class="c-now"><b id="cClock">17:00</b><span id="cSess">London is open</span></div>
     </div>
@@ -190,9 +190,9 @@
       <div class="seg" role="group" aria-label="Panel design" id="designSeg"><button type="button" data-d="clock" aria-pressed="true">By the clock</button><button type="button" data-d="day" aria-pressed="false">Always day</button><button type="button" data-d="night" aria-pressed="false">Always night</button></div>
       <p class="soon"><i class="ph-bold ph-clock"></i>New look comes with the next update</p></div>
     <div class="frame" id="frame">
-      <img class="on" data-d="clock" src="img/panel-clock.png" width="264" height="548" alt="DMGT Pro panel, half in the day look and half in the night look" loading="lazy">
-      <img data-d="day" src="img/panel-day.png" width="264" height="548" alt="DMGT Pro panel in the light day look" loading="lazy">
-      <img data-d="night" src="img/panel-night.png" width="264" height="548" alt="DMGT Pro panel in the dark night look" loading="lazy"></div>
+      <img class="on" data-d="clock" src="img/panel-clock.png" width="264" height="548" alt="GT ProDash panel, half in the day look and half in the night look" loading="lazy">
+      <img data-d="day" src="img/panel-day.png" width="264" height="548" alt="GT ProDash panel in the light day look" loading="lazy">
+      <img data-d="night" src="img/panel-night.png" width="264" height="548" alt="GT ProDash panel in the dark night look" loading="lazy"></div>
   </section>
 
   <section class="price" id="pricing">
@@ -216,11 +216,11 @@
   <section class="set"><h2>On your chart in five minutes</h2>
     <ol><li><span>Now</span><div><h3>Pick a plan and pay</h3><p id="setPay">By card, Apple Pay or Google Pay.</p></div></li>
       <li><span>1 minute</span><div><h3>Your key arrives by email</h3><p>With the download link and a setup guide with pictures.</p></div></li>
-      <li><span>5 minutes</span><div><h3>DMGT Pro is on your chart</h3><p>Copy <code>DMGT_Pro.ex5</code> to MQL5\Experts, paste your key and attach it to the chart.</p></div></li></ol></section>
+      <li><span>5 minutes</span><div><h3>GT ProDash is on your chart</h3><p>Copy <code>DMGT_Pro.ex5</code> to MQL5\Experts, paste your key and attach it to the chart.</p></div></li></ol></section>
 
   <section class="faq" id="faq"><h2>Before you buy</h2>
     <div>
-      <details><summary>Does DMGT Pro open trades for me?<i class="ph-bold ph-plus"></i></summary><div class="a">No. It never opens a position. It manages the ones you open: stops, break-even, trailing, closing and claiming profit.</div></details>
+      <details><summary>Does GT ProDash open trades for me?<i class="ph-bold ph-plus"></i></summary><div class="a">No. It never opens a position. It manages the ones you open: stops, break-even, trailing, closing and claiming profit.</div></details>
       <details><summary>Which brokers and accounts does it work with?<i class="ph-bold ph-plus"></i></summary><div class="a">Any MetaTrader 5 broker, demo or live, hedging or netting, on Windows desktop or a Windows VPS. You add one web address to MT5's WebRequest list for the licence check. The guide shows how.</div></details>
       <details id="faqPromoBox" hidden><summary><span>What does <span class="pcode">&nbsp;</span> do exactly?</span><i class="ph-bold ph-plus"></i></summary><div class="a" id="faqPromo"></div></details>
       <details><summary>What is the difference between BASE and PRO?<i class="ph-bold ph-plus"></i></summary><div class="a">BASE is the full panel. PRO adds Telegram: manage trades from your phone, get alerts, a /chart picture, a daily summary and a heads-up before news.</div></details>
@@ -232,7 +232,7 @@
   <section class="final"><h2>Sleep well. Wake up to a managed trade.</h2><p id="finalText">Your key arrives by email in about a minute.</p>
     <div class="c-cta"><a class="btn" href="order" data-order><span data-buytxt>Choose a plan</span></a><a class="btn line" href="order?type=renew">Renew a licence</a></div><div class="sun"></div></section>
 </main>
-<footer class="foot"><p>DMGT Pro is a trade management panel for MetaTrader 5. It does not open trades or give trading advice. Trading involves risk, and you can lose money. The day and the prices shown on this page are made-up examples, and real days also lose.</p>
+<footer class="foot"><p>GT ProDash is the new name of DMGT Pro. GT ProDash is a trade management panel for MetaTrader 5. It does not open trades or give trading advice. Trading involves risk, and you can lose money. The day and the prices shown on this page are made-up examples, and real days also lose.</p>
   <div><a href="order">Order</a><a href="order?type=renew">Renew</a><a href="order?type=trial" data-trial>Free trial</a><a href="account">My licence</a><a href="account#feedback">Feedback</a></div></footer>
 <div class="toast" id="toast" role="status"><i class="ph-fill ph-check-circle"></i><span id="toastTxt"></span></div>
 <script src="season.js"></script>
