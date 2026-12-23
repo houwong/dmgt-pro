@@ -2,19 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  // the site moved: old links keep working and open the same page on the new address
+  if (location.hostname === "dmgt-pro.pages.dev") location.replace("https://gtprodash.pages.dev" + location.pathname + location.search + location.hash);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
   // old links (payment returns, renew links, #order) belong to the order page
   (function () { var s = location.search, h = location.hash;
     if (/[?&](paid|cancel|type|key)=/.test(s) || h === "#order") location.replace("order" + s); })();
 </script>
+<link rel="canonical" href="https://gtprodash.pages.dev/">
 <title>GT ProDash - One-click trade manager for MT5</title>
 <meta name="description" content="GT ProDash looks after your open MetaTrader 5 trades day and night: break-even after costs, 5 trailing modes, profit claiming, news, margin and time guards, Telegram control.">
 <meta name="theme-color" content="#12274d">
 <meta property="og:title" content="GT ProDash - You sleep. The trade doesn't.">
 <meta property="og:description" content="Break-even, trailing, profit claiming and four guards for MetaTrader 5.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://dmgt-pro.pages.dev/img/panel-clock.png">
+<meta property="og:image" content="https://gtprodash.pages.dev/img/panel-clock.png">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
