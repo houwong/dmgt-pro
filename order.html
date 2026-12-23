@@ -5,467 +5,181 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DMGT Pro - Order, renew or try</title>
 <meta name="description" content="Order, renew or try DMGT Pro, the one-click trade manager for MetaTrader 5. Pay by card or PayPal, licence key by email.">
-<meta name="theme-color" content="#0b0c0f">
+<meta name="theme-color" content="#12274d">
 <meta property="og:title" content="DMGT Pro - one-click trade manager for MT5">
 <meta property="og:description" content="Break-even, trailing, profit claiming and risk guards for MetaTrader 5.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/panel-graphite.png">
+<meta property="og:image" content="https://dmgt-pro.pages.dev/img/panel-clock.png">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314161c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' fill='%23e8b63e' text-anchor='middle'%3EDM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="dn.css">
 <style>
-  /* Shape rule: buttons + chips = pill, cards = 20px, inputs + tiles = 12px. One accent: gold. Page theme: dark (brand). */
-  :root {
-    --bg: #0b0c0f; --bg2: #101216; --panel: #13151a; --panel2: #181b21; --line: rgba(255,255,255,.07); --line2: rgba(255,255,255,.13);
-    --text: #eceef3; --dim: #9aa0ae; --mute: #6d7382; --gold: #e8b63e; --gold2: #f4cf72; --gold3: #b98b24; --ink: #17140c;
-    --ok: #3ccf8e; --bad: #ff7a85; --berry: #c7363f; --cream: #f3ecdc;
-    --ease: cubic-bezier(.16, 1, .3, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); min-height: 100dvh;
-         -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
-  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  a { color: var(--gold2); }
-  /* background: a faint live market tape (canvas) + warm light from the top. Fixed, behind everything, never clickable. */
-  #tape { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .9;
-          -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.75) 45%, rgba(0,0,0,.18) 85%);
-                  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.75) 45%, rgba(0,0,0,.18) 85%); }
-  body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background: radial-gradient(1100px 520px at 70% -180px, rgba(232,182,62,.13), transparent 70%),
-                radial-gradient(700px 400px at 0% 110%, rgba(232,182,62,.05), transparent 70%); }
-  .wrap { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-  i.ph, i.ph-bold, i.ph-fill { line-height: 1; }
+/* the page is daytime for BASE and the trial, and night for PRO */
+body{background:#ff9e7a;color:var(--ink);transition:color .4s;min-height:100vh}body.pro{color:#fff}
+.sky{position:fixed;inset:0;z-index:-2;background:var(--day)}.sky::after{content:"";position:absolute;inset:0;background:var(--night);opacity:0;transition:opacity .6s}.pro .sky::after{opacity:1}
+.body2{position:absolute;z-index:-1;right:6vw;top:70px;width:clamp(110px,15vw,220px);aspect-ratio:1;border-radius:50%;background:#fff3d6;transition:translate .7s cubic-bezier(.3,1.2,.5,1),background .5s,scale .7s}.pro .body2{background:#dfe9fa;scale:.62;translate:-3vw -20px}
+.nav a:not(.logo){text-decoration:none}.nav .side{display:flex;gap:24px;align-items:center;font-size:16px}.nav .side a:hover{text-decoration:underline;text-underline-offset:5px}.safe{display:flex;gap:8px;align-items:center}
 
-  /* top bar */
-  .top { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .logo { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
-  .logo b { font-weight: 800; font-size: 21px; letter-spacing: .4px; color: var(--gold); }
-  .logo span { font-weight: 600; font-size: 11px; letter-spacing: 4px; color: var(--text); }
-  .secure { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--dim); }
-  .secure i { font-size: 16px; color: var(--gold); }
+.order{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,5vw,76px);padding:6px var(--pad) 70px;align-items:start;scroll-margin-top:16px}
+.card{background:#fff;color:var(--ink);border-radius:36px;padding:34px clamp(18px,3vw,42px)}
+.card h1{font-size:clamp(32px,3.6vw,48px)}.lead{margin:10px 0 22px;max-width:46ch}
+.sec{margin-top:24px}.label{display:block;font-weight:700;margin-bottom:8px}.label small{font-weight:400;font-size:15px;color:var(--mid)}.help,.err{font-size:15px;margin-top:6px}.help{color:var(--mid)}.err{color:var(--bad);display:none}.bad .err{display:block}
+.card input:not([type=checkbox]):not([type=radio]),.card textarea{width:100%;min-height:54px;padding:0 16px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font-size:17px}.card textarea{padding:13px 16px;min-height:88px;resize:vertical;display:block}
+.card input::placeholder,.card textarea::placeholder{color:#5b7196;opacity:1}.card input:hover,.card textarea:hover{border-color:var(--blue)}.card input:focus,.card textarea:focus{outline:3px solid var(--blue);outline-offset:1px}.card .bad input,.card .bad textarea{border-color:var(--bad)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.info{background:#fff0dc;border-radius:18px;padding:12px 18px;margin-bottom:18px}
 
-  /* hero: asymmetric split */
-  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 44px 0 64px; min-height: min(640px, calc(100dvh - 68px)); }
-  .sale { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 16px 0 6px; border-radius: 99px;
-          background: rgba(232,182,62,.1); border: 1px solid rgba(232,182,62,.32); color: var(--gold2); font-size: 13.5px; font-weight: 600; }
-  .sale .tag { height: 24px; padding: 0 10px; border-radius: 99px; background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; }
-  .sale .clock { font-family: "Geist Mono", monospace; font-weight: 600; color: var(--text); letter-spacing: .3px; }
-  h1 { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.04; letter-spacing: -2px; font-weight: 700; margin: 22px 0 18px; max-width: 13ch; }
-  h1 b { color: var(--gold); font-weight: 700; }
-  .lead { color: var(--dim); font-size: 18px; max-width: 46ch; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{position:relative;border-radius:28px;padding:20px 22px 22px;background:var(--day);cursor:pointer;display:block;box-shadow:inset 0 0 0 3px transparent;transition:border-radius .25s}.plan[data-plan=PRO]{background:var(--night);color:#fff}.plan:hover{border-radius:40px}
+.plan input{position:absolute;opacity:0;width:1px;height:1px}.plan:has(:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.ph-row{display:flex;justify-content:space-between;align-items:center}.nm{font-size:28px;font-weight:700}.radio{width:28px;height:28px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center}.plan.on .radio::after{content:"";width:14px;height:14px;border-radius:50%;background:currentColor}
+.plan.on{outline:4px solid var(--orange);outline-offset:3px}.plan .ds{margin-top:2px}.price{margin:16px 0 12px;font-variant-numeric:tabular-nums}.price s{font-size:20px;margin-right:8px;opacity:.85}.price b{font-size:56px;line-height:1;letter-spacing:-.03em}.price small{font-size:16px;margin-left:6px}
+.xp,.next{display:flex;gap:7px;align-items:center;font-size:15px;margin-top:6px}.save{position:absolute;right:62px;top:20px;background:#fff;color:var(--ink);border-radius:99px;font-size:14px;font-weight:700;padding:3px 11px}
+.plan ul{display:grid;gap:6px;font-size:16px}.plan li{display:flex;gap:9px;line-height:1.35}.plan li i{margin-top:3px;flex:none}
+.coderow{display:flex;gap:8px}.coderow input{flex:1}.apply{border:0;border-radius:18px;background:var(--ink);color:#fff;font-weight:700;padding:0 24px}.apply:hover{background:#27509a}.codemsg{font-size:15px;margin-top:6px}.codemsg:empty{display:none}.codemsg.ok{color:var(--ok);font-weight:600}.codemsg.no{color:var(--bad)}
+.trialbox{display:flex;gap:16px;background:var(--day);border-radius:28px;padding:22px}.trialbox i{font-size:34px}.trialbox b{font-size:22px;display:block}.trialbox p{margin-top:4px}
+.mpicks{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.mpick{border:0;border-radius:18px;background:var(--pale);padding:12px 16px;display:flex;gap:12px;align-items:center;text-align:left;min-height:66px}.mpick i{font-size:28px;flex:none}.mpick b,.mpick small{display:block}.mpick small{font-size:14.5px;line-height:1.3}.mpick:hover{background:#d3e1f3}.mpick[aria-pressed=true]{background:var(--ink);color:#fff}
+.check{display:flex;gap:14px;align-items:flex-start;cursor:pointer;font-size:16px;line-height:1.4}.check input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--blue)}.check.bad{color:var(--bad)}.check.bad input{outline:3px solid var(--bad);outline-offset:2px}
+.submit{width:100%;min-height:66px;font-size:20px;margin-top:24px}.submit .pill{margin-left:6px;font-variant-numeric:tabular-nums}
+.formerr{display:none;margin-top:14px;background:#ffe4de;color:#8f1f11;border-radius:18px;padding:12px 18px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:15px}.trust span{display:inline-flex;gap:7px;align-items:center}
+.done{display:none;padding-block:56px}.badge{width:84px;height:84px;border-radius:50%;background:var(--day);display:grid;place-items:center;font-size:38px;margin-bottom:22px}.badge.ok{background:var(--blue);color:#fff}.done h2{font-size:clamp(34px,4vw,52px)}.done p{margin:14px 0 22px;max-width:50ch;font-size:19px}.methods{margin-top:16px;font-size:15px;max-width:52ch}.ref{margin-top:18px;font-weight:600;font-variant-numeric:tabular-nums}
 
-  /* buttons */
-  .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px;
-         padding: 0 28px; border-radius: 99px; border: 0; cursor: pointer; font: 700 16px "Geist", sans-serif; text-decoration: none; white-space: nowrap;
-         transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s, color .2s; }
-  .btn i { font-size: 18px; transition: transform .35s var(--ease); }
-  .btn:hover i.go { transform: translateX(4px); }
-  .btn:active { transform: scale(.97); }
-  /* primary CTA: travelling gold edge + timed sheen + breathing glow + magnetic pull + click ripple (all off under reduced motion) */
-  @property --edge { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-  .btn-gold { color: var(--ink); border: 2px solid transparent;
-              background: linear-gradient(180deg, var(--gold2), var(--gold) 55%, #d9a22c) padding-box,
-                          conic-gradient(from var(--edge), #b98b24 0deg, #fff6d8 40deg, #f4cf72 80deg, #b98b24 140deg, #b98b24 360deg) border-box;
-              box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(120,80,10,.35), 0 14px 34px -12px rgba(232,182,62,.55);
-              animation: edge 4s linear infinite, breathe 3.2s ease-in-out infinite;
-              transform: translate(var(--mx, 0px), var(--my, 0px)); }
-  .btn-gold::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg);
-                      background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); animation: sheen 4.6s var(--ease) infinite 1.2s; }
-  .btn-gold:hover { transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 2px));
-                    box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(120,80,10,.35), 0 22px 48px -12px rgba(232,182,62,.8); }
-  .btn-gold:hover::before { animation: sheen .9s var(--ease); }
-  .btn-gold:active { transform: translate(var(--mx, 0px), var(--my, 0px)) scale(.97); }
-  .btn-gold .pill { height: 28px; padding: 0 11px; border-radius: 99px; background: rgba(23,20,12,.88); color: var(--gold2);
-                    font: 600 13.5px "Geist Mono", monospace; display: inline-flex; align-items: center; letter-spacing: .2px;
-                    box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
-  .ripple { position: absolute; z-index: -1; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: rgba(255,255,255,.55);
-            transform: scale(0); animation: ripple .65s var(--ease) forwards; pointer-events: none; }
-  @keyframes ripple { to { transform: scale(26); opacity: 0; } }
-  @keyframes sheen { 0% { left: -60%; } 22%, 100% { left: 130%; } }
-  @keyframes edge { to { --edge: 360deg; } }
-  @keyframes breathe { 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(120,80,10,.35), 0 18px 46px -10px rgba(232,182,62,.78); } }
-  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line2); }
-  .btn-ghost:hover { border-color: rgba(232,182,62,.6); color: var(--gold2); transform: translateY(-2px); }
-  .btn[disabled] { cursor: wait; opacity: .85; }
-  .btn .spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(23,20,12,.25); border-top-color: var(--ink); animation: sp .7s linear infinite; display: none; }
-  .btn.busy .spin { display: block; } .btn.busy i.go { display: none; }
-  @keyframes sp { to { transform: rotate(360deg); } }
+.sum{position:sticky;top:20px;padding-top:26px}.sum .big{font-size:22px}.sum .big b{font-size:34px;margin-right:10px}
+.total b{display:block;font-size:clamp(92px,12vw,184px);line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums;transition:opacity .2s}.total b.loading{opacity:.45}.total span{font-size:18px}.saved,.nextnote{font-size:19px;min-height:0}.saved:empty,.nextnote:empty{display:none}
+.kv{margin:22px 0 0;max-width:430px;font-size:16px;font-variant-numeric:tabular-nums}.kv div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.offer{max-width:470px;background:#fff;color:var(--ink);border-radius:28px;padding:18px 20px;margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}.offer>i{font-size:30px;color:var(--orange)}.offer b{font-size:18px;line-height:1.25;display:block}.offer p{font-size:15.5px;margin-top:4px}.offer .code{font-weight:700}.offer .right{grid-column:2;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-variant-numeric:tabular-nums}.on-tag{display:inline-flex;gap:6px;align-items:center;color:var(--ok);font-weight:700}.use{border:0;border-radius:99px;background:var(--ink);color:#fff;min-height:44px;padding:0 18px;font-weight:700}
+.offer.pop{animation:nod .4s}@keyframes nod{40%{scale:1.03}}
+.salechip{display:inline-flex;flex-wrap:wrap;gap:4px 12px;background:#fff;color:var(--ink);border-radius:20px;padding:10px 18px;margin-top:22px}.salechip .tag{font-weight:700}.salechip .clock{font-variant-numeric:tabular-nums;font-weight:700}
+.steps{margin-top:30px;max-width:450px}.steps li{display:grid;grid-template-columns:78px 1fr;gap:34px;padding-bottom:22px;position:relative}.steps li>span{text-align:right;font-weight:600}.steps li::before{content:"";position:absolute;left:88px;top:7px;width:14px;height:14px;border-radius:50%;background:currentColor}.steps li:not(:last-child)::after{content:"";position:absolute;left:94px;top:20px;bottom:-8px;width:2px;background:currentColor;opacity:.6}.steps b{display:block;font-size:19px;line-height:1.3}.steps div span{font-size:16px}
 
-  /* compact intro (the landing page has the big hero) */
-  .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 30px; flex-wrap: wrap; padding: 30px 0 22px; }
-  .intro h1 { font-size: clamp(32px, 4.2vw, 46px); margin: 0; max-width: none; letter-spacing: -1.6px; }
-  .intro .lead { font-size: 16.5px; margin-top: 8px; }
-  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); text-decoration: none; font-size: 14px; font-weight: 500; }
-  .back:hover { color: var(--gold2); }
-
-  /* Christmas offer strip: a ticket with a candy-stripe edge (the only place the season colour is used) */
-  .xmas { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 14px 20px; align-items: center; margin-bottom: 22px;
-          padding: 16px 20px 16px 30px; border-radius: 16px; background: var(--cream); color: #2a1f12; overflow: hidden; box-shadow: 0 24px 50px -24px rgba(0,0,0,.7); }
-  .xmas::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(135deg, var(--berry) 0 7px, var(--cream) 7px 13px); }
-  .xmas .gi { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: rgba(199,54,63,.1); color: var(--berry); font-size: 24px; }
-  .xmas b { font-size: 16px; display: block; } .xmas p { font-size: 14px; color: #5a4930; margin-top: 1px; }
-  .xmas .code { font: 800 15px "Geist Mono", monospace; letter-spacing: 1px; padding: 2px 8px; border-radius: 6px; border: 1.5px dashed #b9ab8a; color: #1d150b; }
-  .xmas .right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
-  .xmas .clock2 { font: 700 15px "Geist Mono", monospace; font-variant-numeric: tabular-nums; color: #1d150b; }
-  .xmas .clock2 small { display: block; font: 600 11px "Geist", sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #8a6a3a; }
-  .xmas .on-tag { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 99px; background: #1d150b; color: var(--cream); font-size: 13px; font-weight: 600; }
-  .xmas .on-tag i { color: #8ee0b5; }
-  .xmas button.use { height: 38px; padding: 0 18px; border-radius: 99px; border: 0; background: var(--berry); color: #fff; font: 700 14px "Geist", sans-serif; cursor: pointer;
-                     transition: transform .2s var(--ease), filter .2s; }
-  .xmas button.use:hover { filter: brightness(1.08); } .xmas button.use:active { transform: scale(.96); }
-  .xmas.pop { animation: xpop .6s var(--spring); }
-  @keyframes xpop { 0% { transform: scale(.98); } 60% { transform: scale(1.01); } 100% { transform: none; } }
-
-  /* payment method */
-  .mpicks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .mpick { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: #0f1115; color: var(--text);
-           cursor: pointer; text-align: left; font-family: inherit; transition: border-color .2s, background .2s, transform .2s var(--ease); }
-  .mpick i { font-size: 24px; color: var(--dim); } .mpick b { display: block; font-size: 15px; } .mpick small { display: block; color: var(--dim); font-size: 12.5px; }
-  .mpick:hover { border-color: var(--line2); } .mpick:active { transform: scale(.985); }
-  .mpick[aria-pressed="true"] { border-color: var(--gold); background: linear-gradient(180deg, rgba(232,182,62,.08), rgba(232,182,62,.015)); box-shadow: 0 0 0 3px rgba(232,182,62,.12); }
-  .mpick[aria-pressed="true"] i { color: var(--gold); }
-  .mpick:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .price .xp { flex-basis: 100%; font-size: 12.5px; color: var(--gold2); display: inline-flex; align-items: center; gap: 5px; }
-
-  /* order section */
-  .order { display: grid; grid-template-columns: 1fr 370px; gap: 26px; align-items: start; padding-bottom: 72px; scroll-margin-top: 16px; }
-  .card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 20px; }
-  form.card { padding: 30px; }
-  h2 { font-size: 28px; letter-spacing: -.8px; line-height: 1.15; margin-bottom: 20px; }
-
-  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; gap: 4px; background: #0c0d11; border: 1px solid var(--line); border-radius: 99px; }
-  .seg button { height: 42px; border: 0; border-radius: 99px; background: transparent; color: var(--dim); font: 600 14px "Geist", sans-serif; cursor: pointer;
-                display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: background .2s, color .2s, transform .2s var(--ease); }
-  .seg button i { font-size: 16px; }
-  .seg button:hover { color: var(--text); }
-  .seg button:active { transform: scale(.97); }
-  .seg button[aria-pressed="true"] { background: #262a33; color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 6px 16px rgba(0,0,0,.35); }
-  .seg button[aria-pressed="true"] i { color: var(--gold); }
-  .seg button:focus-visible, .plan:focus-within, .check input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-
-  .sec { margin-top: 26px; }
-  .label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; font-weight: 600; margin-bottom: 9px; }
-  .label small { font-weight: 500; color: var(--mute); font-size: 12.5px; }
-  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-
-  /* plan tiles */
-  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .plan { position: relative; display: block; cursor: pointer; border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: #0f1115;
-          transition: border-color .2s, background .2s, transform .25s var(--ease); }
-  .plan input { position: absolute; opacity: 0; pointer-events: none; }
-  .plan:hover { border-color: var(--line2); transform: translateY(-2px); }
-  .plan:active { transform: scale(.985); }
-  .plan.on { border-color: var(--gold); background: linear-gradient(180deg, rgba(232,182,62,.08), rgba(232,182,62,.015)); box-shadow: 0 0 0 3px rgba(232,182,62,.12); }
-  .plan .ph-row { display: flex; align-items: center; justify-content: space-between; }
-  .plan .nm { font-weight: 800; font-size: 17px; letter-spacing: .6px; }
-  .plan .radio { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--line2); display: grid; place-items: center; transition: border-color .2s; }
-  .plan.on .radio { border-color: var(--gold); }
-  .plan .radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); transform: scale(0); transition: transform .3s var(--ease); }
-  .plan.on .radio::after { transform: scale(1); }
-  .plan .ds { color: var(--dim); font-size: 13px; margin-top: 3px; }
-  .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 12px; }
-  .price s { color: var(--mute); font-size: 14px; }
-  .price b { font-size: 26px; letter-spacing: -.8px; color: var(--text); font-weight: 700; }
-  .price small { color: var(--dim); font-size: 13px; }
-  .price .next { flex-basis: 100%; font-size: 12.5px; color: var(--gold2); display: inline-flex; align-items: center; gap: 5px; }
-  .price .next i { font-size: 13px; }
-  .nextnote { margin-top: 2px; text-align: right; font-size: 12.5px; color: var(--dim); min-height: 18px; }
-  .save { position: absolute; top: -11px; right: 14px; height: 22px; padding: 0 10px; border-radius: 99px; background: var(--gold); color: var(--ink);
-          font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; }
-  .plan ul { list-style: none; margin-top: 12px; display: grid; gap: 6px; }
-  .plan li { display: flex; gap: 8px; font-size: 13px; color: #c5c9d3; }
-  .plan li i { flex: none; color: var(--gold); font-size: 15px; margin-top: 2px; }
-  .trialbox { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 18px; border-radius: 12px;
-              border: 1px solid rgba(232,182,62,.35); background: linear-gradient(180deg, rgba(232,182,62,.08), rgba(232,182,62,.02)); }
-  .trialbox > i { font-size: 28px; color: var(--gold); }
-  .trialbox b { font-size: 17px; display: block; }
-  .trialbox p { color: var(--dim); font-size: 14px; margin-top: 4px; }
-
-  /* inputs */
-  .field { display: flex; flex-direction: column; }
-  input[type=text], input[type=email], textarea { width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line2); background: #0c0d11;
-    color: var(--text); font: 500 15px "Geist", sans-serif; transition: border-color .2s, box-shadow .2s; }
-  textarea { height: 86px; padding: 12px 14px; resize: vertical; line-height: 1.45; }
-  input::placeholder, textarea::placeholder { color: #6a7080; }
-  input:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,182,62,.18); }
-  .mono { font-family: "Geist Mono", ui-monospace, monospace !important; letter-spacing: 1px; text-transform: uppercase; }
-  .help { font-size: 12.5px; color: var(--mute); margin-top: 7px; }
-  .bad input, .bad textarea { border-color: var(--bad); }
-  .err { display: none; font-size: 12.5px; color: var(--bad); margin-top: 7px; }
-  .bad .err { display: block; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .coderow { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-  .apply { height: 48px; padding: 0 22px; border-radius: 99px; border: 1px solid var(--line2); background: #1c1f26; color: var(--text); font: 600 14px "Geist", sans-serif;
-           cursor: pointer; transition: border-color .2s, color .2s, transform .2s var(--ease); }
-  .apply:hover { border-color: var(--gold); color: var(--gold2); } .apply:active { transform: scale(.96); }
-  .codemsg { font-size: 13px; margin-top: 8px; min-height: 18px; color: var(--dim); }
-  .codemsg.ok { color: var(--ok); } .codemsg.no { color: var(--bad); }
-  .check { display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; color: var(--dim); cursor: pointer; }
-  .check input { appearance: none; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 6px; border: 1.5px solid var(--line2); background: #0c0d11; cursor: pointer; display: grid; place-items: center; }
-  .check input:checked { background: var(--gold); border-color: var(--gold); }
-  .check input:checked::after { content: ""; width: 9px; height: 5px; border: 2px solid var(--ink); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
-  .check.bad { color: var(--bad); }
-  .info { margin-bottom: 20px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(255,255,255,.03); color: var(--dim); font-size: 14px; }
-  .formerr { display: none; margin-top: 14px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,122,133,.35); background: rgba(255,122,133,.08); color: #ffc0c6; font-size: 14px; }
-  .submit { width: 100%; margin-top: 26px; height: 58px; font-size: 17px; }
-
-  .trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 13px; color: var(--mute); }
-  .trust span { display: inline-flex; align-items: center; gap: 6px; } .trust i { font-size: 15px; color: var(--dim); }
-
-  /* summary */
-  aside.card { padding: 26px; position: sticky; top: 20px; }
-  .sum h3 { font-size: 14px; font-weight: 600; color: var(--dim); }
-  .sum .big { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; }
-  .sum .big b { font-size: 30px; font-weight: 800; letter-spacing: -.6px; }
-  .sum .big span { color: var(--dim); font-size: 15px; }
-  .kv { margin-top: 18px; display: grid; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .kv div { display: flex; justify-content: space-between; font-size: 14px; }
-  .kv span:first-child { color: var(--dim); }
-  .kv span:last-child { font-weight: 600; }
-  #sList, #sPrice, #sDisc { font-family: "Geist Mono", monospace; }
-  .kv .neg span:last-child { color: var(--gold2); }
-  .kv s { color: var(--mute); font-weight: 500; }
-  .total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; }
-  .total span { color: var(--dim); font-size: 14px; }
-  .total b { font-family: "Geist Mono", monospace; font-size: 30px; letter-spacing: -1px; color: var(--gold2); }
-  .total b.loading { opacity: .45; }
-  .saved { margin-top: 6px; text-align: right; font-size: 13px; color: var(--gold2); min-height: 19px; }
-  .steps { margin-top: 22px; display: grid; gap: 16px; }
-  .step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; font-size: 13.5px; color: var(--dim); }
-  .step b { color: var(--text); font-weight: 600; display: block; font-size: 14px; }
-  .step i { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line2); display: grid; place-items: center; font-size: 17px; color: var(--gold); }
-
-  /* result panels */
-  .done { display: none; text-align: center; padding: 48px 30px 44px; }
-  .done .badge { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; font-size: 30px;
-                 background: rgba(232,182,62,.12); border: 1px solid rgba(232,182,62,.4); color: var(--gold); animation: pop .6s var(--ease) both; }
-  .done .badge.ok { background: rgba(60,207,142,.12); border-color: rgba(60,207,142,.4); color: var(--ok); }
-  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .done h2 { margin: 20px 0 0; }
-  .done p { color: var(--dim); margin: 10px auto 0; max-width: 440px; font-size: 15.5px; }
-  .done .btn { margin-top: 24px; }
-  .done .methods { margin-top: 14px; font-size: 13px; color: var(--mute); }
-  .done .ref { display: inline-block; margin-top: 18px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line2); font: 500 13px "Geist Mono", monospace; color: var(--dim); }
-  footer { position: relative; z-index: 2; text-align: center; color: var(--mute); font-size: 12.5px; padding: 0 24px 40px; }
-
-  /* entrance (state: page ready) */
-  .rise { opacity: 0; transform: translateY(18px); }
-  .ready .rise { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
-
-  [hidden] { display: none !important; }
-  @media (max-width: 960px) {
-    .order { grid-template-columns: 1fr; } aside.card { position: static; }
-    .xmas { grid-template-columns: auto 1fr; } .xmas .right { grid-column: 1 / -1; justify-content: space-between; }
-  }
-  @media (max-width: 560px) {
-    .wrap { padding: 0 16px; } form.card { padding: 22px 16px; } aside.card { padding: 22px 16px; }
-    .plans, .row2, .mpicks { grid-template-columns: 1fr; } .secure span { display: none; } .lead { font-size: 16px; }
-    .seg button { font-size: 13px; gap: 5px; } .seg button i { display: none; }
-    .xmas { padding: 16px 16px 16px 24px; gap: 12px; } .xmas .gi { width: 40px; height: 40px; font-size: 21px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-    .rise { opacity: 1; transform: none; }
-  }
+@media(max-width:980px){.order{grid-template-columns:minmax(0,1fr);gap:8px;padding-inline:8px}.sum{position:static;order:-1;padding:0 12px 14px}.sum .steps{display:none}.total b{font-size:92px}.kv{display:none}.offer{max-width:none;margin-top:14px}.body2{right:16px;top:96px;width:104px}.card{border-radius:30px}}
+@media(max-width:560px){.plans,.row2{grid-template-columns:minmax(0,1fr)}.mpicks{grid-auto-flow:row}.nav .side a{display:none}.seg button{padding:0 8px;font-size:16px}.seg button i{display:none}.plan ul{display:none}.price{margin-bottom:0}.card{padding:26px 18px}}
 </style>
 </head>
-<body>
-<canvas id="tape" aria-hidden="true"></canvas>
-<div class="wrap">
-  <header class="top">
-    <a class="logo" href="./"><b>DMGT</b><span>PRO</span></a>
-    <div class="secure"><i class="ph-fill ph-lock-simple"></i><span id="secureTxt">Secure checkout</span></div>
-  </header>
+<body class="pro">
+<div class="sky" aria-hidden="true"></div><div class="body2" aria-hidden="true"></div>
+<header class="nav">
+  <a class="logo" href="./" aria-label="DMGT Pro, back to the home page"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="lm"><rect width="48" height="48" fill="#fff"/><path d="M-2 36H16V26H26V16H50" fill="none" stroke="#000" stroke-width="5"/></mask></defs><path d="M4 2H22A22 22 0 0 1 22 46H4Z" fill="currentColor" mask="url(#lm)"/></svg><span>DMGT<i>Pro</i></span></a>
+  <div class="side"><a href="./">What it does</a><a href="account">My licence</a><span class="safe"><i class="ph-fill ph-lock-simple"></i><span id="secureTxt">Secure checkout</span></span></div>
+</header>
 
-  <section class="intro">
-    <div>
-      <a class="back rise" href="./"><i class="ph ph-arrow-left"></i>What DMGT Pro does</a>
-      <h1 class="rise" style="--d:1">Get <b>DMGT Pro</b></h1>
-      <p class="lead rise" style="--d:2">Pick a plan, pay, and your licence key arrives by email within a minute.</p>
+<main class="order" id="order">
+  <div>
+    <form class="card" id="f" novalidate>
+      <div class="info" id="cancelInfo" hidden>Payment cancelled. Nothing was charged, you can try again below.</div>
+      <h1 id="formTitle">Choose your plan</h1>
+      <p class="lead">Your licence key arrives by email within a minute.</p>
+      <div class="seg" role="group" aria-label="What do you need">
+        <button type="button" data-type="new" aria-pressed="true"><i class="ph ph-key"></i>New licence</button>
+        <button type="button" data-type="renew" aria-pressed="false"><i class="ph ph-arrows-clockwise"></i>Renew</button>
+        <button type="button" data-type="trial" aria-pressed="false" id="segTrial" hidden><i class="ph ph-gift"></i>Free trial</button>
+      </div>
+
+      <div class="sec field" id="keyBox" hidden>
+        <label class="label" for="key">Licence key <small>from your welcome email</small></label>
+        <input type="text" id="key" class="mono" placeholder="DMGT-XXXX-XXXX-XXXX-XXXX" autocomplete="off" maxlength="24">
+        <div class="err">Enter your key in the form DMGT-XXXX-XXXX-XXXX-XXXX.</div>
+      </div>
+
+      <div class="sec" id="trialBox" hidden>
+        <div class="trialbox"><i class="ph-fill ph-gift"></i>
+          <div><b id="trialTitle">BASE free for 14 days</b><p>No card needed. The full BASE panel on one computer. One trial per person and per computer. Upgrade any time from the email we send you.</p></div></div>
+      </div>
+
+      <div id="planBox">
+        <div class="sec">
+          <div class="plans" role="radiogroup" aria-label="Plan">
+            <label class="plan" data-plan="BASE">
+              <span class="save" data-save="BASE" hidden></span><input type="radio" name="edition" value="BASE">
+              <div class="ph-row"><span class="nm">BASE</span><span class="radio"></span></div>
+              <div class="ds">The full trade panel</div>
+              <div class="price" data-price="BASE"></div>
+              <ul><li><i class="ph-bold ph-check"></i>Break-even, 5 trailing modes, runner</li><li><i class="ph-bold ph-check"></i>Claim preview, Clear &amp; keep</li><li><i class="ph-bold ph-check"></i>News, margin and time guards</li></ul>
+            </label>
+            <label class="plan" data-plan="PRO">
+              <span class="save" data-save="PRO" hidden></span><input type="radio" name="edition" value="PRO">
+              <div class="ph-row"><span class="nm">PRO</span><span class="radio"></span></div>
+              <div class="ds">Panel plus Telegram control</div>
+              <div class="price" data-price="PRO"></div>
+              <ul><li><i class="ph-bold ph-check"></i>Everything in BASE</li><li><i class="ph-bold ph-check"></i>Control trades from your phone</li><li><i class="ph-bold ph-check"></i>Alerts, /chart, daily summary</li></ul>
+            </label>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="label">How long?</div>
+          <div class="seg" role="group" aria-label="Duration" id="dur"><button type="button" data-dur="1 Month" aria-pressed="true">1 Month</button><button type="button" data-dur="Lifetime" aria-pressed="false">Lifetime</button></div>
+        </div>
+        <div class="sec field">
+          <label class="label" for="code">Discount code <small>optional</small></label>
+          <div class="coderow"><input type="text" id="code" class="mono" placeholder="Enter code" maxlength="30" autocomplete="off"><button type="button" class="apply" id="applyCode">Apply</button></div>
+          <div class="codemsg" id="codeMsg" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="sec row2">
+        <div class="field" id="nameBox"><label class="label" for="name">Full name</label><input type="text" id="name" placeholder="Your name" autocomplete="name" maxlength="120"><div class="err">Please enter your name.</div></div>
+        <div class="field" id="emailBox"><label class="label" for="email">Email</label><input type="email" id="email" placeholder="you@example.com" autocomplete="email" maxlength="160"><div class="err">Please enter a valid email.</div></div>
+      </div>
+      <div class="sec field"><label class="label" for="contact">Telegram or WhatsApp <small>optional</small></label><input type="text" id="contact" placeholder="@username or +60 12-345 6789" maxlength="80"><div class="help">Only used to reach you about your order.</div></div>
+      <div class="sec field"><label class="label" for="notes">Note <small>optional</small></label><textarea id="notes" placeholder="Referral, question or your MT5 broker" maxlength="500"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="sec" id="methodBox">
+        <div class="label">Pay with</div>
+        <div class="mpicks" role="group" aria-label="Payment method">
+          <button type="button" class="mpick" data-method="card" aria-pressed="true"><i class="ph ph-credit-card"></i><span><b>Card</b><small>Visa, Mastercard, Apple Pay, Google Pay</small></span></button>
+          <button type="button" class="mpick" data-method="paypal" aria-pressed="false" id="mPaypal" hidden><i class="ph ph-paypal-logo"></i><span><b>PayPal</b><small>PayPal balance or a card in PayPal</small></span></button>
+        </div>
+      </div>
+
+      <div class="sec"><label class="check" id="agreeBox"><input type="checkbox" id="agree"><span>I understand DMGT Pro manages my existing MetaTrader 5 positions and does not open trades, and that trading involves risk.</span></label></div>
+      <button class="btn submit" type="submit" id="go"><span class="spin"></span><span id="goTxt">Continue to payment</span></button>
+      <div class="formerr" id="formErr" role="alert"></div>
+      <div class="trust"><span><i class="ph ph-lock-simple"></i><span id="trustPay">Secure payment by Stripe</span></span><span><i class="ph ph-arrows-clockwise"></i>Free updates</span><span><i class="ph ph-desktop"></i>MT5 desktop and VPS</span></div>
+    </form>
+
+    <div class="card done" id="pay" aria-live="polite">
+      <div class="badge"><i class="ph-fill ph-credit-card"></i></div><h2>Almost done</h2>
+      <p id="payText">Complete your payment on Stripe's secure page.</p>
+      <a class="btn" id="payLink" href="#"><span id="payLabel">Pay securely</span></a>
+      <div class="methods" id="payMethods">Card, Apple Pay or Google Pay, processed by Stripe. We never see your card details.</div>
+      <div class="ref" id="payRef"></div>
     </div>
-    <div class="sale rise" style="--d:2" id="saleChip" hidden><span class="tag" id="saleTag">Sale</span><span id="saleText"></span></div>
-  </section>
-
-  <div class="xmas rise" style="--d:3" id="xmas" hidden>
-    <div class="gi"><i class="ph-fill ph-gift"></i></div>
-    <div><b id="xTitle">Christmas offer: 50% off the normal price</b><p>Code <span class="code" id="xCode">XMAS50</span> <span id="xSub">works on every plan, new licences and renewals.</span></p></div>
-    <div class="right">
-      <div class="clock2"><small>Ends in</small><span id="xClock">--</span></div>
-      <span class="on-tag" id="xOn" hidden><i class="ph-bold ph-check"></i>Applied</span>
-      <button class="use" type="button" id="xUse">Apply code</button>
+    <div class="card done" id="done" aria-live="polite">
+      <div class="badge ok"><i class="ph-bold ph-check"></i></div><h2 id="doneTitle">Order received</h2><p id="doneText"></p><div class="ref" id="doneRef"></div>
     </div>
   </div>
 
-  <section class="order" id="order">
-    <div>
-      <form class="card" id="f" novalidate>
-        <div class="info" id="cancelInfo" hidden>Payment cancelled. Nothing was charged, you can try again below.</div>
-        <h2 id="formTitle">Choose your plan</h2>
-        <div class="seg" role="group" aria-label="What do you need">
-          <button type="button" data-type="new" aria-pressed="true"><i class="ph ph-key"></i>New licence</button>
-          <button type="button" data-type="renew" aria-pressed="false"><i class="ph ph-arrows-clockwise"></i>Renew</button>
-          <button type="button" data-type="trial" aria-pressed="false" id="segTrial" hidden><i class="ph ph-gift"></i>Free trial</button>
-        </div>
-
-        <div class="sec field" id="keyBox" hidden>
-          <label class="label" for="key">Licence key <small>from your welcome email</small></label>
-          <input type="text" id="key" class="mono" placeholder="DMGT-XXXX-XXXX-XXXX-XXXX" autocomplete="off" maxlength="24">
-          <div class="err">Enter your key in the form DMGT-XXXX-XXXX-XXXX-XXXX.</div>
-        </div>
-
-        <div class="sec" id="trialBox" hidden>
-          <div class="trialbox">
-            <i class="ph-fill ph-gift"></i>
-            <div><b id="trialTitle">BASE free for 14 days</b>
-              <p>No card needed. The full BASE panel on one computer. One trial per person and per computer. Upgrade any time from the email we send you.</p></div>
-          </div>
-        </div>
-
-        <div id="planBox">
-          <div class="sec">
-            <div class="label">Edition</div>
-            <div class="plans" role="radiogroup" aria-label="Edition">
-              <label class="plan" data-plan="BASE">
-                <span class="save" data-save="BASE" hidden></span>
-                <input type="radio" name="edition" value="BASE">
-                <div class="ph-row"><span class="nm">BASE</span><span class="radio"></span></div>
-                <div class="ds">The full trade panel</div>
-                <div class="price" data-price="BASE"></div>
-                <ul>
-                  <li><i class="ph-bold ph-check"></i>Break-even, 5 trailing modes, runner</li>
-                  <li><i class="ph-bold ph-check"></i>Claim preview, Clear &amp; keep</li>
-                  <li><i class="ph-bold ph-check"></i>News, margin and time guards</li>
-                </ul>
-              </label>
-              <label class="plan" data-plan="PRO">
-                <span class="save" data-save="PRO" hidden></span>
-                <input type="radio" name="edition" value="PRO">
-                <div class="ph-row"><span class="nm">PRO</span><span class="radio"></span></div>
-                <div class="ds">Panel plus Telegram control</div>
-                <div class="price" data-price="PRO"></div>
-                <ul>
-                  <li><i class="ph-bold ph-check"></i>Everything in BASE</li>
-                  <li><i class="ph-bold ph-check"></i>Control trades from your phone</li>
-                  <li><i class="ph-bold ph-check"></i>Alerts, /chart, daily summary</li>
-                </ul>
-              </label>
-            </div>
-          </div>
-
-          <div class="sec">
-            <div class="label">Duration</div>
-            <div class="seg" role="group" aria-label="Duration" id="dur">
-              <button type="button" data-dur="1 Month" aria-pressed="true">1 Month</button>
-              <button type="button" data-dur="Lifetime" aria-pressed="false">Lifetime</button>
-            </div>
-          </div>
-
-          <div class="sec field">
-            <label class="label" for="code">Discount code <small>optional</small></label>
-            <div class="coderow">
-              <input type="text" id="code" class="mono" placeholder="ENTER CODE" maxlength="30" autocomplete="off">
-              <button type="button" class="apply" id="applyCode">Apply</button>
-            </div>
-            <div class="codemsg" id="codeMsg" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <div class="sec row2">
-          <div class="field" id="nameBox">
-            <label class="label" for="name">Full name</label>
-            <input type="text" id="name" placeholder="Your name" autocomplete="name" maxlength="120">
-            <div class="err">Please enter your name.</div>
-          </div>
-          <div class="field" id="emailBox">
-            <label class="label" for="email">Email</label>
-            <input type="email" id="email" placeholder="you@example.com" autocomplete="email" maxlength="160">
-            <div class="err">Please enter a valid email.</div>
-          </div>
-        </div>
-
-        <div class="sec field">
-          <label class="label" for="contact">Telegram or WhatsApp <small>optional</small></label>
-          <input type="text" id="contact" placeholder="@username or +60 12-345 6789" maxlength="80">
-          <div class="help">Only used to reach you about your order.</div>
-        </div>
-
-        <div class="sec field">
-          <label class="label" for="notes">Note <small>optional</small></label>
-          <textarea id="notes" placeholder="Referral, question or your MT5 broker" maxlength="500"></textarea>
-        </div>
-
-        <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
-
-        <div class="sec" id="methodBox">
-          <div class="label">Pay with</div>
-          <div class="mpicks" role="group" aria-label="Payment method">
-            <button type="button" class="mpick" data-method="card" aria-pressed="true"><i class="ph ph-credit-card"></i><span><b>Card</b><small>Visa, Mastercard, Apple Pay, Google Pay</small></span></button>
-            <button type="button" class="mpick" data-method="paypal" aria-pressed="false" id="mPaypal" hidden><i class="ph ph-paypal-logo"></i><span><b>PayPal</b><small>PayPal balance or a card in PayPal</small></span></button>
-          </div>
-        </div>
-
-        <div class="sec">
-          <label class="check" id="agreeBox"><input type="checkbox" id="agree">
-            <span>I understand DMGT Pro manages my existing MetaTrader 5 positions and does not open trades, and that trading involves risk.</span></label>
-        </div>
-
-        <button class="btn btn-gold submit" type="submit" id="go"><span class="spin"></span><span id="goTxt">Continue to payment</span><i class="ph-bold ph-arrow-right go"></i></button>
-        <div class="formerr" id="formErr" role="alert"></div>
-        <div class="trust">
-          <span><i class="ph ph-lock-simple"></i><span id="trustPay">Secure payment by Stripe</span></span>
-          <span><i class="ph ph-envelope-simple"></i>Key by email</span>
-          <span><i class="ph ph-arrows-clockwise"></i>Free updates</span>
-          <span><i class="ph ph-desktop"></i>MT5 desktop and VPS</span>
-        </div>
-      </form>
-
-      <div class="card done" id="pay" aria-live="polite">
-        <div class="badge"><i class="ph-fill ph-credit-card"></i></div>
-        <h2>Almost done</h2>
-        <p id="payText">Complete your payment on Stripe's secure page.</p>
-        <a class="btn btn-gold" id="payLink" href="#"><span id="payLabel">Pay securely</span><i class="ph-bold ph-arrow-right go"></i></a>
-        <div class="methods" id="payMethods">Card, Apple Pay or Google Pay, processed by Stripe. We never see your card details.</div>
-        <div class="ref" id="payRef"></div>
-      </div>
-
-      <div class="card done" id="done" aria-live="polite">
-        <div class="badge ok"><i class="ph-bold ph-check"></i></div>
-        <h2 id="doneTitle">Order received</h2>
-        <p id="doneText"></p>
-        <div class="ref" id="doneRef"></div>
-      </div>
+  <aside class="sum" aria-label="Order summary">
+    <div class="big"><b id="sEdition">PRO</b><span id="sDuration">1 Month</span></div>
+    <div class="total"><b id="sTotal">-</b><span>US dollars, paid today</span></div>
+    <div class="saved" id="sSaved"></div><div class="nextnote" id="sNext"></div>
+    <div class="salechip" id="saleChip" hidden><span class="tag" id="saleTag">Sale</span><span id="saleText"></span></div>
+    <div class="offer" id="xmas" hidden><i class="ph-fill ph-gift"></i>
+      <div><b id="xTitle">Offer</b><p>Code <span class="code" id="xCode"></span> <span id="xSub"></span></p></div>
+      <div class="right"><span>Ends in <span id="xClock">--</span></span><span class="on-tag" id="xOn" hidden><i class="ph-bold ph-check"></i>Applied</span><button class="use" type="button" id="xUse">Apply code</button></div></div>
+    <div class="kv">
+      <div><span>Request</span><span id="sType">New licence</span></div>
+      <div id="sListRow" hidden><span>Normal price</span><span><s id="sList">-</s></span></div>
+      <div id="sPriceRow"><span id="sPriceLbl">Price</span><span id="sPrice">-</span></div>
+      <div class="neg" id="sDiscRow" hidden><span id="sDiscLbl">Discount</span><span id="sDisc">-</span></div>
+      <div><span>Computers</span><span>1</span></div>
     </div>
-
-    <aside class="card sum" aria-label="Order summary">
-      <h3>Your order</h3>
-      <div class="big"><b id="sEdition">PRO</b><span id="sDuration">1 Month</span></div>
-      <div class="kv">
-        <div><span>Request</span><span id="sType">New licence</span></div>
-        <div id="sListRow" hidden><span>Normal price</span><span><s id="sList">-</s></span></div>
-        <div id="sPriceRow"><span id="sPriceLbl">Price</span><span id="sPrice">-</span></div>
-        <div class="neg" id="sDiscRow" hidden><span id="sDiscLbl">Discount</span><span id="sDisc">-</span></div>
-        <div><span>Computers</span><span>1</span></div>
-      </div>
-      <div class="total"><span>Total today</span><b id="sTotal">-</b></div>
-      <div class="saved" id="sSaved"></div>
-      <div class="nextnote" id="sNext"></div>
-      <div class="steps">
-        <div class="step"><i class="ph ph-cursor-click"></i><div><b id="st1t">Pick a plan</b><span id="st1d">Add a discount code if you have one.</span></div></div>
-        <div class="step"><i class="ph ph-credit-card"></i><div><b id="st2t">Pay with Stripe</b><span id="st2d">Card, Apple Pay or Google Pay.</span></div></div>
-        <div class="step"><i class="ph ph-envelope-simple"></i><div><b id="st3t">Get your key</b><span id="st3d">Key, download link and setup guide by email within a minute.</span></div></div>
-      </div>
-    </aside>
-  </section>
-</div>
-<footer>DMGT Pro, trade management panel for MetaTrader 5. Trading involves risk. · <a href="account" style="color:inherit">My licence</a></footer>
+    <ol class="steps">
+      <li><span>Now</span><div><b id="st1t">Pick a plan</b><span id="st1d">Add a discount code if you have one.</span></div></li>
+      <li><span>Next</span><div><b id="st2t">Pay with Stripe</b><span id="st2d">Card, Apple Pay or Google Pay.</span></div></li>
+      <li><span>1 minute</span><div><b id="st3t">Get your key</b><span id="st3d">Key, download link and setup guide by email within a minute.</span></div></li>
+    </ol>
+  </aside>
+</main>
+<footer class="foot"><p>DMGT Pro is a trade management panel for MetaTrader 5. Trading involves risk, and you can lose money.</p><div><a href="./">Home</a><a href="account">My licence</a></div></footer>
 
 <script>
   var API = "https://knzonoqeccgkrumpjfrc.supabase.co/functions/v1/dmgt-order";
@@ -497,7 +211,7 @@
   var last = null, quoteSeq = 0;
 
   function usd(c) { return "USD " + (c / 100).toFixed(2); }
-  function usdShort(c) { return "USD " + (c % 100 ? (c / 100).toFixed(2) : String(c / 100)); }
+  function usdShort(c) { return "$" + (c % 100 ? (c / 100).toFixed(2) : String(c / 100)); }
   function listOf(e, d) { return CFG.prices[e] && CFG.prices[e][d]; }
   function nextOf(e, d) { return CFG.next_prices && CFG.next_prices[e] ? CFG.next_prices[e][d] : null; }
   function endDay() { if (!CFG.sale_ends_at) return ""; try { return new Date(CFG.sale_ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" }); } catch (e) { return ""; } }
@@ -562,7 +276,7 @@
   function showPrices() {
     ["BASE", "PRO"].forEach(function (e) {
       var l = listOf(e, state.duration), x = promoOf(e, state.duration), s = x ? null : saleOf(e, state.duration), el = document.querySelector('[data-price="' + e + '"]');
-      var per = state.duration === "Lifetime" ? "one-time" : "/ month", now = x || s || l;
+      var per = state.duration === "Lifetime" ? "one time" : "a month", now = x || s || l;
       el.innerHTML = (now < l ? "<s>" + usdShort(l) + "</s>" : "") + "<b>" + usdShort(now) + "</b><small>" + per + "</small>" +
         (x ? '<span class="xp"><i class="ph-fill ph-gift"></i>with ' + CFG.promo.code + " until " + promoDay() + "</span>"
            : s && endDay() ? '<span class="next"><i class="ph ph-trend-up"></i>' + nextText(e, state.duration) + "</span>" : "");
@@ -609,7 +323,7 @@
     $("sType").textContent = trial ? "Free trial" : state.type === "renew" ? "Renewal" : "New licence";
     if (trial) {
       $("sListRow").hidden = true; $("sDiscRow").hidden = true; $("sPriceLbl").textContent = "Price"; $("sPrice").textContent = "Free";
-      tween($("sTotal"), "total", 0, usd); $("sSaved").textContent = "No card needed"; $("sNext").textContent = "";
+      tween($("sTotal"), "total", 0, usdShort); $("sSaved").textContent = "No card needed"; $("sNext").textContent = "";
       return;
     }
     if (!last) return;
@@ -621,9 +335,9 @@
     $("sPrice").textContent = usd(fromList ? last.list_price : last.price);
     var disc = fromList ? last.list_price - last.total : last.discount;
     $("sDiscRow").hidden = !(disc > 0);
-    $("sDiscLbl").textContent = last.code_ok ? last.code + (fromList ? " · " + (last.code_msg || "").replace(/ the normal price$/, "") : "") : "Code";
+    $("sDiscLbl").textContent = last.code_ok ? last.code + (fromList ? ", " + (last.code_msg || "").replace(/ the normal price$/, "") : "") : "Code";
     $("sDisc").textContent = "- " + usd(disc);
-    tween($("sTotal"), "total", last.total, usd);
+    tween($("sTotal"), "total", last.total, usdShort);
     var off = last.list_price - last.total;
     $("sSaved").textContent = off > 0 ? "You save " + usd(off) : "";
     var nx = sale && endDay() ? nextOf(state.edition, state.duration) : null;
@@ -631,6 +345,7 @@
   }
 
   function refreshQuote() {
+    document.body.classList.toggle("pro", state.type !== "trial" && state.edition === "PRO");   // night for PRO, day for BASE
     if (state.type === "trial") { renderSummary(); updateCta(); return; }
     var my = ++quoteSeq;
     $("sTotal").classList.add("loading");
@@ -787,7 +502,7 @@
       }
       $("doneTitle").textContent = "Payment not completed";
       $("doneText").textContent = ((r && r.error) || "PayPal did not confirm the payment.") + " Nothing was charged if you did not approve it. You can order again below or reply to any of our emails for help.";
-      var again = document.createElement("a"); again.className = "btn btn-ghost"; again.href = location.pathname; again.textContent = "Back to the order form";
+      var again = document.createElement("a"); again.className = "btn ink"; again.href = location.pathname; again.textContent = "Back to the order form";
       again.style.marginTop = "18px"; $("done").appendChild(again);
     }).catch(function () {
       $("doneTitle").textContent = "Checking your payment";
@@ -824,77 +539,6 @@
   if (history.replaceState && (PREFILL.paid || PREFILL.cancel))
     history.replaceState(null, "", location.pathname + (PREFILL.type === "renew" && PREFILL.key ? "?type=renew&key=" + PREFILL.key : ""));
   loadConfig();
-  requestAnimationFrame(function () { document.body.classList.add("ready"); });
-
-  // gold buttons: lean toward the pointer (max 6px) and ripple from the click point
-  document.querySelectorAll(".btn-gold").forEach(function (b) {
-    b.addEventListener("pointerdown", function (e) {
-      var r = b.getBoundingClientRect(), s = document.createElement("span");
-      s.className = "ripple"; s.style.left = (e.clientX - r.left) + "px"; s.style.top = (e.clientY - r.top) + "px";
-      b.appendChild(s); setTimeout(function () { s.remove(); }, 700);
-    });
-    if (reduce || !matchMedia("(hover: hover)").matches) return;
-    b.addEventListener("pointermove", function (e) {
-      var r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      b.style.setProperty("--mx", (x * 12).toFixed(1) + "px"); b.style.setProperty("--my", (y * 8).toFixed(1) + "px");
-    });
-    b.addEventListener("pointerleave", function () { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
-  });
-
-  // background market tape: random-walk candles drifting left, gold = up, grey = down, plus a gold moving average
-  (function () {
-    var cv = $("tape"), cx = cv.getContext && cv.getContext("2d");
-    if (!cx) return;
-    var W = 0, H = 0, dpr = 1, gap = 16, body = 6, candles = [], price = 100, shift = 0, last = 0, running = true;
-    function next() {
-      var o = price, v = (Math.random() - .48) * 2.2, c = Math.max(40, Math.min(160, o + v));
-      var h = Math.max(o, c) + Math.random() * 1.4, l = Math.min(o, c) - Math.random() * 1.4;
-      price = c; return { o: o, c: c, h: h, l: l };
-    }
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var need = Math.ceil(W / gap) + 3; while (candles.length < need) candles.push(next());
-      draw();
-    }
-    function y(p, lo, hi) { var top = H * .16, span = H * .5; return top + span - (p - lo) / (hi - lo || 1) * span; }
-    function draw() {
-      cx.clearRect(0, 0, W, H);
-      var lo = Infinity, hi = -Infinity;
-      candles.forEach(function (k) { if (k.l < lo) lo = k.l; if (k.h > hi) hi = k.h; });
-      lo -= 4; hi += 4;
-      cx.strokeStyle = "rgba(255,255,255,.035)"; cx.lineWidth = 1;
-      for (var g = 0; g < 5; g++) { var gy = Math.round(H * .16 + H * .5 * g / 4) + .5; cx.beginPath(); cx.moveTo(0, gy); cx.lineTo(W, gy); cx.stroke(); }
-      candles.forEach(function (k, i) {
-        var x = Math.round(i * gap - shift) + .5, up = k.c >= k.o;
-        cx.strokeStyle = cx.fillStyle = up ? "rgba(232,182,62,.20)" : "rgba(160,166,180,.14)";
-        cx.beginPath(); cx.moveTo(x, y(k.h, lo, hi)); cx.lineTo(x, y(k.l, lo, hi)); cx.stroke();
-        var a = y(Math.max(k.o, k.c), lo, hi), b = y(Math.min(k.o, k.c), lo, hi);
-        cx.fillRect(x - body / 2, a, body, Math.max(1.5, b - a));
-      });
-      cx.beginPath(); cx.strokeStyle = "rgba(244,207,114,.32)"; cx.lineWidth = 1.5;
-      candles.forEach(function (k, i) {
-        var from = Math.max(0, i - 7), sum = 0; for (var j = from; j <= i; j++) sum += candles[j].c;
-        var mx = i * gap - shift, my = y(sum / (i - from + 1), lo, hi); i ? cx.lineTo(mx, my) : cx.moveTo(mx, my);
-      });
-      cx.stroke();
-    }
-    function frame(t) {
-      if (!running) return;
-      if (t - last > 33) {                         // ~30 fps is plenty for a slow drift
-        shift += (t - last) * .012;                // about 12 px per second
-        while (shift >= gap) { shift -= gap; candles.shift(); candles.push(next()); }
-        last = t; draw();
-      }
-      requestAnimationFrame(frame);
-    }
-    size(); addEventListener("resize", size);
-    if (reduce) return;                            // reduced motion: one still frame
-    document.addEventListener("visibilitychange", function () {
-      running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(frame); }
-    });
-    requestAnimationFrame(function (t) { last = t; frame(t); });
-  })();
 </script>
 </body>
 </html>

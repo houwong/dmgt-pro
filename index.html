@@ -9,685 +9,239 @@
     if (/[?&](paid|cancel|type|key)=/.test(s) || h === "#order") location.replace("order" + s); })();
 </script>
 <title>DMGT Pro - One-click trade manager for MT5</title>
-<meta name="description" content="DMGT Pro manages your open MetaTrader 5 trades: net break-even, 5 trailing modes, profit claiming, news, margin and time guards, Telegram control. Christmas offer: 50% off with XMAS50.">
-<meta name="theme-color" content="#0b0c0f">
-<meta property="og:title" content="DMGT Pro - every MT5 trade, managed from one panel">
-<meta property="og:description" content="Break-even, trailing, profit claiming and risk guards for MetaTrader 5. Christmas offer: 50% off every plan with XMAS50.">
+<meta name="description" content="DMGT Pro looks after your open MetaTrader 5 trades day and night: break-even after costs, 5 trailing modes, profit claiming, news, margin and time guards, Telegram control.">
+<meta name="theme-color" content="#12274d">
+<meta property="og:title" content="DMGT Pro - You sleep. The trade doesn't.">
+<meta property="og:description" content="Break-even, trailing, profit claiming and four guards for MetaTrader 5.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/panel-graphite.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314161c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' fill='%23e8b63e' text-anchor='middle'%3EDM%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://dmgt-pro.pages.dev/img/panel-clock.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="dn.css">
 <style>
-  /* Brand: graphite + gold (one accent). Season layer (December only): snow, string lights, the XMAS50 ticket and gift tag use
-     a cranberry red, and nothing else does. Shapes: buttons + chips = pill, cards = 20px, tiles + inputs = 12px. */
-  :root {
-    --bg: #0b0c0f; --panel: #13151a; --panel2: #181b21; --line: rgba(255,255,255,.07); --line2: rgba(255,255,255,.13);
-    --text: #eceef3; --dim: #9aa0ae; --mute: #6d7382; --gold: #e8b63e; --gold2: #f4cf72; --ink: #17140c;
-    --berry: #c7363f; --cream: #f3ecdc; --ok: #3ccf8e; --bad: #ff7a85;
-    --ease: cubic-bezier(.16, 1, .3, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
-  body { font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text);
-         -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
-  body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background: radial-gradient(1200px 560px at 72% -220px, rgba(232,182,62,.14), transparent 70%),
-                radial-gradient(800px 420px at -10% 40%, rgba(120,140,190,.06), transparent 70%); }
-  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  #snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-  .wrap { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-  section, header, footer, .promo { position: relative; z-index: 2; }
-  a { color: inherit; }
-  i.ph, i.ph-bold, i.ph-fill { line-height: 1; }
-  .mono { font-family: "Geist Mono", ui-monospace, monospace; }
-  [hidden] { display: none !important; }
+/* ---------- hero: one day, one trade ---------- */
+.c-hero{position:relative;min-height:max(100vh,780px);overflow:hidden;color:var(--fg,#12274d);background:linear-gradient(var(--s1,#9fcdf2),var(--s2,#ffe3d3));display:flex;flex-direction:column;padding-bottom:34px}
+.c-hero .btn.sm{background:#fff}
+#scene{position:absolute;left:0;bottom:-96px;width:100%;height:570px;z-index:0}#scene text{font-family:Gabarito,Arial,sans-serif;pointer-events:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.orb{position:absolute;width:clamp(90px,13vw,200px);aspect-ratio:1;border-radius:50%;background:var(--orb,#fff3d6);translate:-50% -50%}
+.orb.full{background:radial-gradient(circle at 32% 34%,#cfdcee 0 9%,transparent 9.6%),radial-gradient(circle at 63% 27%,#d6e1f0 0 5%,transparent 5.6%),radial-gradient(circle at 60% 62%,#cfdcee 0 13%,transparent 13.6%),radial-gradient(circle at 30% 68%,#d8e3f2 0 6%,transparent 6.6%),#eef4ff;box-shadow:0 0 70px #ffffff3d}
+#greet{display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:18px;padding:10px 18px 10px 14px}#greet i{font-size:28px;color:var(--orange);flex:none}#greet b{display:block;font-size:18px;line-height:1.2}#greet small{font-size:15px;display:block}#greet small span{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.c-main{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding:0 var(--pad);pointer-events:none}.c-main a,.c-main .phone{pointer-events:auto}
+.c-main h1{font-size:clamp(46px,6.2vw,96px);max-width:8.5ch}.c-main p{margin-top:14px;max-width:44ch;font-size:19px}
+.c-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.c-cta.m{display:none}
+.c-now{display:flex;gap:14px;align-items:baseline;margin-top:20px}.c-now b{flex:none;font-size:50px;font-variant-numeric:tabular-nums;line-height:1}.c-now span{font-size:19px}
+.phone{position:relative;background:#fff;color:var(--ink);border-radius:30px;padding:22px;width:min(100%,430px);justify-self:end;height:min(520px,62vh);display:flex;flex-direction:column}
+#cap{position:absolute;left:0;top:-24px;width:100%;height:54px;overflow:visible;pointer-events:none}
+.ph-top{display:flex;justify-content:space-between;align-items:baseline}.ph-top b{font-size:36px;line-height:1;font-variant-numeric:tabular-nums}#cSvg{width:100%;height:150px;margin:12px 0;flex:none}
+.msgs{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:8px}.msgs div{background:var(--pale);border-radius:16px 16px 16px 4px;padding:9px 14px;font-size:15.5px;line-height:1.35;display:flex;gap:10px;justify-content:space-between;animation:pop .3s}.msgs div:first-child{background:var(--ink);color:#fff}.msgs time{opacity:.8;flex:none}@keyframes pop{from{scale:.94;opacity:0}}
+.c-track{position:relative;z-index:2;padding:22px var(--pad) 0}.sess{position:relative;height:66px}.sess span{position:absolute;height:20px;border-radius:99px;font-size:13px;line-height:20px;padding:0 10px;background:color-mix(in srgb,currentColor 16%,transparent);white-space:nowrap;overflow:hidden}.hours{display:flex;justify-content:space-between;font-size:14px;margin-top:4px}
+.tr{position:relative}#knob{position:absolute;top:2px;width:44px;height:40px;display:grid;place-items:center;font-size:21px;color:var(--orange);pointer-events:none}
+#cTime{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;display:block;touch-action:pan-y}#cTime::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:currentColor}#cTime::-moz-range-track{height:8px;border-radius:9px;background:currentColor}
+#cTime::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-18px;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 3px var(--orange);cursor:grab}#cTime::-moz-range-thumb{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 3px var(--orange);cursor:grab}
+/* season scene */
+.tap{cursor:pointer}.halo{fill:var(--c);opacity:calc(var(--lit)*.32)}.core{fill:var(--c);opacity:calc(.5 + var(--lit)*.5)}.lt-on .core{transition:fill .2s}.off .halo{opacity:0}.off .core{fill:#5d6b80;opacity:.7}
+.lt-on:nth-child(3n) .halo{animation:tw 2.4s infinite alternate}@keyframes tw{to{opacity:calc(var(--lit)*.1)}}
+.swing{animation:sw 3.4s ease-in-out infinite alternate}.swing:nth-of-type(2n){animation-delay:-1.7s}@keyframes sw{from{rotate:-5deg}to{rotate:5deg}}
+#gift{opacity:0;translate:0 -260px;transition:translate .9s cubic-bezier(.4,1.5,.6,1),opacity .2s;pointer-events:none}#gift.in{opacity:1;translate:0 0;pointer-events:auto}
+#zz text{animation:zz 2.6s infinite}#zz text:nth-child(2){animation-delay:.4s}#zz text:nth-child(3){animation-delay:.8s}@keyframes zz{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+.tag:not(.off) .core,.pop .core{opacity:1}.pop{transition:opacity .12s}.pop.off{opacity:0}
+.beam{opacity:calc(var(--lit)*.42);animation:bm 7s ease-in-out infinite alternate}.b2{animation-delay:-3.5s}@keyframes bm{from{rotate:-9deg}to{rotate:12deg}}
+.drone{animation:dr 2.6s ease-in-out infinite alternate}@keyframes dr{from{translate:0 -5px}to{translate:4px 5px}}.rotor{animation:ro .12s infinite alternate}@keyframes ro{to{opacity:.35}}.parcel{transition:translate .8s cubic-bezier(.5,0,.9,.6)}.drone.off .parcel{translate:0 88px}.drone.off .core{fill:var(--orange);opacity:1}
+.wifi{animation:ro 1.1s infinite alternate}.px{opacity:calc(var(--lit)*.8)}.yr{fill:color-mix(in srgb,#ffd34f calc(var(--lit)*100%),#e0704f)}
 
-  /* ---------- promo bar with a string of lights hanging under it ---------- */
-  .promo { background: #0f1014; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .promo .wrap { display: flex; align-items: center; justify-content: center; gap: 10px 14px; flex-wrap: wrap; min-height: 46px; padding-top: 7px; padding-bottom: 7px; }
-  .promo .lbl { color: var(--gold2); font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
-  .promo .lbl i { font-size: 16px; }
-  .promo .txt { color: var(--dim); }
-  .promo .txt b { color: var(--text); font-weight: 600; }
-  .chip-code { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px 0 12px; border-radius: 99px; cursor: pointer;
-               border: 1px dashed rgba(243,236,220,.45); background: rgba(243,236,220,.06); color: var(--cream);
-               font: 700 13px "Geist Mono", monospace; letter-spacing: 1px; transition: background .2s, border-color .2s, transform .2s var(--ease); }
-  .chip-code:hover { background: rgba(243,236,220,.12); border-color: var(--cream); }
-  .chip-code:active { transform: scale(.96); }
-  .chip-code i { font-size: 14px; opacity: .8; }
-  .promo .clock { font: 600 13.5px "Geist Mono", monospace; color: var(--text); font-variant-numeric: tabular-nums; }
-  .promo .go { color: var(--gold2); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
-  .promo .go:hover i { transform: translateX(3px); } .promo .go i { transition: transform .3s var(--ease); }
-  .lights { position: absolute; left: 0; right: 0; bottom: -15px; height: 22px; pointer-events: none; overflow: hidden; }
-  .lights svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .bulb { position: absolute; width: 7px; height: 10px; margin-left: -3.5px; border-radius: 45% 45% 50% 50% / 40% 40% 60% 60%; background: var(--c);
-          box-shadow: 0 0 6px 1px var(--c); opacity: .35; animation: twinkle var(--t, 3s) ease-in-out var(--dl, 0s) infinite; }
-  .bulb::before { content: ""; position: absolute; left: 1.5px; top: -3px; width: 4px; height: 3px; border-radius: 1px; background: #2a2d35; }
-  @keyframes twinkle { 0%, 100% { opacity: .3; box-shadow: 0 0 2px 0 var(--c); } 45%, 60% { opacity: 1; box-shadow: 0 0 10px 2px var(--c); } }
-  .promo:hover .bulb { animation: chase .9s linear calc(var(--i) * 45ms) infinite; }
-  @keyframes chase { 0%, 100% { opacity: .25; } 30% { opacity: 1; box-shadow: 0 0 12px 3px var(--c); } }
+/* ---------- try it ---------- */
+.try{padding:84px var(--pad) 90px}.try>h2{max-width:14ch}.try>p{margin:14px 0 30px;max-width:62ch}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 350px;border-radius:36px;overflow:hidden;background:var(--ink)}
+.chart{position:relative;min-height:470px}.chart canvas{position:absolute;inset:0;width:100%;height:100%}.sym{position:absolute;left:22px;top:18px;color:#fff;font-size:16px}
+.pad{background:var(--pale);padding:24px;display:flex;flex-direction:column;gap:16px}.pl b{display:block;font-size:52px;line-height:1.05;font-variant-numeric:tabular-nums}.pl b.dn{color:var(--bad)}.pl .row{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:16px;margin-top:3px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.act{min-height:54px;border:0;border-radius:18px;background:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px}.act:hover{background:#d3e1f3}.act:active{scale:.97}.act.on{background:var(--blue);color:#fff}.act.wide{grid-column:1/-1;background:var(--orange)}.act.wide:hover{background:#ff8a6f}.act i{font-size:19px}
+.log{background:#fff;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:16px;line-height:1.4;min-height:70px}.demo-note{font-size:15px;color:var(--mid);margin-top:14px}
 
-  /* ---------- header ---------- */
-  header.top { position: sticky; top: 0; z-index: 20; transition: background .3s, border-color .3s, backdrop-filter .3s; border-bottom: 1px solid transparent; }
-  header.top.stuck { background: rgba(11,12,15,.78); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border-color: var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .logo { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
-  .logo b { font-weight: 800; font-size: 21px; letter-spacing: .4px; color: var(--gold); }
-  .logo span { font-weight: 600; font-size: 11px; letter-spacing: 4px; color: var(--text); }
-  nav.links { display: flex; gap: 4px; }
-  nav.links a { text-decoration: none; color: var(--dim); font-size: 14.5px; font-weight: 500; padding: 8px 12px; border-radius: 99px; transition: color .2s, background .2s; }
-  nav.links a:hover { color: var(--text); background: rgba(255,255,255,.05); }
+/* ---------- the trading day, one band per moment ---------- */
+.band{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center;padding:70px var(--pad)}
+.band time{font-size:34px;font-weight:700;letter-spacing:-.02em;align-self:start;line-height:1.2;font-variant-numeric:tabular-nums}.band h2{font-size:clamp(32px,3.7vw,50px);max-width:15ch}.band p{margin-top:14px;max-width:46ch}
+.b1{background:#ffe0bd}.b2x{background:#bfe0ff}.b3{background:#ffb487}.b4{background:#27509a;color:#fff}.b5{background:#0c1c3f;color:#fff}
+.box{background:#fff;color:var(--ink);border-radius:30px;padding:24px}
+.costs{display:grid;gap:9px;font-variant-numeric:tabular-nums}.costs div{display:flex;justify-content:space-between}.costs .sum{border-top:2px solid var(--ink);padding-top:12px;font-weight:700;font-size:22px}.costs button{margin-top:8px}
+.modes{display:flex;flex-wrap:wrap;gap:6px}.modes button{min-height:44px;border:0;border-radius:99px;background:var(--pale);padding:0 16px;font-weight:600}.modes button:hover{background:#d3e1f3}.modes .hl{background:var(--ink);color:#fff}#modePic{width:100%;height:190px;margin:16px 0 8px;display:block}.mode-line{min-height:51px}
+.cutbar{height:64px;border-radius:18px;background:var(--ink);overflow:hidden;position:relative;color:#fff;font-weight:700}.cutbar i{position:absolute;inset:0 auto 0 0;width:50%;background:var(--orange);transition:width .35s cubic-bezier(.3,1.3,.6,1)}.cutbar span{position:absolute;top:50%;translate:0 -50%;font-style:normal;white-space:nowrap}.cutbar .l{left:16px;color:var(--ink)}.cutbar .r{right:16px}
+.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.cuts button{min-height:52px;border:0;border-radius:18px;background:var(--pale);font-weight:700}.cuts .on{background:var(--blue);color:#fff}
+.guards{display:grid;gap:8px}.guards button{border:0;border-radius:18px;background:var(--pale);padding:12px 16px;display:grid;grid-template-columns:30px 1fr 54px;gap:12px;align-items:center;text-align:left}.guards i{font-size:26px}.guards b,.guards small{display:block}.guards small{font-size:15px;line-height:1.3}
+.guards em{width:54px;height:32px;border-radius:99px;background:#a9bfdf;position:relative;transition:background .2s}.guards em::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:translate .25s cubic-bezier(.3,1.5,.6,1)}.guards [aria-pressed=true] em{background:var(--blue)}.guards [aria-pressed=true] em::after{translate:22px}
+.tg{display:grid;gap:14px;grid-template-rows:1fr auto;min-height:330px}.tlog{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;height:240px;overflow:hidden}.tlog span{max-width:86%;background:var(--pale);border-radius:18px 18px 18px 4px;padding:9px 15px;animation:pop .3s;font-size:16px;line-height:1.35}.tlog .me{align-self:flex-end;background:var(--blue);color:#fff;border-radius:18px 18px 4px 18px}.tcmd{display:flex;flex-wrap:wrap;gap:8px}.tcmd button{min-height:44px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;padding:0 18px}
 
-  /* ---------- buttons ---------- */
-  .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px;
-         padding: 0 26px; border-radius: 99px; border: 0; cursor: pointer; font: 700 16px "Geist", sans-serif; text-decoration: none; white-space: nowrap;
-         transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s, color .2s, border-color .2s; }
-  .btn i { font-size: 18px; transition: transform .35s var(--ease); }
-  .btn:hover i.go { transform: translateX(4px); }
-  .btn:active { transform: scale(.97); }
-  .btn.sm { height: 42px; padding: 0 18px; font-size: 14.5px; }
-  @property --edge { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-  .btn-gold { color: var(--ink); border: 2px solid transparent;
-              background: linear-gradient(180deg, var(--gold2), var(--gold) 55%, #d9a22c) padding-box,
-                          conic-gradient(from var(--edge), #b98b24 0deg, #fff6d8 40deg, #f4cf72 80deg, #b98b24 140deg, #b98b24 360deg) border-box;
-              box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(120,80,10,.35), 0 14px 34px -12px rgba(232,182,62,.55);
-              animation: edge 4s linear infinite; transform: translate(var(--mx, 0px), var(--my, 0px)); }
-  .btn-gold::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg);
-                      background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); animation: sheen 4.6s var(--ease) infinite 1.2s; }
-  .btn-gold:hover { transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 2px));
-                    box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(120,80,10,.35), 0 22px 48px -12px rgba(232,182,62,.8); }
-  .btn-gold:hover::before { animation: sheen .9s var(--ease); }
-  .btn-gold .pill { height: 28px; padding: 0 11px; border-radius: 99px; background: rgba(23,20,12,.88); color: var(--gold2);
-                    font: 600 13.5px "Geist Mono", monospace; display: inline-flex; align-items: center; gap: 6px; }
-  .btn-gold .pill s { color: #a08a55; font-weight: 500; }
-  .btn-ghost { background: rgba(255,255,255,.02); color: var(--text); border: 1px solid var(--line2); }
-  .btn-ghost:hover { border-color: rgba(232,182,62,.6); color: var(--gold2); transform: translateY(-2px); }
-  .ripple { position: absolute; z-index: -1; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: rgba(255,255,255,.55);
-            transform: scale(0); animation: ripple .65s var(--ease) forwards; pointer-events: none; }
-  @keyframes ripple { to { transform: scale(26); opacity: 0; } }
-  @keyframes sheen { 0% { left: -60%; } 22%, 100% { left: 130%; } }
-  @keyframes edge { to { --edge: 360deg; } }
+/* ---------- looks ---------- */
+.looks{background:#0c1c3f;color:#fff;display:grid;grid-template-columns:1fr minmax(0,460px);gap:40px 60px;align-items:center;padding:30px var(--pad) 90px}.looks p{margin:14px 0 26px;max-width:46ch}.looks .seg{max-width:430px}.frame{display:grid;justify-items:center;padding:28px 20px;border-radius:30px;background:linear-gradient(112deg,#fff 49.8%,#050a16 50.2%)}.frame[data-look=day]{background:#fff}.frame[data-look=night]{background:#050a16}.frame img{grid-area:1/1;height:560px;width:auto;opacity:0;scale:.95;transition:opacity .3s,scale .4s}.frame img.on{opacity:1;scale:1}
 
-  /* ---------- hero ---------- */
-  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; padding: 56px 0 72px; min-height: min(700px, calc(100dvh - 114px)); }
-  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--dim); font-weight: 500; }
-  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(60,207,142,.15); }
-  h1 { font-size: clamp(38px, 5.6vw, 66px); line-height: 1.02; letter-spacing: -2.4px; font-weight: 700; margin: 20px 0 20px; max-width: 14ch; }
-  h1 b { color: var(--gold); font-weight: 700; }
-  .lead { color: var(--dim); font-size: 18.5px; max-width: 48ch; }
-  .lead b { color: var(--text); font-weight: 500; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .proof { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: 13.5px; color: var(--mute); }
-  .proof span { display: inline-flex; align-items: center; gap: 7px; } .proof i { font-size: 16px; color: var(--dim); }
+/* ---------- pricing ---------- */
+.price{padding:90px var(--pad);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:20px}.price .say{padding-right:20px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}.price .seg{width:100%;max-width:330px}
+.code{border:0;background:#fff0dc;color:var(--ink);border-radius:18px;padding:12px 18px;display:flex;gap:14px;align-items:center;text-align:left;font-size:16px;line-height:1.35}.code:hover{background:#ffe0bd}.code b{font-size:26px;display:block;line-height:1.1}.code i{font-size:26px}
+.digits{display:flex;gap:18px;font-variant-numeric:tabular-nums}.digits b{font-size:32px;line-height:1;display:block}.digits span{font-size:14px}
+.tile{border-radius:30px;padding:28px;background:var(--day);display:flex;flex-direction:column;min-height:520px}.tile.night{background:var(--night);color:#fff}.tile h3{font-size:32px}.tile ul{margin:18px 0 24px;display:grid;gap:8px}.tile li{display:flex;gap:10px;line-height:1.35}.tile li i{margin-top:3px;flex:none}
+.amt{margin-top:auto;font-variant-numeric:tabular-nums}.amt b{font-size:clamp(76px,8.4vw,120px);line-height:.95;display:block;letter-spacing:-.04em}.amt s{font-size:22px;opacity:.85}.amt small{font-size:17px}.with{min-height:26px;margin:4px 0 16px}
+.under{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:space-between;background:var(--pale);border-radius:30px;padding:20px 28px}.under p{max-width:60ch}.under b{display:block;font-size:20px}
 
-  .stage { position: relative; height: 600px; perspective: 1200px; }
-  .stage .glow { position: absolute; inset: 10% 6% 4% 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(232,182,62,.18), transparent); }
-  .tilt { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s var(--ease); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-  .tilt img { position: absolute; display: block; height: auto; border-radius: 14px; border: 1px solid var(--line2);
-              box-shadow: 0 40px 80px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.4); }
-  .tilt .back { width: 262px; right: 4%; top: 58px; transform: translateZ(-60px) rotate(6deg); opacity: .5; filter: saturate(.8) brightness(.9); }
-  .tilt .front { width: 292px; left: 12%; top: 8px; transform: translateZ(40px) rotate(-2deg); }
-  /* gift tag hanging from the front panel */
-  .gift { position: absolute; left: calc(12% + 250px); top: -6px; width: 118px; transform-origin: 14px 0; transform: translateZ(70px) rotate(var(--sw, 8deg));
-          transition: transform .9s var(--spring); z-index: 3; cursor: pointer; text-decoration: none; }
-  .gift .string { position: absolute; left: 13px; top: 0; width: 1.5px; height: 46px; background: linear-gradient(#e9dfc7, #b9ab8a); transform: rotate(-18deg); transform-origin: top; }
-  .gift .card { position: absolute; top: 40px; left: 0; width: 118px; padding: 14px 12px 12px 26px; border-radius: 6px 12px 12px 6px; background: var(--cream); color: #2a1f12;
-                clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); box-shadow: 0 14px 30px -10px rgba(0,0,0,.6); }
-  .gift .card::before { content: ""; position: absolute; left: 10px; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: #0b0c0f; box-shadow: inset 0 0 0 1.5px #b9ab8a; }
-  .gift .card::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 7px; border-radius: 0 12px 12px 0;
-                       background: repeating-linear-gradient(180deg, var(--berry) 0 6px, var(--cream) 6px 11px); }
-  .gift small { display: block; font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: #8a6a3a; font-weight: 600; }
-  .gift b { display: block; font: 800 19px "Geist Mono", monospace; letter-spacing: .5px; margin-top: 2px; }
-  .gift em { display: block; font-style: normal; font-size: 12px; color: var(--berry); font-weight: 700; margin-top: 1px; }
-  .gift:hover { --sw: -4deg; }
-  @keyframes sway { 0%, 100% { transform: translateZ(70px) rotate(8deg); } 50% { transform: translateZ(70px) rotate(2deg); } }
-  .gift.idle { animation: sway 5s ease-in-out infinite; }
+/* ---------- set up, questions, end ---------- */
+.set{padding:0 var(--pad) 90px;display:grid;grid-template-columns:1fr 1.4fr;gap:40px}.set ol{display:grid;position:relative}.set li{display:grid;grid-template-columns:130px 1fr;gap:34px;padding-bottom:32px;position:relative}.set li>span{font-weight:700;font-size:20px;text-align:right}.set li::before{content:"";position:absolute;left:141px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--orange)}.set li:not(:last-child)::after{content:"";position:absolute;left:147px;top:21px;bottom:-7px;width:2px;background:var(--line)}.set h3{font-size:24px}.set p{margin-top:6px;max-width:48ch}.set code{font:inherit;font-weight:600}
+.faq{padding:0 var(--pad) 90px;display:grid;grid-template-columns:1fr 1.4fr;gap:40px}.faq details{border-radius:24px;background:var(--pale);margin-bottom:8px;overflow:hidden}.faq summary{list-style:none;cursor:pointer;padding:18px 24px;font-weight:700;font-size:19px;display:flex;justify-content:space-between;gap:16px;align-items:center}.faq summary::-webkit-details-marker{display:none}.faq summary i{flex:none;font-size:20px;transition:rotate .2s}.faq [open] summary i{rotate:45deg}.faq .a{padding:0 24px 20px;max-width:64ch}
+.final{background:linear-gradient(#0c1c3f,#27509a 34%,#ff9e7a 78%,#ffd3a6);color:#fff;padding:120px var(--pad) 0;text-align:center;display:grid;justify-items:center;overflow:hidden}.final h2{max-width:15ch;font-size:clamp(40px,6vw,84px)}.final p{margin:16px 0 26px;max-width:44ch;font-size:19px}.final .c-cta{justify-content:center;margin:0}.final .sun{width:min(520px,86vw);aspect-ratio:2/1;border-radius:999px 999px 0 0;background:#fff3d6;margin-top:70px}
 
-  /* ---------- stats strip ---------- */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 20px; background: rgba(19,21,26,.6); overflow: hidden; }
-  .stat { padding: 26px 26px 24px; border-left: 1px solid var(--line); }
-  .stat:first-child { border-left: 0; }
-  .stat b { display: block; font: 700 40px "Geist Mono", monospace; letter-spacing: -2px; color: var(--text); line-height: 1; }
-  .stat b em { font-style: normal; color: var(--gold); }
-  .stat span { display: block; margin-top: 10px; color: var(--dim); font-size: 14px; max-width: 24ch; }
-
-  /* ---------- section heads ---------- */
-  .sec { padding: 110px 0 0; }
-  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; margin-bottom: 40px; }
-  .kicker { font: 600 12.5px "Geist Mono", monospace; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); }
-  h2 { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.06; letter-spacing: -1.5px; font-weight: 700; margin-top: 12px; max-width: 16ch; }
-  .head p { color: var(--dim); font-size: 17px; max-width: 46ch; justify-self: end; }
-
-  /* ---------- live demo ---------- */
-  .demo { display: grid; grid-template-columns: 1fr 300px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #0e1014; }
-  .chart { position: relative; min-height: 420px; border-right: 1px solid var(--line); }
-  .chart canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .chart .sym { position: absolute; left: 18px; top: 14px; font: 600 13px "Geist Mono", monospace; color: var(--dim); display: flex; gap: 10px; align-items: center; }
-  .chart .sym b { color: var(--text); }
-  .live { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); }
-  .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); animation: blink 1.4s ease-in-out infinite; }
-  @keyframes blink { 50% { opacity: .25; } }
-  .pad { padding: 18px; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(180deg, #15171c, #111318); }
-  .pad .pl { border: 1px solid var(--line2); border-radius: 12px; padding: 12px 14px; background: #0c0d11; }
-  .pad .pl small { color: var(--mute); font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
-  .pad .pl b { display: block; font: 700 26px "Geist Mono", monospace; letter-spacing: -1px; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .pad .pl b.up { color: var(--ok); } .pad .pl b.dn { color: var(--bad); }
-  .pad .row { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--dim); margin-top: 6px; font-variant-numeric: tabular-nums; }
-  .pad .row span:last-child { color: var(--text); font-family: "Geist Mono", monospace; }
-  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .act { height: 46px; border-radius: 12px; border: 1px solid var(--line2); background: #1b1e25; color: var(--text); font: 600 13.5px "Geist", sans-serif; cursor: pointer;
-         display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: background .2s, border-color .2s, transform .2s var(--ease), color .2s; }
-  .act i { font-size: 16px; color: var(--gold); }
-  .act:hover { border-color: rgba(232,182,62,.55); }
-  .act:active { transform: scale(.96); }
-  .act.on { background: rgba(232,182,62,.14); border-color: var(--gold); color: var(--gold2); }
-  .act.wide { grid-column: 1 / -1; background: rgba(255,122,133,.08); border-color: rgba(255,122,133,.3); }
-  .act.wide i { color: var(--bad); }
-  .act:focus-visible, .chip-code:focus-visible, .seg button:focus-visible, .ticket:focus-visible, details summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .log { font: 500 12.5px "Geist Mono", monospace; color: var(--dim); min-height: 54px; border-top: 1px solid var(--line); padding-top: 12px; }
-  .log b { color: var(--gold2); font-weight: 600; }
-  .demo-note { margin-top: 14px; font-size: 13px; color: var(--mute); }
-
-  /* ---------- designs ---------- */
-  .designs { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center; }
-  .seg { display: inline-grid; grid-auto-flow: column; padding: 4px; gap: 4px; background: #0c0d11; border: 1px solid var(--line); border-radius: 99px; }
-  .seg button { height: 40px; padding: 0 18px; border: 0; border-radius: 99px; background: transparent; color: var(--dim); font: 600 14px "Geist", sans-serif; cursor: pointer;
-                transition: background .2s, color .2s, transform .2s var(--ease); display: inline-flex; align-items: center; gap: 8px; }
-  .seg button .sw { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line2); }
-  .seg button:hover { color: var(--text); }
-  .seg button:active { transform: scale(.97); }
-  .seg button[aria-pressed="true"] { background: #262a33; color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 6px 16px rgba(0,0,0,.35); }
-  .designs p { color: var(--dim); font-size: 16.5px; margin: 18px 0 26px; max-width: 44ch; }
-  .frame { position: relative; height: 640px; display: grid; place-items: center; border-radius: 20px; border: 1px solid var(--line);
-           background: radial-gradient(500px 360px at 50% 40%, rgba(232,182,62,.08), transparent 70%), #0e1014; overflow: hidden; }
-  .frame img { position: absolute; width: 300px; height: auto; border-radius: 12px; border: 1px solid var(--line2); box-shadow: 0 40px 80px -30px rgba(0,0,0,.85);
-               opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .5s var(--ease), transform .7s var(--ease); }
-  .frame img.on { opacity: 1; transform: none; }
-
-  /* ---------- features (bento) ---------- */
-  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
-  .tile { position: relative; padding: 26px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel2), var(--panel));
-          overflow: hidden; transition: border-color .3s, transform .4s var(--ease); }
-  .tile:hover { border-color: var(--line2); transform: translateY(-3px); }
-  .tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
-                 background: radial-gradient(260px 200px at var(--px, 50%) var(--py, 0%), rgba(232,182,62,.09), transparent 70%); }
-  .tile:hover::after { opacity: 1; }
-  .t-a { grid-column: span 3; } .t-b { grid-column: span 3; } .t-c { grid-column: span 2; } .t-d { grid-column: span 2; } .t-e { grid-column: span 2; } .t-f { grid-column: span 6; }
-  .tile .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line2); color: var(--gold); font-size: 21px; background: #0f1115; }
-  .tile h3 { font-size: 20px; letter-spacing: -.4px; margin: 18px 0 8px; }
-  .tile p { color: var(--dim); font-size: 14.5px; max-width: 52ch; }
-  .modes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-  .modes span { height: 30px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line2); display: inline-flex; align-items: center; font: 600 12.5px "Geist Mono", monospace;
-                color: var(--dim); transition: color .2s, border-color .2s, background .2s; cursor: default; }
-  .modes span:hover, .modes span.hl { color: var(--gold2); border-color: rgba(232,182,62,.55); background: rgba(232,182,62,.07); }
-  .mode-line { margin-top: 12px; font-size: 13.5px; color: var(--text); min-height: 42px; }
-  .guards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
-  .guard { padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: #0f1115; }
-  .guard i { font-size: 20px; color: var(--gold); } .guard b { display: block; margin-top: 8px; font-size: 14.5px; } .guard span { font-size: 13px; color: var(--dim); }
-  .tg { position: absolute; right: 22px; top: 22px; font: 700 11px "Geist Mono", monospace; letter-spacing: 1px; color: var(--ink); background: var(--gold); border-radius: 99px; padding: 4px 9px; }
-  .chat { margin-top: 16px; display: grid; gap: 6px; font: 500 12.5px "Geist Mono", monospace; }
-  .chat span { justify-self: start; padding: 6px 10px; border-radius: 10px 10px 10px 3px; background: #1d2129; color: #c9cdd6; }
-  .chat span.me { justify-self: end; border-radius: 10px 10px 3px 10px; background: rgba(232,182,62,.16); color: var(--gold2); }
-
-  /* ---------- pricing ---------- */
-  .pricing { display: grid; grid-template-columns: 340px 1fr; gap: 26px; align-items: start; }
-  .ticket { position: relative; display: grid; grid-template-columns: 74px 1fr; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; text-align: left; color: #2a1f12;
-            filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); font-family: inherit; }
-  .ticket .stub, .ticket .body { position: relative; background: var(--cream); }
-  .ticket .stub { border-radius: 14px 0 0 14px; display: grid; place-items: center; border-right: 2px dashed #cbbf9f;
-                  transition: transform .7s var(--spring); transform-origin: 100% 100%; }
-  .ticket .stub span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 12px "Geist Mono", monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--berry); }
-  .ticket .stub::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 9px; border-radius: 14px 0 0 14px;
-                          background: repeating-linear-gradient(135deg, var(--berry) 0 7px, var(--cream) 7px 13px); }
-  .ticket .body { border-radius: 0 14px 14px 0; padding: 22px 22px 20px; }
-  .ticket .body::before, .ticket .body::after { content: ""; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); }
-  .ticket .body::before { top: -8px; } .ticket .body::after { bottom: -8px; }
-  .ticket small { display: block; font-size: 11.5px; letter-spacing: 1.6px; text-transform: uppercase; color: #8a6a3a; font-weight: 600; }
-  .ticket b { display: block; font: 800 38px "Geist Mono", monospace; letter-spacing: 1px; margin: 4px 0 2px; color: #1d150b; }
-  .ticket .what { display: block; font-size: 14px; color: #4a3b26; }
-  .ticket .hint { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 12.5px; font-weight: 600; color: var(--berry); }
-  .ticket:hover .stub { transform: rotate(-4deg); }
-  .ticket.torn .stub { transform: translate(-10px, 10px) rotate(-14deg); }
-  .ticket:active { transform: scale(.99); }
-  .ends { margin-top: 18px; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line); background: rgba(19,21,26,.7); }
-  .ends small { color: var(--dim); font-size: 13px; }
-  .digits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-  .digits div { text-align: center; padding: 10px 0 8px; border-radius: 10px; background: #0c0d11; border: 1px solid var(--line2); }
-  .digits b { display: block; font: 700 24px "Geist Mono", monospace; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
-  .digits span { font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: 1px; }
-  .ends .fine { margin-top: 12px; font-size: 12.5px; color: var(--mute); }
-
-  .plans-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-  .plans-top .note { font-size: 13.5px; color: var(--dim); }
-  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .plan { position: relative; padding: 28px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel2), var(--panel)); display: flex; flex-direction: column; }
-  .plan.pro { border-color: rgba(232,182,62,.55); box-shadow: 0 0 0 4px rgba(232,182,62,.08), 0 40px 90px -40px rgba(232,182,62,.35); }
-  .plan .nm { display: flex; justify-content: space-between; align-items: center; }
-  .plan .nm b { font-size: 20px; letter-spacing: .6px; font-weight: 800; }
-  .plan .badge { height: 26px; padding: 0 11px; border-radius: 99px; background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; }
-  .plan .ds { color: var(--dim); font-size: 14px; margin-top: 4px; }
-  .plan .amt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 22px; }
-  .plan .amt s { color: var(--mute); font: 500 18px "Geist Mono", monospace; }
-  .plan .amt b { font: 700 52px "Geist Mono", monospace; letter-spacing: -3px; line-height: 1; }
-  .plan .amt small { color: var(--dim); font-size: 14px; }
-  .plan .with { margin-top: 10px; font-size: 13px; color: var(--gold2); min-height: 20px; display: flex; gap: 6px; align-items: center; }
-  .plan .with code { font: 700 12.5px "Geist Mono", monospace; padding: 1px 7px; border-radius: 6px; background: rgba(243,236,220,.08); border: 1px dashed rgba(243,236,220,.35); color: var(--cream); }
-  .plan ul { list-style: none; display: grid; gap: 9px; margin: 22px 0 26px; }
-  .plan li { display: flex; gap: 10px; font-size: 14.5px; color: #c9cdd6; }
-  .plan li i { flex: none; color: var(--gold); font-size: 16px; margin-top: 3px; }
-  .plan .btn { margin-top: auto; width: 100%; }
-  .pay-icons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; font-size: 13px; color: var(--mute); }
-  .pay-icons span { display: inline-flex; align-items: center; gap: 6px; } .pay-icons i { font-size: 16px; color: var(--dim); }
-
-  .trial { margin-top: 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 22px 26px; border-radius: 20px;
-           border: 1px dashed rgba(232,182,62,.4); background: rgba(232,182,62,.04); }
-  .trial > i { font-size: 30px; color: var(--gold); }
-  .trial b { font-size: 17px; } .trial p { color: var(--dim); font-size: 14px; margin-top: 2px; }
-
-  /* ---------- steps ---------- */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; }
-  .step { padding: 26px; border-radius: 20px; border: 1px solid var(--line); background: rgba(19,21,26,.6); }
-  .step .n { font: 700 13px "Geist Mono", monospace; color: var(--gold); }
-  .step h3 { font-size: 19px; margin: 14px 0 6px; letter-spacing: -.3px; }
-  .step p { color: var(--dim); font-size: 14.5px; }
-  .step code { font: 600 12.5px "Geist Mono", monospace; color: var(--gold2); }
-
-  /* ---------- FAQ ---------- */
-  .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; }
-  details { border-bottom: 1px solid var(--line); }
-  details summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 2px; font-size: 17px; font-weight: 600; border-radius: 8px; }
-  details summary::-webkit-details-marker { display: none; }
-  details summary i { font-size: 18px; color: var(--dim); transition: transform .4s var(--ease), color .2s; flex: none; }
-  details[open] summary i { transform: rotate(45deg); color: var(--gold); }
-  details .a { color: var(--dim); font-size: 15px; padding: 0 2px 22px; max-width: 62ch; }
-  details .a b { color: var(--text); font-weight: 500; }
-
-  /* ---------- closing CTA ---------- */
-  .final { margin: 120px 0 0; padding: 64px 56px; border-radius: 28px; border: 1px solid rgba(232,182,62,.3); position: relative; overflow: hidden;
-           background: radial-gradient(700px 300px at 85% 0%, rgba(232,182,62,.16), transparent 70%), linear-gradient(180deg, #16181e, #101216);
-           display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px; align-items: center; }
-  .final::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: repeating-linear-gradient(135deg, var(--berry) 0 10px, var(--cream) 10px 20px); opacity: .9; }
-  .final h2 { max-width: 18ch; }
-  .final p { color: var(--dim); font-size: 17px; margin-top: 14px; max-width: 46ch; }
-  .final .cta { justify-content: flex-end; margin: 0; }
-  footer { padding: 56px 0 44px; color: var(--mute); font-size: 13px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 26px; }
-  footer p { max-width: 70ch; }
-  footer a { color: var(--dim); text-decoration: none; } footer a:hover { color: var(--gold2); }
-
-  .toast { position: fixed; left: 50%; bottom: 26px; z-index: 50; transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
-           padding: 12px 18px; border-radius: 99px; background: var(--cream); color: #241a0e; font-size: 14px; font-weight: 600; box-shadow: 0 20px 40px -10px rgba(0,0,0,.6);
-           transition: opacity .3s, transform .5s var(--spring); display: flex; align-items: center; gap: 8px; }
-  .toast.on { opacity: 1; transform: translate(-50%, 0); }
-  .toast i { color: var(--berry); font-size: 18px; }
-
-  /* entrance */
-  .rise { opacity: 0; transform: translateY(18px); }
-  .ready .rise { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
-  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-  .reveal.in { opacity: 1; transform: none; }
-
-  @media (max-width: 1020px) {
-    nav.links { display: none; }
-    .hero { grid-template-columns: 1fr; min-height: 0; padding: 36px 0 56px; }
-    .stage { height: 520px; max-width: 520px; width: 100%; margin: 0 auto; }
-    .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .head { grid-template-columns: 1fr; } .head p { justify-self: start; }
-    .demo { grid-template-columns: 1fr; } .chart { min-height: 320px; border-right: 0; border-bottom: 1px solid var(--line); }
-    .designs, .pricing, .faq, .final { grid-template-columns: 1fr; }
-    .t-a, .t-b { grid-column: span 6; } .t-c, .t-d, .t-e { grid-column: span 3; } .t-e { grid-column: span 6; }
-    .guards { grid-template-columns: 1fr 1fr; }
-    .final { padding: 48px 32px; } .final .cta { justify-content: flex-start; }
-    .ticket-col { max-width: 420px; }
-  }
-  @media (max-width: 640px) {
-    .wrap { padding: 0 16px; }
-    .promo { font-size: 13px; } .promo .txt { display: none; }
-    header .btn.sm span { display: none; }
-    .lead { font-size: 16.5px; }
-    .cta .btn { flex: 1 1 100%; }
-    .stage { height: 440px; }
-    .tilt .front { width: 210px; left: 8%; } .tilt .back { width: 190px; right: 2%; top: 44px; }
-    .gift { left: calc(8% + 176px); width: 104px; } .gift .card { width: 104px; padding-left: 24px; } .gift b { font-size: 16px; }
-    .stat { padding: 20px 16px; } .stat b { font-size: 30px; }
-    .sec { padding-top: 84px; }
-    .bento { grid-template-columns: 1fr; } .t-a, .t-b, .t-c, .t-d, .t-e, .t-f { grid-column: auto; }
-    .tile { padding: 22px 18px; } .guards { grid-template-columns: 1fr 1fr; }
-    .plans { grid-template-columns: 1fr; } .plan { padding: 24px 20px; }
-    .steps { grid-template-columns: 1fr; }
-    .frame { height: 560px; } .frame img { width: 250px; }
-    .trial { grid-template-columns: 1fr; text-align: left; padding: 22px 18px; } .trial .btn { width: 100%; }
-    .final { padding: 40px 20px; margin-top: 90px; } .final .cta .btn { flex: 1 1 100%; }
-    .seg button { padding: 0 12px; font-size: 13px; }
-    .demo .pad { padding: 16px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-    .rise, .reveal { opacity: 1; transform: none; }
-    .bulb { opacity: .8; }
-  }
+@media(min-width:861px) and (max-width:1120px){#greet small{display:none}.band{grid-template-columns:100px 1fr 1fr;gap:20px 28px}.band time{font-size:26px}}
+@media(max-width:860px){
+ .c-main{display:contents}.c-main>div{position:relative;z-index:2}.c-main>div:first-child{order:1;padding:0 16px;margin-bottom:178px}.c-main p{font-size:17px}.c-main h1{font-size:46px}.c-now{flex-direction:column;gap:4px;margin-top:14px}.c-now b{font-size:42px}
+ .c-cta{display:none}.c-cta.m,.final .c-cta{display:flex}.c-cta.m{order:4;position:relative;z-index:2;margin:16px 16px 0}.c-cta.m .btn,.final .btn{flex:1 1 100%}.c-cta.m .btn.line{color:var(--fg)}
+ .c-track{order:2;padding-top:0}.c-main .phone{order:3;width:auto;margin:22px 16px 0;flex:none;height:330px;padding:18px}#cSvg{height:100px}
+ #scene{bottom:336px}.c-hero{padding-bottom:28px}.c-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:340px;background:var(--h2)}[data-season=ny] .c-main>div:first-child{margin-bottom:228px}[data-season=cyber] .c-main>div:first-child{margin-bottom:208px}
+ .orb{width:84px}#greet{order:3;width:100%}.c-hero .nav{flex-wrap:wrap;gap:14px}#greet i{font-size:24px}
+ .demo,.band,.looks,.price,.set,.faq{grid-template-columns:minmax(0,1fr)}.try{padding-block:60px}.chart{min-height:330px}.band{padding-block:52px;gap:14px}.band time{font-size:24px}.band .box{margin-top:10px;padding:18px}
+ .looks{padding-top:10px}.frame img{height:480px}.price{padding-block:64px}.tile{min-height:0}.amt{margin-top:10px}.price .say{padding:0}
+ .set li{grid-template-columns:88px 1fr;gap:34px}.set li::before{left:98px}.set li:not(:last-child)::after{left:104px}.set li>span{font-size:17px}.set,.faq{gap:22px;padding-bottom:64px}.final{padding-top:80px}
+}
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
-
-<!-- Christmas offer bar (hidden by the script when no offer is running) -->
-<div class="promo" id="promo" hidden>
-  <div class="wrap">
-    <span class="lbl"><i class="ph-fill ph-gift"></i><span id="promoLabel">Christmas offer</span></span>
-    <span class="txt"><b id="promoPct">50% off</b> every plan with</span>
-    <button class="chip-code" type="button" data-copy aria-label="Copy code XMAS50"><span class="pcode">XMAS50</span><i class="ph ph-copy"></i></button>
-    <span class="txt">ends in</span><span class="clock" id="barClock">--</span>
-    <a class="go" href="#pricing">See prices <i class="ph-bold ph-arrow-right"></i></a>
+<section class="c-hero" id="top">
+  <div class="orb" id="cOrb"></div>
+  <svg id="scene" viewBox="0 0 1440 570" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="logo" href="./" aria-label="DMGT Pro"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="lm"><rect width="48" height="48" fill="#fff"/><path d="M-2 36H16V26H26V16H50" fill="none" stroke="#000" stroke-width="5"/></mask></defs><path d="M4 2H22A22 22 0 0 1 22 46H4Z" fill="currentColor" mask="url(#lm)"/></svg><span>DMGT<i>Pro</i></span></a>
+    <div id="greet" hidden><i class="ph-fill"></i><span><b></b><small>&nbsp;<span id="greetClock"></span></small></span></div>
+    <nav aria-label="Sections"><a href="#day">Features</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="account">My licence</a><a class="btn sm" href="order" data-order>Get your key</a></nav>
+  </header>
+  <div class="c-main">
+    <div>
+      <h1>You sleep. The trade doesn't.</h1>
+      <p>Slide through one day and watch DMGT Pro look after a gold trade in MetaTrader 5 while you are away from the screen.</p>
+      <div class="c-cta"><a class="btn" href="order" data-order><span data-buytxt>Choose a plan</span></a><a class="btn white" href="order?type=trial" data-trial><span data-trialtxt>Try BASE free for 14 days</span></a></div>
+      <div class="c-now"><b id="cClock">17:00</b><span id="cSess">London is open</span></div>
+    </div>
+    <div class="phone"><svg id="cap" aria-hidden="true"></svg><div class="ph-top"><span>Gold, 0.10 lot</span><b id="cPl">+$0</b></div><svg id="cSvg" role="img" aria-label="Price and stop through the day"></svg><div class="msgs" id="cMsgs"></div></div>
   </div>
-  <div class="lights" id="lights" aria-hidden="true"></div>
-</div>
-
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="logo" href="./"><b>DMGT</b><span>PRO</span></a>
-    <nav class="links" aria-label="Sections">
-      <a href="#try">Try it</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="account">My licence</a>
-    </nav>
-    <a class="btn btn-gold sm" href="order" data-order><span>Get DMGT Pro</span><i class="ph-bold ph-arrow-right go"></i></a>
-  </div>
-</header>
+  <div class="c-track"><div class="sess" id="cBars" aria-hidden="true"></div>
+    <div class="tr"><input type="range" id="cTime" min="8" max="29" step="0.05" value="17" aria-label="Time of day, Malaysia time"><i id="knob"></i></div>
+    <div class="hours" aria-hidden="true"><span>08:00</span><span>13:00</span><span>18:00</span><span>23:00</span><span>05:00</span></div></div>
+  <div class="c-cta m"><a class="btn" href="order" data-order><span data-buytxt>Choose a plan</span></a><a class="btn white" href="order?type=trial" data-trial><span data-trialtxt>Try BASE free for 14 days</span></a></div>
+</section>
 
 <main>
-  <section class="wrap hero">
-    <div>
-      <div class="eyebrow rise"><span class="dot"></span>MetaTrader 5 · any broker · desktop or VPS</div>
-      <h1 class="rise" style="--d:1">Every open trade, managed from <b>one panel.</b></h1>
-      <p class="lead rise" style="--d:2">Break-even after costs, five ways to trail, profit claiming and four automatic guards. <b>DMGT Pro never opens a trade.</b> It looks after the ones you already have.</p>
-      <div class="cta rise" style="--d:3">
-        <a class="btn btn-gold" href="order" data-order id="heroBuy"><span id="heroBuyTxt">Get 50% off</span><span class="pill" id="heroFrom" hidden></span><i class="ph-bold ph-arrow-right go"></i></a>
-        <a class="btn btn-ghost" href="order?type=trial" id="heroTrial"><i class="ph ph-gift"></i><span id="heroTrialTxt">Try BASE free for 14 days</span></a>
-      </div>
-      <div class="proof rise" style="--d:4">
-        <span><i class="ph ph-envelope-simple"></i>Key by email in a minute</span>
-        <span><i class="ph ph-arrows-clockwise"></i>Free updates</span>
-        <span><i class="ph ph-lock-simple"></i>Card or PayPal</span>
-      </div>
-    </div>
-    <div class="stage rise" style="--d:2" id="stage">
-      <div class="glow"></div>
-      <div class="tilt" id="tilt">
-        <img class="back" src="img/panel-midnight.png" width="355" height="727" alt="" loading="eager">
-        <img class="front" src="img/panel-graphite.png" width="307" height="636" alt="The DMGT Pro panel on a MetaTrader 5 chart" fetchpriority="high">
-        <a class="gift idle" href="#pricing" id="gift" aria-label="Christmas offer: XMAS50, 50% off" hidden>
-          <span class="string"></span>
-          <span class="card"><small>Christmas</small><b class="pcode">XMAS50</b><em id="giftPct">50% off</em></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap reveal" aria-label="In numbers">
-    <div class="stats">
-      <div class="stat"><b>1<em>×</em></b><span>One click moves every stop past net break-even</span></div>
-      <div class="stat"><b>5</b><span>Trailing modes, from a fixed distance to ATR and hybrid</span></div>
-      <div class="stat"><b>4</b><span>Automatic guards: news, auto claim, margin and time</span></div>
-      <div class="stat"><b><em>0</em></b><span>Trades opened by DMGT Pro. It only manages yours.</span></div>
-    </div>
-  </section>
-
-  <!-- interactive demo -->
-  <section class="wrap sec" id="try">
-    <div class="head reveal">
-      <div><div class="kicker">Try it here</div><h2>Press the buttons. Watch the stop move.</h2></div>
-      <p>A simulated gold buy, 0.10 lot, entry 2000.00. Lock it at break-even, switch on trailing, bank half. The same buttons sit on the real panel.</p>
-    </div>
-    <div class="demo reveal">
-      <div class="chart">
-        <canvas id="demoChart" aria-label="Simulated XAUUSD chart with one buy position" role="img"></canvas>
-        <div class="sym"><b>XAUUSD</b> M1 <span class="live">simulated</span></div>
-      </div>
+  <section class="try" id="try">
+    <h2>Press the buttons and watch the stop move</h2>
+    <p>A pretend gold buy, 0.10 lot at 2000.00. Lock it at break-even, turn on trailing, bank half. The real panel has the same buttons.</p>
+    <div class="demo">
+      <div class="chart"><canvas id="demoChart" aria-label="Simulated XAUUSD chart with one buy position" role="img"></canvas><div class="sym">XAUUSD, 1 minute</div></div>
       <div class="pad">
-        <div class="pl">
-          <small>Floating P/L</small><b id="dPl">+0.00</b>
-          <div class="row"><span>Banked</span><span id="dBank">0.00</span></div>
-          <div class="row"><span>Lots open</span><span id="dLots">0.10</span></div>
-          <div class="row"><span>Stop loss</span><span id="dSl">-30.0 pips</span></div>
-        </div>
+        <div class="pl"><span>Open profit</span><b id="dPl">+0.00</b>
+          <div class="row"><span>Banked</span><span id="dBank">0.00</span></div><div class="row"><span>Lots open</span><span id="dLots">0.10</span></div><div class="row"><span>Stop loss</span><span id="dSl">-30.0 pips</span></div></div>
         <div class="acts">
           <button class="act" type="button" id="aBe"><i class="ph-bold ph-shield-check"></i>Break-even</button>
           <button class="act" type="button" id="aTr" aria-pressed="false"><i class="ph-bold ph-trend-up"></i>Trailing</button>
           <button class="act" type="button" id="aCl"><i class="ph-bold ph-hand-coins"></i>Claim 50%</button>
           <button class="act" type="button" id="aNew"><i class="ph-bold ph-arrows-clockwise"></i>New trade</button>
-          <button class="act wide" type="button" id="aCa"><i class="ph-bold ph-x-circle"></i>Close all</button>
+          <button class="act wide" type="button" id="aCa">Close all</button>
         </div>
         <div class="log" id="dLog" aria-live="polite">Price is moving. Try <b>Trailing</b> first.</div>
       </div>
     </div>
-    <p class="demo-note reveal">Simulation in your browser with made-up prices. No real orders, no connection to any account.</p>
+    <p class="demo-note">This runs in your browser with made-up prices. No real orders and no connection to any account.</p>
   </section>
 
-  <!-- panel designs -->
-  <section class="wrap sec">
-    <div class="designs">
-      <div class="reveal">
-        <div class="kicker">Three panel designs</div>
-        <h2>Pick the look that suits your chart.</h2>
-        <p>Graphite for dark charts, Midnight for blue ones, Daylight for white backgrounds. Switch any time in the inputs. The buttons stay where your hand expects them.</p>
-        <div class="seg" role="group" aria-label="Panel design" id="designSeg">
-          <button type="button" data-d="graphite" aria-pressed="true"><span class="sw" style="background:#1b1d23"></span>Graphite</button>
-          <button type="button" data-d="midnight" aria-pressed="false"><span class="sw" style="background:#14213d"></span>Midnight</button>
-          <button type="button" data-d="daylight" aria-pressed="false"><span class="sw" style="background:#f3f5f9"></span>Daylight</button>
-        </div>
-      </div>
-      <div class="frame reveal" id="frame">
-        <img class="on" data-d="graphite" src="img/panel-graphite.png" width="307" height="636" alt="Graphite design of the DMGT Pro panel" loading="lazy">
-        <img data-d="midnight" src="img/panel-midnight.png" width="355" height="727" alt="Midnight design of the DMGT Pro panel" loading="lazy">
-        <img data-d="daylight" src="img/panel-daylight.png" width="308" height="637" alt="Daylight design of the DMGT Pro panel" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <!-- features -->
-  <section class="wrap sec" id="features">
-    <div class="head reveal">
-      <div><div class="kicker">What it does</div><h2>The routine work, done the moment it should be.</h2></div>
-      <p>Everything works on the positions already open on your chart, single trades or layered baskets, buys and sells.</p>
-    </div>
-    <div class="bento">
-      <div class="tile t-a reveal">
-        <div class="ic"><i class="ph-bold ph-shield-check"></i></div>
-        <h3>Break-even that counts your costs</h3>
-        <p>Net break-even adds commission and swap, so a trade closed at break-even really ends at zero. Auto BE arms itself once profit reaches your level.</p>
-      </div>
-      <div class="tile t-b reveal">
-        <div class="ic"><i class="ph-bold ph-trend-up"></i></div>
-        <h3>Five ways to trail</h3>
-        <p>The stop only ever tightens. Pick the mode that matches the market, or tap a preset: Scalp, Swing or Runner.</p>
-        <div class="modes" id="modes">
-          <span data-m="A constant distance behind price. Simple and predictable.">FIXED</span>
-          <span data-m="Locks profit in steps: +30 pips locks +10, +60 locks +30.">STAGES</span>
-          <span data-m="Distance follows volatility: wider in fast markets, tighter in quiet ones.">ATR</span>
-          <span data-m="The stop rides a moving average, giving trends room to breathe.">EMA</span>
-          <span data-m="Stages first, then ATR trailing once the trade runs.">HYBRID</span>
-        </div>
-        <div class="mode-line" id="modeLine">Hover a mode to see what it does.</div>
-      </div>
-      <div class="tile t-c reveal">
-        <div class="ic"><i class="ph-bold ph-hand-coins"></i></div>
-        <h3>Claim profit with a preview</h3>
-        <p>Close 25, 50 or 70% of the basket and see the lots and money before you press. What stays open becomes a runner.</p>
-      </div>
-      <div class="tile t-d reveal">
-        <div class="ic"><i class="ph-bold ph-stack"></i></div>
-        <h3>Clear &amp; keep</h3>
-        <p>For layered entries: close the weak ones, keep the best two, and protect them with one stop.</p>
-      </div>
-      <div class="tile t-e reveal">
-        <span class="tg">PRO</span>
-        <div class="ic"><i class="ph-bold ph-telegram-logo"></i></div>
-        <h3>Telegram control</h3>
-        <p>Alerts, a chart screenshot and a daily summary on your phone.</p>
-        <div class="chat" aria-hidden="true"><span class="me">/claim 50</span><span>Claimed 0.05 lots · +12.30</span><span class="me">/chart</span></div>
-      </div>
-      <div class="tile t-f reveal">
-        <div class="ic"><i class="ph-bold ph-siren"></i></div>
-        <h3>Four guards that work while you are away</h3>
-        <p>Each one has its own on/off switch and a live status line on the panel.</p>
-        <div class="guards">
-          <div class="guard"><i class="ph ph-newspaper"></i><b>News guard</b><span>Moves winners to break-even around high-impact news.</span></div>
-          <div class="guard"><i class="ph ph-coins"></i><b>Auto claim</b><span>Banks part of the basket at the profit levels you set.</span></div>
-          <div class="guard"><i class="ph ph-gauge"></i><b>Margin guard</b><span>Warns below 300% margin level, can close the worst trade.</span></div>
-          <div class="guard"><i class="ph ph-clock"></i><b>Time guard</b><span>Friday close or a daily cut-off before swap.</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- pricing -->
-  <section class="wrap sec" id="pricing">
-    <div class="head reveal">
-      <div><div class="kicker" id="priceKicker">Christmas pricing</div><h2>Half the normal price, until New Year.</h2></div>
-      <p id="priceIntro">Use the code at checkout. It works on new licences and renewals, BASE and PRO, monthly and lifetime.</p>
-    </div>
-    <div class="pricing">
-      <div class="ticket-col reveal" id="ticketCol">
-        <button class="ticket" type="button" id="ticket" data-copy aria-label="Copy the Christmas code XMAS50">
-          <span class="stub"><span>Christmas</span></span>
-          <span class="body">
-            <small>Your code</small>
-            <b class="pcode">XMAS50</b>
-            <span class="what" id="ticketWhat">50% off the normal price of every plan</span>
-            <span class="hint" id="ticketHint"><i class="ph-bold ph-scissors"></i>Tap to tear off and copy</span>
-          </span>
-        </button>
-        <div class="ends">
-          <small id="endsLbl">Offer ends 1 Jan, 23:59 Malaysia time</small>
-          <div class="digits" id="digits"><div><b>--</b><span>days</span></div><div><b>--</b><span>hrs</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>sec</span></div></div>
-          <div class="fine">The code is already filled in when you order from this page.</div>
-        </div>
-      </div>
-      <div class="reveal">
-        <div class="plans-top">
-          <div class="seg" role="group" aria-label="Billing" id="durSeg">
-            <button type="button" data-dur="1 Month" aria-pressed="true">1 Month</button>
-            <button type="button" data-dur="Lifetime" aria-pressed="false">Lifetime</button>
-          </div>
-          <span class="note" id="durNote">Monthly. Renew when you want, no auto-charge.</span>
-        </div>
-        <div class="plans">
-          <div class="plan">
-            <div class="nm"><b>BASE</b></div>
-            <div class="ds">The full trade panel</div>
-            <div class="amt" data-amt="BASE"></div>
-            <div class="with" data-with="BASE"></div>
-            <ul>
-              <li><i class="ph-bold ph-check"></i>Net break-even, 5 trailing modes, runners</li>
-              <li><i class="ph-bold ph-check"></i>Claim with preview, Clear &amp; keep</li>
-              <li><i class="ph-bold ph-check"></i>News, auto claim, margin and time guards</li>
-              <li><i class="ph-bold ph-check"></i>3 panel designs, presets, hotkeys</li>
-            </ul>
-            <a class="btn btn-ghost" data-buy="BASE" href="order?edition=BASE">Choose BASE<i class="ph-bold ph-arrow-right go"></i></a>
-          </div>
-          <div class="plan pro">
-            <div class="nm"><b>PRO</b><span class="badge">Most chosen</span></div>
-            <div class="ds">Panel plus Telegram control</div>
-            <div class="amt" data-amt="PRO"></div>
-            <div class="with" data-with="PRO"></div>
-            <ul>
-              <li><i class="ph-bold ph-check"></i>Everything in BASE</li>
-              <li><i class="ph-bold ph-check"></i>Manage trades from Telegram</li>
-              <li><i class="ph-bold ph-check"></i>Alerts, /chart screenshot, daily summary</li>
-              <li><i class="ph-bold ph-check"></i>News heads-up 15 minutes before</li>
-            </ul>
-            <a class="btn btn-gold" data-buy="PRO" href="order?edition=PRO">Choose PRO<i class="ph-bold ph-arrow-right go"></i></a>
-          </div>
-        </div>
-        <div class="pay-icons" id="payIcons">
-          <span><i class="ph ph-credit-card"></i>Card, Apple Pay, Google Pay</span>
-          <span id="payPaypal" hidden><i class="ph ph-paypal-logo"></i>PayPal</span>
-          <span><i class="ph ph-envelope-simple"></i>Key by email</span>
-          <span><i class="ph ph-desktop"></i>1 computer per key</span>
-        </div>
-        <div class="trial" id="trialBox">
-          <i class="ph-fill ph-gift"></i>
-          <div><b id="trialTitle">Not sure yet? Try BASE free for 14 days.</b><p>No card needed. One trial per person and per computer.</p></div>
-          <a class="btn btn-ghost sm" href="order?type=trial">Start free trial<i class="ph-bold ph-arrow-right go"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- how it works -->
-  <section class="wrap sec">
-    <div class="head reveal">
-      <div><div class="kicker">Set up in minutes</div><h2>From checkout to your chart.</h2></div>
-      <p>The setup guide in the download walks through each step with pictures.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><span class="n">01</span><h3>Pick a plan and pay</h3><p>Card or PayPal. The Christmas code is filled in for you.</p></div>
-      <div class="step reveal"><span class="n">02</span><h3>Get your key by email</h3><p>Licence key, download link and setup guide, usually within a minute.</p></div>
-      <div class="step reveal"><span class="n">03</span><h3>Drop it into MT5</h3><p>Copy <code>DMGT_Pro.ex5</code> to MQL5\Experts, paste your key, attach it to the chart. Done.</p></div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="wrap sec" id="faq">
-    <div class="faq">
-      <div class="reveal"><div class="kicker">Questions</div><h2>Good to know before you buy.</h2></div>
-      <div class="reveal">
-        <details><summary>Does DMGT Pro open trades for me?<i class="ph ph-plus"></i></summary>
-          <div class="a"><b>No.</b> It never opens a position. It manages the ones you open: stops, break-even, trailing, closing and claiming profit.</div></details>
-        <details><summary>Which brokers and accounts does it work with?<i class="ph ph-plus"></i></summary>
-          <div class="a">Any MetaTrader 5 broker, demo or live, hedging or netting, on Windows desktop or a Windows VPS. You add one web address to MT5's WebRequest list for the licence check; the guide shows how.</div></details>
-        <details><summary>What does XMAS50 do exactly?<i class="ph ph-plus"></i></summary>
-          <div class="a" id="faqPromo">It takes <b>50% off the normal price</b> of every plan: BASE and PRO, 1 Month and Lifetime, new licences and renewals. It stops working on <b>1 January 2027 at 23:59</b> Malaysia time.</div></details>
-        <details><summary>What is the difference between BASE and PRO?<i class="ph ph-plus"></i></summary>
-          <div class="a">BASE is the full panel. PRO adds Telegram: manage trades from your phone, get alerts, a /chart screenshot, a daily summary and a heads-up before news.</div></details>
-        <details><summary>How many computers can I use?<i class="ph ph-plus"></i></summary>
-          <div class="a">One key runs on one computer or VPS at a time. Moving to a new one? Ask us and we reset the key.</div></details>
-        <details><summary>How do I pay, and when do I get my key?<i class="ph ph-plus"></i></summary>
-          <div class="a" id="faqPay">By card, Apple Pay or Google Pay through Stripe. Your key, download link and setup guide arrive by email within a minute of payment.</div></details>
-        <details><summary>Are updates free?<i class="ph ph-plus"></i></summary>
-          <div class="a">Yes. When a new version is out, the panel tells you and the download link comes by email. Your key stays the same.</div></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- closing CTA -->
-  <section class="wrap">
-    <div class="final reveal">
-      <div>
-        <div class="kicker" id="finalKicker">Christmas offer</div>
-        <h2 id="finalTitle">Start the new trading year with a calmer chart.</h2>
-        <p id="finalText">50% off every plan with XMAS50, until 1 January. Your key arrives by email in about a minute.</p>
-      </div>
-      <div class="cta">
-        <a class="btn btn-gold" href="order" data-order><span id="finalBuy">Get 50% off</span><i class="ph-bold ph-arrow-right go"></i></a>
-        <a class="btn btn-ghost" href="order?type=renew">Renew a licence</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <p>DMGT Pro is a trade management panel for MetaTrader 5. It does not open trades or give trading advice. Trading involves risk, and you can lose money.</p>
-    <span><a href="order">Order</a> · <a href="order?type=renew">Renew</a> · <a href="order?type=trial">Free trial</a> · <a href="account">My licence</a> · <a href="account#feedback">Feedback</a></span>
+  <div id="day">
+    <section class="band b1"><time>08:00</time>
+      <div><h2>You open a trade. It learns your costs.</h2><p>Net break-even adds commission and swap, so a trade closed at break-even really ends at zero. Auto BE arms itself once profit reaches your level.</p></div>
+      <div class="box costs" id="costs"><div><span>Commission</span><span>-0.70</span></div><div><span>Swap</span><span>-0.25</span></div><div><span>Stop sits above entry by</span><span id="beUp">0.00</span></div><div class="sum"><span>You end with</span><span id="beEnd">-0.95</span></div><button class="btn ink sm" type="button" id="beBtn">Move to net break-even</button></div>
+    </section>
+    <section class="band b2x"><time>11:00</time>
+      <div><h2>Price runs. The stop follows five ways.</h2><p>The stop only ever tightens. Pick the mode that suits the market, or tap a preset: Scalp, Swing or Runner.</p></div>
+      <div class="box"><div class="modes" id="modes" role="group" aria-label="Trailing modes">
+          <button type="button" data-m="A constant distance behind price. Simple and predictable.">Fixed</button>
+          <button type="button" data-m="Locks profit in steps: +30 pips locks +10, +60 locks +30.">Stages</button>
+          <button type="button" data-m="Distance follows volatility: wider in fast markets, tighter in quiet ones.">ATR</button>
+          <button type="button" data-m="The stop rides a moving average, giving trends room to breathe.">EMA</button>
+          <button type="button" data-m="Stages first, then ATR trailing once the trade runs.">Hybrid</button></div>
+        <svg id="modePic" role="img" aria-label="Example price in blue with the stop in orange below it"></svg><div class="mode-line" id="modeLine" aria-live="polite"></div></div>
+    </section>
+    <section class="band b3"><time>16:30</time>
+      <div><h2>Take some profit. Let the rest run.</h2><p>See the lots and the money before you press. What stays open becomes a runner. For layered entries, Clear &amp; keep closes the weak ones, keeps the best two and protects them with one stop.</p></div>
+      <div class="box"><div class="cutbar"><i id="cutI"></i><span class="l" id="cutL"></span><span class="r" id="cutR"></span></div><div class="cuts" id="cuts"><button type="button" data-c="25">25%</button><button type="button" data-c="50" class="on">50%</button><button type="button" data-c="70">70%</button></div><div id="cutTxt" aria-live="polite"></div></div>
+    </section>
+    <section class="band b4"><time>21:15</time>
+      <div><h2>US news in 15 minutes. You are at dinner.</h2><p>Four guards watch the trade for you. Each one has its own switch and a live status line on the panel.</p></div>
+      <div class="box guards" id="guards">
+        <button type="button" aria-pressed="true"><i class="ph-fill ph-newspaper"></i><span><b>News guard</b><small>Moves winners to break-even around big news</small></span><em></em></button>
+        <button type="button" aria-pressed="true"><i class="ph-fill ph-coins"></i><span><b>Auto claim</b><small>Banks part of the trade at the profit you set</small></span><em></em></button>
+        <button type="button" aria-pressed="true"><i class="ph-fill ph-gauge"></i><span><b>Margin guard</b><small>Warns below 300%, can close the worst trade</small></span><em></em></button>
+        <button type="button" aria-pressed="false"><i class="ph-fill ph-clock"></i><span><b>Time guard</b><small>Friday close, or a daily cut-off before swap</small></span><em></em></button></div>
+    </section>
+    <section class="band b5"><time>23:40</time>
+      <div><h2>In bed, with the panel on your phone</h2><p>PRO adds Telegram. Get alerts, a chart picture, a daily summary and a heads-up before news, and manage the trade by typing a command.</p></div>
+      <div class="box tg"><div class="tlog" id="tlog" aria-live="polite"></div><div class="tcmd" id="tcmd"><button type="button">/status</button><button type="button">/be</button><button type="button">/claim 50</button><button type="button">/chart</button></div></div>
+    </section>
   </div>
-</footer>
 
-<div class="toast" id="toast" role="status"><i class="ph-fill ph-check-circle"></i><span id="toastTxt">Copied</span></div>
+  <section class="looks">
+    <div><h2>Three looks for your chart</h2><p>The panel is light from 7:00 to 19:00 on your PC clock and dark at night. Or keep the look that suits your chart. One button on the panel switches it, and everything stays in the same place.</p>
+      <div class="seg" role="group" aria-label="Panel design" id="designSeg"><button type="button" data-d="clock" aria-pressed="true">By the clock</button><button type="button" data-d="day" aria-pressed="false">Always day</button><button type="button" data-d="night" aria-pressed="false">Always night</button></div></div>
+    <div class="frame" id="frame">
+      <img class="on" data-d="clock" src="img/panel-clock.png" width="264" height="548" alt="DMGT Pro panel, half in the day look and half in the night look" loading="lazy">
+      <img data-d="day" src="img/panel-day.png" width="264" height="548" alt="DMGT Pro panel in the light day look" loading="lazy">
+      <img data-d="night" src="img/panel-night.png" width="264" height="548" alt="DMGT Pro panel in the dark night look" loading="lazy"></div>
+  </section>
 
+  <section class="price" id="pricing">
+    <div class="say">
+      <h2 id="priceTitle">Pay by the month, or once for life</h2>
+      <p id="priceIntro">Every plan is one key for one computer or VPS, with free updates.</p>
+      <div class="seg" role="group" aria-label="Billing" id="durSeg"><button type="button" data-dur="1 Month" aria-pressed="true">1 Month</button><button type="button" data-dur="Lifetime" aria-pressed="false">Lifetime</button></div>
+      <span id="durNote">Renew when you want, no auto-charge.</span>
+      <div id="offerBox" hidden><button class="code" type="button" id="codeBtn"><i class="ph-fill ph-gift"></i><span><b class="pcode"></b><span id="codeWhat"></span></span></button>
+        <p id="endsLbl" style="margin:16px 0 8px"></p><div class="digits" id="digits"><div><b>--</b><span>days</span></div><div><b>--</b><span>hours</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>sec</span></div></div></div>
+    </div>
+    <div class="tile"><h3>BASE</h3><p>The full trade panel</p>
+      <ul><li><i class="ph-bold ph-check"></i>Net break-even, 5 trailing modes, runners</li><li><i class="ph-bold ph-check"></i>Claim with preview, Clear &amp; keep</li><li><i class="ph-bold ph-check"></i>News, auto claim, margin and time guards</li><li><i class="ph-bold ph-check"></i>Day and night looks, presets, hotkeys</li></ul>
+      <div class="amt" data-amt="BASE"></div><div class="with" data-with="BASE"></div><a class="btn ink" data-buy="BASE" href="order?edition=BASE">Choose BASE</a></div>
+    <div class="tile night"><h3>PRO</h3><p>The panel plus Telegram control</p>
+      <ul><li><i class="ph-bold ph-check"></i>Everything in BASE</li><li><i class="ph-bold ph-check"></i>Manage trades from Telegram</li><li><i class="ph-bold ph-check"></i>Alerts, chart picture, daily summary</li><li><i class="ph-bold ph-check"></i>News heads-up 15 minutes before</li></ul>
+      <div class="amt" data-amt="PRO"></div><div class="with" data-with="PRO"></div><a class="btn" data-buy="PRO" href="order?edition=PRO">Choose PRO</a></div>
+    <div class="under" id="trialBox"><p><b id="trialTitle">Not sure yet? Try BASE free for 14 days.</b>No card needed. One trial per person and per computer.</p><a class="btn ink" href="order?type=trial">Start free trial</a></div>
+  </section>
+
+  <section class="set"><h2>On your chart in five minutes</h2>
+    <ol><li><span>Now</span><div><h3>Pick a plan and pay</h3><p id="setPay">By card, Apple Pay or Google Pay.</p></div></li>
+      <li><span>1 minute</span><div><h3>Your key arrives by email</h3><p>With the download link and a setup guide with pictures.</p></div></li>
+      <li><span>5 minutes</span><div><h3>DMGT Pro is on your chart</h3><p>Copy <code>DMGT_Pro.ex5</code> to MQL5\Experts, paste your key and attach it to the chart.</p></div></li></ol></section>
+
+  <section class="faq" id="faq"><h2>Before you buy</h2>
+    <div>
+      <details><summary>Does DMGT Pro open trades for me?<i class="ph-bold ph-plus"></i></summary><div class="a">No. It never opens a position. It manages the ones you open: stops, break-even, trailing, closing and claiming profit.</div></details>
+      <details><summary>Which brokers and accounts does it work with?<i class="ph-bold ph-plus"></i></summary><div class="a">Any MetaTrader 5 broker, demo or live, hedging or netting, on Windows desktop or a Windows VPS. You add one web address to MT5's WebRequest list for the licence check. The guide shows how.</div></details>
+      <details id="faqPromoBox" hidden><summary><span>What does <span class="pcode">&nbsp;</span> do exactly?</span><i class="ph-bold ph-plus"></i></summary><div class="a" id="faqPromo"></div></details>
+      <details><summary>What is the difference between BASE and PRO?<i class="ph-bold ph-plus"></i></summary><div class="a">BASE is the full panel. PRO adds Telegram: manage trades from your phone, get alerts, a /chart picture, a daily summary and a heads-up before news.</div></details>
+      <details><summary>How many computers can I use?<i class="ph-bold ph-plus"></i></summary><div class="a">One key runs on one computer or VPS at a time. Moving to a new one? Ask us and we reset the key.</div></details>
+      <details><summary>How do I pay, and when do I get my key?<i class="ph-bold ph-plus"></i></summary><div class="a" id="faqPay"></div></details>
+      <details><summary>Are updates free?<i class="ph-bold ph-plus"></i></summary><div class="a">Yes. When a new version is out, the panel tells you and the download link comes by email. Your key stays the same.</div></details>
+    </div></section>
+
+  <section class="final"><h2>Sleep well. Wake up to a managed trade.</h2><p id="finalText">Your key arrives by email in about a minute.</p>
+    <div class="c-cta"><a class="btn" href="order" data-order><span data-buytxt>Choose a plan</span></a><a class="btn line" href="order?type=renew">Renew a licence</a></div><div class="sun"></div></section>
+</main>
+<footer class="foot"><p>DMGT Pro is a trade management panel for MetaTrader 5. It does not open trades or give trading advice. Trading involves risk, and you can lose money. The day and the prices shown on this page are made-up examples, and real days also lose.</p>
+  <div><a href="order">Order</a><a href="order?type=renew">Renew</a><a href="order?type=trial" data-trial>Free trial</a><a href="account">My licence</a><a href="account#feedback">Feedback</a></div></footer>
+<div class="toast" id="toast" role="status"><i class="ph-fill ph-check-circle"></i><span id="toastTxt"></span></div>
+<script src="season.js"></script>
 <script>
   var API = "https://knzonoqeccgkrumpjfrc.supabase.co/functions/v1/dmgt-order";
   var $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia && matchMedia("(hover: hover)").matches;
   // shown until the live prices load (same numbers as the server)
   var CFG = { prices: { BASE: { "1 Month": 1800, "Lifetime": 8800 }, PRO: { "1 Month": 2800, "Lifetime": 11800 } },
-              sale_prices: null, promo: { code: "XMAS50", label: "Christmas offer", amount: 50, base: "list", ends_at: "2027-01-01T15:59:59Z",
+              sale_prices: null, sale_label: null, promo: { code: "XMAS50", label: "Christmas offer", amount: 50, base: "list", ends_at: "2027-01-01T15:59:59Z",
               prices: { BASE: { "1 Month": 900, "Lifetime": 4400 }, PRO: { "1 Month": 1400, "Lifetime": 5900 } } }, trial_days: 14, paypal: false };
   var dur = "1 Month";
   var urlCode = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 30);
@@ -714,48 +268,51 @@
     else { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove(); ok(); }
   }
 
-  // ---------- prices + offer ----------
+
+  // ---------- prices + offer (all numbers and dates come from the live settings) ----------
+  function saleOn() { return ["BASE", "PRO"].some(function (e) { return ["1 Month", "Lifetime"].some(function (d) { return !!sale(e, d); }); }); }
+  function setText(sel, t) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = t; }); }
   function render() {
-    var on = promoOn();
-    $("promo").hidden = !on; $("gift").hidden = !on;
-    document.querySelectorAll(".pcode").forEach(function (el) { el.textContent = on ? CFG.promo.code : ""; });
-    document.querySelectorAll("[data-copy]").forEach(function (el) { el.setAttribute("aria-label", "Copy code " + (on ? CFG.promo.code : "")); });
-    $("ticketCol").hidden = !on;
+    var on = promoOn(), sl = !on && saleOn();
+    setText(".pcode", on ? CFG.promo.code : "");
+    $("offerBox").hidden = !on; $("faqPromoBox").hidden = !on;
+    var half = on && Math.round(CFG.promo.amount) === 50 && CFG.promo.kind !== "fixed";
     if (on) {
-      $("promoLabel").textContent = CFG.promo.label || "Christmas offer";
-      $("promoPct").textContent = pct(); $("giftPct").textContent = pct();
-      $("ticketWhat").textContent = pct() + (CFG.promo.base === "list" ? " the normal price of every plan" : " every plan");
-      $("endsLbl").textContent = "Offer ends " + endDate() + ", 23:59 Malaysia time";
-      $("faqPromo").innerHTML = "It takes <b>" + pct() + (CFG.promo.base === "list" ? " the normal price" : "") + "</b> of every plan: BASE and PRO, 1 Month and Lifetime, new licences and renewals. It stops working on <b>" + endDate() + " at 23:59</b> Malaysia time.";
-      $("finalText").textContent = pct() + " every plan with " + CFG.promo.code + ", until " + endDate() + ". Your key arrives by email in about a minute.";
+      $("priceTitle").textContent = half ? "Every plan is half price until " + endDate() : pct() + " every plan until " + endDate();
+      $("priceIntro").textContent = "The code is already filled in when you order from this page. It works on new licences and renewals.";
+      $("codeWhat").textContent = pct() + (CFG.promo.base === "list" ? " the normal price" : "") + ". Tap to copy.";
+      $("codeBtn").setAttribute("aria-label", "Copy code " + CFG.promo.code);
+      $("endsLbl").textContent = "Ends " + endDate() + ", 23:59 Malaysia time";
+      $("faqPromo").textContent = "It takes " + pct() + (CFG.promo.base === "list" ? " the normal price" : "") + " of every plan: BASE and PRO, 1 Month and Lifetime, new licences and renewals. It stops working on " + endDate() + " at 23:59 Malaysia time.";
+      $("finalText").textContent = pct() + " every plan with " + CFG.promo.code + " until " + endDate() + ". Your key arrives by email in about a minute.";
     } else {
-      $("priceKicker").textContent = "Pricing"; document.querySelector("#pricing h2").textContent = "Simple plans. Monthly or once for life.";
-      $("priceIntro").textContent = "New licences and renewals. Pay monthly with no auto-charge, or once for lifetime use.";
-      $("finalKicker").textContent = "Get started"; $("finalText").textContent = "Your key arrives by email in about a minute.";
+      $("priceTitle").textContent = "Pay by the month, or once for life";
+      $("priceIntro").textContent = "Every plan is one key for one computer or VPS, with free updates.";
+      $("finalText").textContent = "Your key arrives by email in about a minute.";
     }
-    var buyTxt = on ? "Get " + pct() : "Choose a plan";
-    $("heroBuyTxt").textContent = buyTxt; $("finalBuy").textContent = buyTxt;
-    var min = Infinity; ["BASE", "PRO"].forEach(function (e) { ["1 Month", "Lifetime"].forEach(function (d) { var v = best(e, d); if (v && v < min) min = v; }); });
-    if (min < Infinity) { $("heroFrom").textContent = "from " + usd(min); $("heroFrom").hidden = false; }
+    var best0 = 0; ["BASE", "PRO"].forEach(function (e) { ["1 Month", "Lifetime"].forEach(function (d) { var s = sale(e, d); if (s) best0 = Math.max(best0, Math.round((1 - s / list(e, d)) * 100)); }); });
+    DN.offer(on ? { label: CFG.promo.label || "Offer", text: pct() + " with " + CFG.promo.code + ", ends in" }
+           : sl ? { label: CFG.sale_label || "Sale", text: "Up to " + best0 + "% off every plan" } : null);
+    if (!on) $("greetClock").textContent = "";
+    setText("[data-buytxt]", on ? "Get " + pct() : "Choose a plan");
     ["BASE", "PRO"].forEach(function (e) {
       var l = list(e, dur), b = best(e, dur), el = document.querySelector('[data-amt="' + e + '"]');
-      var per = dur === "Lifetime" ? "one-time" : "/ month";
-      el.innerHTML = (b < l ? "<s>" + num(l) + "</s>" : "") + '<b><span data-n="' + e + '">' + num(b) + "</span></b><small>USD " + per + "</small>";
-      var w = document.querySelector('[data-with="' + e + '"]');
-      w.innerHTML = promo(e, dur) ? '<i class="ph-fill ph-gift"></i>with <code>' + CFG.promo.code + "</code> until " + endDate()
-                  : sale(e, dur) ? "Sale price" : "";
-      var a = document.querySelector('[data-buy="' + e + '"]'); a.href = orderUrl({ edition: e, duration: dur });
+      el.innerHTML = (b < l ? "<s>$" + num(l) + "</s>" : "") + '<b>$<span data-n="' + e + '">' + num(b) + "</span></b><small>" + (dur === "Lifetime" ? "US dollars, one time" : "US dollars a month") + "</small>";
+      document.querySelector('[data-with="' + e + '"]').textContent = promo(e, dur) ? "With " + CFG.promo.code + " until " + endDate() : sale(e, dur) ? "Sale price" : "";
+      document.querySelector('[data-buy="' + e + '"]').href = orderUrl({ edition: e, duration: dur });
     });
     document.querySelectorAll("[data-order]").forEach(function (a) { a.href = orderUrl({ edition: "PRO", duration: dur }); });
-    $("durNote").textContent = dur === "Lifetime" ? "Pay once. Use it for as long as you trade." : "Monthly. Renew when you want, no auto-charge.";
+    $("durNote").textContent = dur === "Lifetime" ? "Pay once. Use it for as long as you trade." : "Renew when you want, no auto-charge.";
     var tOn = CFG.trial_days > 0;
-    $("trialBox").hidden = !tOn; $("heroTrial").hidden = !tOn;
-    $("heroTrialTxt").textContent = "Try BASE free for " + CFG.trial_days + " days";
+    $("trialBox").hidden = !tOn; document.querySelectorAll("[data-trial]").forEach(function (a) { a.hidden = !tOn; });
+    setText("[data-trialtxt]", "Try BASE free for " + CFG.trial_days + " days");
     $("trialTitle").textContent = "Not sure yet? Try BASE free for " + CFG.trial_days + " days.";
-    $("payPaypal").hidden = !CFG.paypal;
+    $("setPay").textContent = "By card, Apple Pay" + (CFG.paypal ? ", Google Pay or PayPal." : " or Google Pay.");
     $("faqPay").textContent = "By card, Apple Pay or Google Pay through Stripe" + (CFG.paypal ? ", or with PayPal" : "") +
       ". Your key, download link and setup guide arrive by email within a minute of payment.";
   }
+  DN.onGift = function () { if (promoOn()) copy(CFG.promo.code); };
+  $("codeBtn").addEventListener("click", function () { if (promoOn()) copy(CFG.promo.code); });
 
   // animated number swap when the billing period changes
   function setDur(d) {
@@ -778,26 +335,18 @@
     if (promoOn()) {
       var ms = Date.parse(CFG.promo.ends_at) - Date.now(), s = Math.max(0, Math.floor(ms / 1000));
       var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, p = function (n) { return (n < 10 ? "0" : "") + n; };
-      $("barClock").textContent = (d ? d + "d " : "") + p(h) + ":" + p(m) + ":" + p(x);
+      $("greetClock").textContent = (d ? d + "d " : "") + p(h) + ":" + p(m) + ":" + p(x);
       var b = $("digits").querySelectorAll("b"); [d, h, m, x].forEach(function (v, i) { var t = p(v); if (b[i].textContent !== t) b[i].textContent = t; });
     } else if (CFG.promo) { CFG.promo = null; render(); }
     setTimeout(tick, 1000);
   })();
-
-  document.querySelectorAll("[data-copy]").forEach(function (el) {
-    el.addEventListener("click", function () {
-      if (!promoOn()) return;
-      copy(CFG.promo.code);
-      if (el.id === "ticket") { el.classList.add("torn"); $("ticketHint").innerHTML = '<i class="ph-bold ph-check"></i>Copied. Tap again to copy once more'; }
-    });
-  });
 
   function loadConfig() {
     fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "config" }) })
       .then(function (r) { return r.json(); }).then(function (c) {
         if (!c || !c.ok) return;
         if (c.prices && c.prices.BASE && c.prices.PRO) CFG.prices = c.prices;
-        CFG.sale_prices = c.sale_prices || null; CFG.promo = c.promo || null; CFG.trial_days = c.trial_days || 0; CFG.paypal = !!c.paypal;
+        CFG.sale_prices = c.sale_prices || null; CFG.sale_label = c.sale_label || null; CFG.promo = c.promo || null; CFG.trial_days = c.trial_days || 0; CFG.paypal = !!c.paypal;
         render();
       }).catch(function () {});
   }
@@ -806,100 +355,57 @@
   document.querySelectorAll("#designSeg button").forEach(function (b) {
     b.addEventListener("click", function () {
       document.querySelectorAll("#designSeg button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      document.getElementById("frame").dataset.look = b.dataset.d;
       document.querySelectorAll("#frame img").forEach(function (im) { im.classList.toggle("on", im.dataset.d === b.dataset.d); });
     });
   });
 
-  // ---------- trailing mode chips ----------
-  document.querySelectorAll("#modes span").forEach(function (s) {
-    var show = function () { document.querySelectorAll("#modes span").forEach(function (x) { x.classList.toggle("hl", x === s); });
-      $("modeLine").innerHTML = "<b>" + s.textContent + "</b> · " + s.dataset.m; };
-    s.addEventListener("mouseenter", show); s.addEventListener("click", show); s.setAttribute("tabindex", "0"); s.addEventListener("focus", show);
-  });
 
-  // ---------- spotlight on bento tiles ----------
-  if (finePointer && !reduce) document.querySelectorAll(".tile").forEach(function (t) {
-    t.addEventListener("pointermove", function (e) { var r = t.getBoundingClientRect();
-      t.style.setProperty("--px", (e.clientX - r.left) + "px"); t.style.setProperty("--py", (e.clientY - r.top) + "px"); });
-  });
+  // ---------- 08:00 net break-even ----------
+  (function () { var on = false; $("beBtn").addEventListener("click", function () { on = !on;
+    $("beUp").textContent = on ? "+0.95" : "0.00"; $("beEnd").textContent = on ? "0.00" : "-0.95"; this.textContent = on ? "Put the stop back at entry" : "Move to net break-even"; }); })();
 
-  // ---------- hero: panels tilt toward the pointer, the gift tag swings ----------
+  // ---------- 11:00 trailing modes: example price with the stop each mode would keep ----------
   (function () {
-    var st = $("stage"), tl = $("tilt"), gift = $("gift");
-    if (!finePointer || reduce) return;
-    var lastX = null;
-    st.addEventListener("pointermove", function (e) {
-      var r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      tl.style.setProperty("--ry", (x * 10).toFixed(2) + "deg"); tl.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
-      if (lastX !== null) { var v = Math.max(-14, Math.min(14, (e.clientX - lastX) * .9)); gift.classList.remove("idle"); gift.style.setProperty("--sw", (8 - v) + "deg"); }
-      lastX = e.clientX;
-    });
-    st.addEventListener("pointerleave", function () { tl.style.setProperty("--ry", "0deg"); tl.style.setProperty("--rx", "0deg"); lastX = null;
-      gift.style.setProperty("--sw", "8deg"); setTimeout(function () { gift.classList.add("idle"); }, 900); });
+    var P = [], n = 70; for (var i = 0; i < n; i++) P.push(10 + i * .62 + Math.sin(i / 5) * 4.2 + Math.sin(i / 2.1) * 1.5 + (i > 44 ? Math.sin(i / 1.7) * 2.6 : 0));
+    function stops(m) {
+      var s = P[0] - 9, ema = P[0], out = [], fix = 9;
+      P.forEach(function (p, i) {
+        ema += (p - ema) * .16;
+        var w = 0, k = Math.max(1, i - 6); for (var j = k; j <= i; j++) w += Math.abs(P[j] - P[j - 1] || 0); w = 2.2 + w / Math.max(1, i - k + 1) * 4;
+        var step = P[0] - 9 + Math.max(0, Math.floor((p - P[0]) / 8)) * 7;
+        var v = m === 0 ? p - fix : m === 1 ? step : m === 2 ? p - w : m === 3 ? ema - 2.2 : (p - P[0] < 18 ? step : p - w);
+        s = Math.max(s, Math.min(v, p - .8)); out.push(s);
+      });
+      return out;
+    }
+    var names = document.querySelectorAll("#modes button"), cur = 0;
+    function show(m) {
+      cur = m; var S = stops(m), el = $("modePic"), W = el.clientWidth || 420, H = 190, hi = Math.max.apply(0, P) + 2, lo = P[0] - 11;
+      var X = function (i) { return i / (n - 1) * W; }, Y = function (v) { return H - (v - lo) / (hi - lo) * H; }, p = "", s = "";
+      P.forEach(function (v, i) { p += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); s += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(S[i]).toFixed(1); });
+      el.innerHTML = '<path d="' + s + "L" + W + " " + H + "L0 " + H + 'Z" fill="#fff0ec"/><path d="' + s + '" fill="none" stroke="#ff6d4d" stroke-width="4" stroke-linejoin="round"/><path d="' + p + '" fill="none" stroke="#12274d" stroke-width="4" stroke-linejoin="round"/>';
+      names.forEach(function (b, i) { b.classList.toggle("hl", i === m); b.setAttribute("aria-pressed", String(i === m)); }); $("modeLine").textContent = names[m].dataset.m;
+    }
+    names.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); }); show(0); addEventListener("resize", function () { show(cur); });
   })();
 
-  // ---------- header + scroll reveal ----------
-  var hdr = $("top");
-  addEventListener("scroll", function () { hdr.classList.toggle("stuck", scrollY > 40); }, { passive: true });
-  if ("IntersectionObserver" in window && !reduce) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".reveal").forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 70 + "ms"; io.observe(el); });
-  } else document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  // ---------- 16:30 claim with a preview (0.20 lot, +200) ----------
+  function cutShow(c) { var l = .2 * c / 100, m = 200 * c / 100; $("cutI").style.width = c + "%"; $("cutL").textContent = "$" + m; $("cutR").textContent = (.2 - l).toFixed(2) + " lot runs";
+    $("cutTxt").textContent = "Closes " + l.toFixed(2) + " lot for about $" + m + " and leaves " + (.2 - l).toFixed(2) + " lot open.";
+    document.querySelectorAll("#cuts button").forEach(function (b) { b.classList.toggle("on", +b.dataset.c === c); }); }
+  document.querySelectorAll("#cuts button").forEach(function (b) { b.addEventListener("click", function () { cutShow(+b.dataset.c); }); }); cutShow(50);
 
-  // ---------- gold buttons: lean toward the pointer, ripple on press ----------
-  document.querySelectorAll(".btn-gold").forEach(function (b) {
-    b.addEventListener("pointerdown", function (e) {
-      var r = b.getBoundingClientRect(), s = document.createElement("span");
-      s.className = "ripple"; s.style.left = (e.clientX - r.left) + "px"; s.style.top = (e.clientY - r.top) + "px";
-      b.appendChild(s); setTimeout(function () { s.remove(); }, 700);
-    });
-    if (reduce || !finePointer) return;
-    b.addEventListener("pointermove", function (e) {
-      var r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      b.style.setProperty("--mx", (x * 10).toFixed(1) + "px"); b.style.setProperty("--my", (y * 6).toFixed(1) + "px");
-    });
-    b.addEventListener("pointerleave", function () { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
-  });
+  // ---------- 21:15 guards ----------
+  document.querySelectorAll("#guards button").forEach(function (b) { b.addEventListener("click", function () { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); }); });
 
-  // ---------- string of lights under the promo bar ----------
-  function buildLights() {
-    var box = $("lights"), w = box.clientWidth || innerWidth, n = Math.max(10, Math.round(w / 46)), cols = ["#f4cf72", "#c7363f", "#fff1d6"];
-    var pts = [], html = "";
-    for (var i = 0; i <= n; i++) { var x = i / n * w, y = 3 + Math.sin(i / n * Math.PI * 6) * 2.5 + (i % 2 ? 2 : 0); pts.push([x, y]); }
-    var d = "M" + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L");
-    html += '<svg viewBox="0 0 ' + w + ' 22" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#2c2f37" stroke-width="1.2"/></svg>';
-    pts.forEach(function (p, i) { if (i === 0 || i === n) return;
-      html += '<i class="bulb" style="left:' + p[0].toFixed(1) + "px;top:" + (p[1] + 2).toFixed(1) + "px;--c:" + cols[i % 3] + ";--i:" + i +
-              ";--t:" + (2.4 + (i * 37 % 17) / 10).toFixed(1) + "s;--dl:-" + ((i * 53 % 30) / 10).toFixed(1) + 's"></i>'; });
-    box.innerHTML = html;
-  }
-
-  // ---------- snow: slow, sparse, pushed by the pointer ----------
+  // ---------- 23:40 Telegram ----------
   (function () {
-    var cv = $("snow"), cx = cv.getContext && cv.getContext("2d"); if (!cx) return;
-    var W, H, dpr, flakes = [], wind = 0, px = -1, running = true, lastT = 0;
-    function make(top) { return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: .6 + Math.random() * 1.7, s: .25 + Math.random() * .55,
-                                  a: .18 + Math.random() * .42, p: Math.random() * 6.28 }; }
-    function size() {
-      dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var want = Math.round(Math.min(90, W * H / 16000)); while (flakes.length < want) flakes.push(make(false)); flakes.length = want; draw(0);
-    }
-    function draw(dt) {
-      cx.clearRect(0, 0, W, H);
-      wind *= .96;
-      flakes.forEach(function (f) {
-        f.p += dt * .0012; f.y += f.s * dt * .045 * (1 + f.r * .3); f.x += (Math.sin(f.p) * .25 + wind * f.r * .6) * dt * .05;
-        if (f.y > H + 5) { var n = make(true); f.x = n.x; f.y = n.y; f.r = n.r; f.s = n.s; }
-        if (f.x > W + 5) f.x = -5; if (f.x < -5) f.x = W + 5;
-        cx.beginPath(); cx.fillStyle = "rgba(255,250,240," + f.a + ")"; cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
-      });
-    }
-    function frame(t) { if (!running) return; var dt = Math.min(50, t - (lastT || t)); lastT = t; draw(dt); requestAnimationFrame(frame); }
-    size(); addEventListener("resize", size);
-    if (reduce) return;
-    addEventListener("pointermove", function (e) { if (px >= 0) wind = Math.max(-3, Math.min(3, wind + (e.clientX - px) * .02)); px = e.clientX; }, { passive: true });
-    document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) { lastT = 0; requestAnimationFrame(frame); } });
-    requestAnimationFrame(frame);
+    var lots = .1, box = $("tlog"), A = { "/status": function () { return "1 open trade: buy " + lots.toFixed(2) + " gold, +" + Math.round(lots * 1200) + " USD."; }, "/be": function () { return "Stop moved to break-even, after costs."; },
+      "/claim 50": function () { if (lots < .02) return "0.01 lot is the smallest size, nothing left to cut."; var h = Math.round(lots * 50) / 100, g = Math.round(h * 1200); lots = Math.round((lots - h) * 100) / 100; return "Claimed " + h.toFixed(2) + " lot, +" + g + " USD. " + lots.toFixed(2) + " still open."; }, "/chart": function () { return "Here is your chart, taken just now."; } };
+    function say(t, me) { var s = document.createElement("span"); if (me) s.className = "me"; s.textContent = t; box.appendChild(s); while (box.children.length > 8) box.firstChild.remove(); }
+    say("US news in 15 minutes. News guard is on."); say("/status", true); say(A["/status"]());
+    document.querySelectorAll("#tcmd button").forEach(function (b) { b.addEventListener("click", function () { say(b.textContent, true); setTimeout(function () { say(A[b.textContent]()); }, reduce ? 0 : 450); }); });
   })();
 
   // ---------- interactive demo: a simulated XAUUSD buy ----------
@@ -949,29 +455,29 @@
       var all = candles.concat([cur]), lo = Infinity, hi = -Infinity;
       all.forEach(function (k) { lo = Math.min(lo, k.l); hi = Math.max(hi, k.h); });
       lo = Math.min(lo, pos.sl, pos.entry) - .8; hi = Math.max(hi, pos.entry) + .8;
-      var top = 46, bot = H - 22, right = W - 78, gap = Math.max(6, Math.min(12, (right - 16) / 60)), bw = Math.max(3, gap * .55);
+      var top = 46, bot = H - 22, right = W - 100, gap = Math.max(6, Math.min(12, (right - 16) / 60)), bw = Math.max(3, gap * .55);
       var y = function (p) { return bot - (p - lo) / (hi - lo) * (bot - top); };
       cx.clearRect(0, 0, W, H);
-      cx.strokeStyle = "rgba(255,255,255,.04)"; cx.lineWidth = 1;
+      cx.strokeStyle = "rgba(255,255,255,.08)"; cx.lineWidth = 1;
       for (var g = 0; g < 6; g++) { var gy = Math.round(top + (bot - top) * g / 5) + .5; cx.beginPath(); cx.moveTo(0, gy); cx.lineTo(right, gy); cx.stroke(); }
       var x0 = right - 10 - (all.length - 1) * gap;
       all.forEach(function (k, i) {
         var x = Math.round(x0 + i * gap) + .5, up = k.c >= k.o;
-        cx.strokeStyle = cx.fillStyle = up ? "#cfd3dc" : "#596070";
+        cx.strokeStyle = cx.fillStyle = up ? "#ffd6a8" : "#6f93cf";
         cx.beginPath(); cx.moveTo(x, y(k.h)); cx.lineTo(x, y(k.l)); cx.stroke();
         var a = y(Math.max(k.o, k.c)), b = y(Math.min(k.o, k.c)); cx.fillRect(x - bw / 2, a, bw, Math.max(1.5, b - a));
       });
       function line(p, col, dash, label, fill) {
-        var ly = Math.round(y(p)) + .5; cx.setLineDash(dash); cx.strokeStyle = col; cx.lineWidth = 1.2;
+        var ly = Math.round(y(p)) + .5; cx.setLineDash(dash); cx.strokeStyle = col; cx.lineWidth = 2;
         cx.beginPath(); cx.moveTo(0, ly); cx.lineTo(right, ly); cx.stroke(); cx.setLineDash([]);
-        cx.fillStyle = fill || col; cx.fillRect(right + 4, ly - 10, 72, 20);
-        cx.fillStyle = fill ? "#17140c" : "#0b0c0f"; cx.font = "600 11px Geist Mono, monospace"; cx.textBaseline = "middle"; cx.fillText(label, right + 9, ly + .5);
+        cx.fillStyle = fill || col; cx.beginPath(); if (cx.roundRect) cx.roundRect(right + 4, ly - 12, 92, 24, 12); else cx.rect(right + 4, ly - 12, 92, 24); cx.fill();
+        cx.fillStyle = "#12274d"; cx.font = "600 13px Gabarito, Arial, sans-serif"; cx.textBaseline = "middle"; cx.fillText(label, right + 14, ly + .5);
       }
       if (!pos.closed) {
-        line(pos.entry, "rgba(236,238,243,.55)", [5, 4], "BUY " + pos.entry.toFixed(2), "#d8dbe3");
-        line(pos.sl, "#e8b63e", [], "SL " + pos.sl.toFixed(2), "#e8b63e");
+        line(pos.entry, "rgba(255,255,255,.6)", [5, 4], "Buy " + pos.entry.toFixed(2), "#ffffff");
+        line(pos.sl, "#ff6d4d", [], "Stop " + pos.sl.toFixed(2), "#ff6d4d");
       }
-      line(cur.c, "rgba(60,207,142,.45)", [2, 3], cur.c.toFixed(2), "#3ccf8e");
+      line(cur.c, "rgba(143,208,255,.55)", [2, 3], cur.c.toFixed(2), "#8fd0ff");
     }
     $("aBe").addEventListener("click", function () {
       if (pos.closed) return;
@@ -1007,9 +513,8 @@
   })();
 
   // start
-  render(); buildLights(); addEventListener("resize", function () { clearTimeout(buildLights.t); buildLights.t = setTimeout(buildLights, 200); });
+  render();
   loadConfig();
-  requestAnimationFrame(function () { document.body.classList.add("ready"); });
 </script>
 </body>
 </html>
