@@ -26,8 +26,8 @@
 .fplay{display:none!important}.film:is([data-state=idle],[data-state=loading]) .fbar button:not(.fplay){display:none}.film[data-state=idle] .fplay{display:grid!important}
 .fgo{display:none;position:absolute;z-index:1;left:5.7%;top:46%;width:39.2%;height:18%;border-radius:99px}.film[data-state=ended] .fgo{display:block}
 /* the house with the year on the roof moves out from behind the card */
-@media(min-width:1181px){[data-film] #scene{left:-240px;width:calc(100% + 240px);overflow:visible}[data-film] .orb{margin-left:-8vw}}
-@media(min-width:861px) and (max-width:1180px){[data-film] #home{display:none}}
+@media(min-width:1440px){[data-film] #scene{left:-240px;width:calc(100% + 240px);overflow:visible}[data-film] .orb{margin-left:-8vw}}
+@media(min-width:861px) and (max-width:1439px){[data-film] #home{display:none}}
 @media(max-width:860px){
  [data-film]{--xh:73px}[data-film=film]{--xh:303px}
  [data-film] #scene{bottom:calc(336px + var(--xh))}[data-film].c-hero::after{height:calc(340px + var(--xh))}
