@@ -64,7 +64,7 @@ function scene(){const k=season,y=G0;let back='',front='';
   balloon(596,y-54,'#ff5a4f',612)+balloon(628,y-44,'#ffd34f',614)+balloon(812,y-46,'#5fd4ff',826)+balloon(842,y-58,'#7be08c',828)}
  else{back=tree(590,y+3,28)+tree(560,y+3,18)+tree(860,y+3,32)+tree(1130,y,26);
   if(k==='ny')front=`<path d="M688 ${y-132}v-22M752 ${y-132}v-22" stroke="var(--door)" stroke-width="3"/>`+`<text class="yr" x="720" y="${y-152}" text-anchor="middle" font-size="46" font-weight="800">${new Date(Date.now()+8*36e5+20*864e5).getUTCFullYear()}</text>`}
- $('#scene').innerHTML=`<path d="M0 218C180 150 330 172 480 202S760 134 930 178S1260 140 1440 202V600H0Z" fill="var(--h1)"/>${back.includes('var(--h1)')?back:''}<path d="M0 250C240 216 430 236 720 ${y}S1200 208 1440 246V600H0Z" fill="var(--h2)"/>${back.includes('var(--h1)')?'':back}${house(k)}${front}`;
+ $('#scene').innerHTML=`<path d="M0 218C180 150 330 172 480 202S760 134 930 178S1260 140 1440 202V600H0Z" fill="var(--h1)"/>${back.includes('var(--h1)')?back:''}<path d="M0 250C240 216 430 236 720 ${y}S1200 208 1440 246V600H0Z" fill="var(--h2)"/>${back.includes('var(--h1)')?'':back}<g id="home">${house(k)}${front}</g>`;
  greet();$('#knob').className='ph-fill '+SEASONS[k].icon;if(k==='xmas'&&!OFFER){const g=$('#gift');if(g)g.remove()}
  $('.c-hero').dataset.season=k;parts=[];day();}
 function greet(){const S=SEASONS[season],g=$('#greet'),line=OFFER?OFFER.text:S.line;g.hidden=!(S.greet||OFFER);if(g.hidden)return;
@@ -131,7 +131,7 @@ setInterval(()=>{if(auto&&seen&&!document.hidden){const r=$('#cTime');r.value=+r
 /* taps: lights go off and on, tags and balloons pop, the gift opens, the sky answers */
 {const hero=$('.c-hero'),spot=e=>{const r=cvs.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  const open=()=>{if(!OFFER)return;const r=$('#gift').getBoundingClientRect(),q=cvs.getBoundingClientRect();burst(r.left-q.left+r.width/2,r.top-q.top,true);if(window.DN.onGift)window.DN.onGift()};
- hero.addEventListener('click',e=>{if(e.target.closest('a,button,input,.phone'))return;if(e.target.closest('#gift'))return open();const l=e.target.closest('.lt-on');if(l){l.classList.toggle('off');const[x,y]=spot(e);if(!l.classList.contains('off'))burst(x,y);return}const[x,y]=spot(e);if(season==='ny')rocket(x,Math.min(y,FH*.5));else burst(x,y,true);if(season==='xmas')wind=x<FW/2?2.4:-2.4});
+ hero.addEventListener('click',e=>{if(e.target.closest('a,button,input,.phone,.c-side'))return;if(e.target.closest('#gift'))return open();const l=e.target.closest('.lt-on');if(l){l.classList.toggle('off');const[x,y]=spot(e);if(!l.classList.contains('off'))burst(x,y);return}const[x,y]=spot(e);if(season==='ny')rocket(x,Math.min(y,FH*.5));else burst(x,y,true);if(season==='xmas')wind=x<FW/2?2.4:-2.4});
  hero.addEventListener('keydown',e=>{if(e.target.id==='gift'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open()}});
  let px=null;hero.addEventListener('pointermove',e=>{if(px!==null)wind=Math.max(-3,Math.min(3,wind+(e.clientX-px)*.012));px=e.clientX},{passive:true});}
 

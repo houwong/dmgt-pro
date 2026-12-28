@@ -1,0 +1,40 @@
+/* The 2027 film card in the landing hero. Only shows when .c-hero has data-film (see film.js).
+   Sizes are the film's own pixels: --u is one pixel of the 1920x1080 (or 1080x1920 on phones) picture. */
+.c-side{display:contents}.film,.film-seg{display:none}
+[data-film] .c-main{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+[data-film] .c-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:14px;min-height:calc(min(520px,62vh) + 60px);pointer-events:auto}
+[data-film] .film-seg{display:grid;background:#fff}
+[data-film=film] .phone{display:none}[data-film=film] .film{display:block}
+.film{--u:calc(100cqw/1920);container-type:inline-size;position:relative;width:100%;aspect-ratio:16/9;border-radius:30px;overflow:hidden;background:#0c1c3f;color:#fff;isolation:isolate;user-select:none;-webkit-user-select:none}
+.film img,.film video,.fo{position:absolute;inset:0;width:100%;height:100%}.film img,.film video{object-fit:cover}
+.film video{opacity:0;cursor:pointer}.film:is([data-state=playing],[data-state=paused],[data-state=ended]) video{opacity:1}
+.film:not([data-state=idle],[data-state=loading]) .fo{display:none}
+.fo>*{position:absolute}.film p.fh{margin:0;max-width:none;white-space:nowrap;left:calc(110*var(--u));top:calc(120*var(--u));font-size:calc(150*var(--u));font-weight:800;letter-spacing:-.025em;line-height:.98}
+.fd{left:calc(1610*var(--u));top:calc(349*var(--u));width:calc(252*var(--u));height:calc(348*var(--u));overflow:hidden;color:var(--ink);font-size:calc(400*var(--u));font-weight:900;line-height:calc(380*var(--u));text-align:center}
+.fd span{display:block;height:calc(380*var(--u));translate:0 calc((-380*var(--p,0) - 12)*var(--u))}
+.ft{left:calc(110*var(--u));top:calc(480*var(--u));width:calc(700*var(--u));height:calc(170*var(--u));border-radius:99px;background:var(--pale);color:var(--mid);box-shadow:calc(10*var(--u)) calc(14*var(--u)) 0 rgba(7,16,40,.35);--k:calc(210*var(--u))}
+.ft b{position:absolute;inset:0;display:grid;place-items:center;padding-left:20%;font-size:max(calc(62*var(--u)),17px);font-weight:600;opacity:calc(1 - var(--p,0)*3)}
+.ff{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--orange);width:calc(var(--k) + (100% - var(--k))*var(--p,0));opacity:calc(var(--p,0)*40)}
+.fk{position:absolute;top:50%;left:calc((100% - var(--k))*var(--p,0));width:var(--k);height:var(--k);translate:0 -50%;border-radius:50%;border:calc(14*var(--u)) solid var(--ink);rotate:calc(var(--p,0)*200deg);
+ background:radial-gradient(circle at 32% 36%,#c9d6ea 0 10%,transparent 10.6%),radial-gradient(circle at 65% 28%,#c9d6ea 0 6%,transparent 6.6%),radial-gradient(circle at 62% 65%,#c9d6ea 0 13%,transparent 13.6%),#f2f6fc}
+.film[data-state=idle]:not(.held) .fk{animation:fk 2.6s ease-in-out infinite}@keyframes fk{0%,55%,100%{margin-left:0}70%{margin-left:7%}82%{margin-left:1%}90%{margin-left:3%}}
+.film.back .ft *,.film.back .fd span{transition:left .34s cubic-bezier(.5,0,.8,.5),width .34s cubic-bezier(.5,0,.8,.5),translate .34s cubic-bezier(.5,0,.8,.5)}
+.film[data-state=loading] .fk{background:#ffd34f}
+.ft input{position:absolute;inset:-14px 0;width:100%;height:calc(100% + 28px);margin:0;opacity:0;cursor:grab;touch-action:pan-y}.ft:has(input:focus-visible){outline:3px solid #fff;outline-offset:6px}
+.fbar{position:absolute;z-index:2;right:14px;bottom:14px;display:flex;gap:8px}.fbar button{height:44px;min-width:44px;border:0;border-radius:99px;background:#fff;color:var(--ink);display:grid;grid-auto-flow:column;place-items:center;gap:8px;padding:0 12px;font-weight:600;font-size:16px}.fbar button:hover{background:var(--pale)}.fbar i{font-size:20px}
+.film[data-state=playing] .fbar{opacity:0;transition:opacity .2s}.film[data-state=playing]:is(:hover,:focus-within,.show) .fbar{opacity:1}
+.fplay{display:none!important}.film:is([data-state=idle],[data-state=loading]) .fbar button:not(.fplay){display:none}.film[data-state=idle] .fplay{display:grid!important}
+.fgo{display:none;position:absolute;z-index:1;left:5.7%;top:46%;width:39.2%;height:18%;border-radius:99px}.film[data-state=ended] .fgo{display:block}
+/* the house with the year on the roof moves out from behind the card */
+@media(min-width:1181px){[data-film] #scene{left:-240px;width:calc(100% + 240px);overflow:visible}[data-film] .orb{margin-left:-8vw}}
+@media(min-width:861px) and (max-width:1180px){[data-film] #home{display:none}}
+@media(max-width:860px){
+ [data-film]{--xh:73px}[data-film=film]{--xh:303px}
+ [data-film] #scene{bottom:calc(336px + var(--xh))}[data-film].c-hero::after{height:calc(340px + var(--xh))}
+ [data-film] .c-side{order:3;position:relative;z-index:2;margin:22px 16px 0;min-height:0;align-items:stretch}[data-film] .c-main .phone{margin:0}
+ .film{--u:calc(100cqw/1080);width:auto;height:573px;aspect-ratio:9/16;align-self:center;max-width:100%}
+ .film p.fh{font-size:calc(150*var(--u));left:calc(80*var(--u));top:calc(250*var(--u))}.fd{left:calc(774*var(--u));top:calc(684*var(--u))}.ft{left:calc(90*var(--u));top:calc(1370*var(--u));width:calc(900*var(--u))}
+ .fgo{left:7.4%;top:61.5%;width:85.5%;height:11%}.film[data-state=idle] .fbar{right:0;left:0;justify-content:center}
+}
+/* at the end the buttons move up, so the risk line in the film stays readable */
+@media(min-width:861px){.film[data-state=ended] .fbar{bottom:auto;top:14px}}

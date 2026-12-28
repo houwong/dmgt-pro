@@ -109,6 +109,7 @@
  .set li{grid-template-columns:88px 1fr;gap:34px}.set li::before{left:98px}.set li:not(:last-child)::after{left:104px}.set li>span{font-size:17px}.set,.faq{gap:22px;padding-bottom:64px}.final{padding-top:80px}
 }
 </style>
+<link rel="stylesheet" href="film.css">
 </head>
 <body>
 <section class="c-hero" id="top">
@@ -123,11 +124,22 @@
   <div class="c-main">
     <div>
       <h1>You sleep. The trade doesn't.</h1>
-      <p>Slide through one day and watch GT ProDash look after a gold trade in MetaTrader 5 while you are away from the screen.</p>
+      <p id="heroSub">Slide through one day and watch GT ProDash look after a gold trade in MetaTrader 5 while you are away from the screen.</p>
       <div class="c-cta"><a class="btn" href="order" data-order><span data-buytxt>Choose a plan</span></a><a class="btn white" href="order?type=trial" data-trial><span data-trialtxt>Try BASE free for 14 days</span></a></div>
       <div class="c-now"><b id="cClock">17:00</b><span id="cSess">London is open</span></div>
     </div>
+    <div class="c-side">
+      <div class="seg film-seg" role="group" aria-label="What to show"><button type="button" data-view="film" aria-pressed="true">2027 film</button><button type="button" data-view="day" aria-pressed="false">One day</button></div>
+      <div class="film" data-state="idle">
+        <picture><source media="(max-width:860px)" srcset="img/film-2027-tall.webp"><img src="img/film-2027-wide.webp" alt="" loading="lazy" draggable="false"></picture>
+        <video playsinline preload="none" aria-label="GT ProDash film for 2027, 23 seconds, music and on-screen words only"></video>
+        <div class="fo"><p class="fh">Slide to<br>start 2027</p><div class="fd" aria-hidden="true"><span>6</span><span>7</span></div>
+          <div class="ft"><i class="ff"></i><b aria-hidden="true">slide</b><i class="fk"></i><input type="range" min="0" max="100" value="0" step="1" aria-label="Slide to the end to start the 2027 film"></div></div>
+        <a class="fgo" href="order?type=trial" data-trial aria-label="Try BASE free for 14 days"></a>
+        <div class="fbar"><button type="button" class="fplay"><i class="ph-fill ph-play"></i>Just play it</button><button type="button" class="fpause"></button><button type="button" class="fsound"></button><button type="button" class="ffull" aria-label="Full screen"><i class="ph-bold ph-corners-out"></i></button></div>
+      </div>
     <div class="phone"><svg id="cap" aria-hidden="true"></svg><div class="ph-top"><span>Gold, 0.10 lot</span><b id="cPl">+$0</b></div><svg id="cSvg" role="img" aria-label="Price and stop through the day"></svg><div class="msgs" id="cMsgs"></div></div>
+    </div>
   </div>
   <div class="c-track"><div class="sess" id="cBars" aria-hidden="true"></div>
     <div class="tr"><input type="range" id="cTime" min="8" max="29" step="0.05" value="17" aria-label="Time of day, Malaysia time"><i id="knob"></i></div>
@@ -241,6 +253,7 @@
   <div><a href="order">Order</a><a href="order?type=renew">Renew</a><a href="order?type=trial" data-trial>Free trial</a><a href="account">My licence</a><a href="account#feedback">Feedback</a></div><p class="copy">© <span id="copyYear">2026</span> GT ProDash. All rights reserved.</p><script>if(new Date().getFullYear()>2026)document.getElementById("copyYear").textContent="2026-"+new Date().getFullYear()</script></footer>
 <div class="toast" id="toast" role="status"><i class="ph-fill ph-check-circle"></i><span id="toastTxt"></span></div>
 <script src="season.js"></script>
+<script src="film.js"></script>
 <script>
   var API = "https://knzonoqeccgkrumpjfrc.supabase.co/functions/v1/dmgt-order";
   var $ = function (id) { return document.getElementById(id); };
@@ -276,6 +289,14 @@
 
 
   // ---------- prices + offer (all numbers and dates come from the live settings) ----------
+  // the sale price of this month ends with the month and the next one is higher: {month, last, day, text}
+  function nextUp() {
+    var end = Date.parse(CFG.sale_ends_at || ""), n = CFG.next_prices; if (!end || end < Date.now() || !n) return null;
+    var up = ["BASE", "PRO"].filter(function (e) { return n[e] && sale(e, dur) && n[e][dur] > sale(e, dur); }); if (!up.length) return null;
+    var f = function (t, o) { o.timeZone = "Asia/Kuala_Lumpur"; return new Date(t).toLocaleDateString("en-GB", o); };
+    return { month: f(end - 1000, { month: "long" }), last: f(end - 1000, { day: "numeric", month: "long" }), day: f(end, { day: "numeric", month: "long" }),
+      text: up.map(function (e) { return e + " goes up to $" + num(n[e][dur]); }).join(" and ") };
+  }
   function saleOn() { return ["BASE", "PRO"].some(function (e) { return ["1 Month", "Lifetime"].some(function (d) { return !!sale(e, d); }); }); }
   function setText(sel, t) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = t; }); }
   function render() {
@@ -292,13 +313,14 @@
       $("faqPromo").textContent = "It takes " + pct() + (CFG.promo.base === "list" ? " the normal price" : "") + " of every plan: BASE and PRO, 1 Month and Lifetime, new licences and renewals. It stops working on " + endDate() + " at 23:59 Malaysia time.";
       $("finalText").textContent = pct() + " every plan with " + CFG.promo.code + " until " + endDate() + ". Your key arrives by email in about a minute.";
     } else {
-      $("priceTitle").textContent = "Pay by the month, or once for life";
-      $("priceIntro").textContent = "Every plan is one key for one computer or VPS, with free updates.";
+      var up = sl && nextUp();
+      $("priceTitle").textContent = up ? up.month + " prices, until " + up.last : "Pay by the month, or once for life";
+      $("priceIntro").textContent = "Every plan is one key for one computer or VPS, with free updates." + (up ? " On " + up.day + ", " + up.text + "." : "");
       $("finalText").textContent = "Your key arrives by email in about a minute.";
     }
     var best0 = 0; ["BASE", "PRO"].forEach(function (e) { ["1 Month", "Lifetime"].forEach(function (d) { var s = sale(e, d); if (s) best0 = Math.max(best0, Math.round((1 - s / list(e, d)) * 100)); }); });
     DN.offer(on ? { label: CFG.promo.label || "Offer", text: pct() + " with " + CFG.promo.code + ", ends in" }
-           : sl ? { label: CFG.sale_label || "Sale", text: "Up to " + best0 + "% off every plan" } : null);
+           : sl ? { label: nextUp() ? nextUp().month + " prices" : CFG.sale_label || "Sale", text: "Up to " + best0 + "% off every plan" } : null);
     if (!on) $("greetClock").textContent = "";
     setText("[data-buytxt]", on ? "Get " + pct() : "Choose a plan");
     ["BASE", "PRO"].forEach(function (e) {
@@ -352,7 +374,7 @@
       .then(function (r) { return r.json(); }).then(function (c) {
         if (!c || !c.ok) return;
         if (c.prices && c.prices.BASE && c.prices.PRO) CFG.prices = c.prices;
-        CFG.sale_prices = c.sale_prices || null; CFG.sale_label = c.sale_label || null; CFG.promo = c.promo || null; CFG.trial_days = c.trial_days || 0; CFG.paypal = !!c.paypal;
+        CFG.sale_prices = c.sale_prices || null; CFG.sale_label = c.sale_label || null; CFG.sale_ends_at = c.sale_ends_at || null; CFG.next_prices = c.next_prices || null; CFG.promo = c.promo || null; CFG.trial_days = c.trial_days || 0; CFG.paypal = !!c.paypal;
         render();
       }).catch(function () {});
   }
