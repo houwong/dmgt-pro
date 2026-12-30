@@ -220,14 +220,14 @@ body{background:#ff9e7a;color:var(--ink);transition:color .4s;min-height:100vh}b
   function usdShort(c) { return "$" + (c % 100 ? (c / 100).toFixed(2) : String(c / 100)); }
   function listOf(e, d) { return CFG.prices[e] && CFG.prices[e][d]; }
   function nextOf(e, d) { return CFG.next_prices && CFG.next_prices[e] ? CFG.next_prices[e][d] : null; }
-  function endDay() { if (!CFG.sale_ends_at) return ""; try { return new Date(CFG.sale_ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" }); } catch (e) { return ""; } }
+  function endDay() { if (!CFG.sale_ends_at) return ""; try { return new Date(CFG.sale_ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) + ", " + new Date(CFG.sale_ends_at).toISOString().slice(11, 16) + " UTC"; } catch (e) { return ""; } }
   function nextText(e, d) { var day = endDay(); if (!day) return ""; var n = nextOf(e, d); return n ? usdShort(n) + " from " + day : "Normal price from " + day; }
   function saleOf(e, d) { var s = CFG.sale_prices && CFG.sale_prices[e] && CFG.sale_prices[e][d], l = listOf(e, d); return s && l && s < l ? s : null; }
   // Christmas-style promo code shown on the page (server decides; this only displays it)
   function promoOn() { return !!(CFG.promo && CFG.promo.code && Date.parse(CFG.promo.ends_at || "") > Date.now()); }
   function promoOf(e, d) { return promoOn() && CFG.promo.prices && CFG.promo.prices[e] ? CFG.promo.prices[e][d] : null; }
   function promoPct() { return CFG.promo && CFG.promo.kind !== "fixed" ? Math.round(CFG.promo.amount) + "% off" : "Discount"; }
-  function promoDay() { try { return new Date(CFG.promo.ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" }); } catch (e) { return ""; } }
+  function promoDay() { try { return new Date(CFG.promo.ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); } catch (e) { return ""; } }
   function promoApplied() { return promoOn() && state.code === CFG.promo.code && last && last.code_ok; }
 
   function renderPromo() {

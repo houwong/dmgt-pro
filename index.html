@@ -142,7 +142,7 @@
     </div>
   </div>
   <div class="c-track"><div class="sess" id="cBars" aria-hidden="true"></div>
-    <div class="tr"><input type="range" id="cTime" min="8" max="29" step="0.05" value="17" aria-label="Time of day, Malaysia time"><i id="knob"></i></div>
+    <div class="tr"><input type="range" id="cTime" min="8" max="29" step="0.05" value="17" aria-label="Time of day"><i id="knob"></i></div>
     <div class="hours" aria-hidden="true"><span>08:00</span><span>13:00</span><span>18:00</span><span>23:00</span><span>05:00</span></div></div>
   <div class="c-cta m"><a class="btn" href="order" data-order><span data-buytxt>Choose a plan</span></a><a class="btn white" href="order?type=trial" data-trial><span data-trialtxt>Try BASE free for 14 days</span></a></div>
 </section>
@@ -277,7 +277,8 @@
     var p = new URLSearchParams(extra || {}); if (code()) p.set("code", code());
     var s = p.toString(); return "order" + (s ? "?" + s : "");
   }
-  function endDate() { try { return new Date(CFG.promo.ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" }); } catch (e) { return "1 Jan"; } }
+  function endDate() { try { return new Date(CFG.promo.ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); } catch (e) { return "1 Jan"; } }
+  function utcTime(t) { return new Date(t).toISOString().slice(11, 16) + " UTC"; }
   function pct() { return CFG.promo && CFG.promo.kind !== "fixed" ? Math.round(CFG.promo.amount) + "% off" : "Discount"; }
 
   function toast(t) { $("toastTxt").textContent = t; $("toast").classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { $("toast").classList.remove("on"); }, 2600); }
@@ -293,8 +294,8 @@
   function nextUp() {
     var end = Date.parse(CFG.sale_ends_at || ""), n = CFG.next_prices; if (!end || end < Date.now() || !n) return null;
     var up = ["BASE", "PRO"].filter(function (e) { return n[e] && sale(e, dur) && n[e][dur] > sale(e, dur); }); if (!up.length) return null;
-    var f = function (t, o) { o.timeZone = "Asia/Kuala_Lumpur"; return new Date(t).toLocaleDateString("en-GB", o); };
-    return { month: f(end - 1000, { month: "long" }), last: f(end - 1000, { day: "numeric", month: "long" }), day: f(end, { day: "numeric", month: "long" }),
+    var f = function (t, o) { o.timeZone = "UTC"; return new Date(t).toLocaleDateString("en-GB", o); };
+    return { month: f(end - 1000, { month: "long" }), last: f(end - 1000, { day: "numeric", month: "long" }) + ", " + utcTime(end),
       text: up.map(function (e) { return e + " goes up to $" + num(n[e][dur]); }).join(" and ") };
   }
   function saleOn() { return ["BASE", "PRO"].some(function (e) { return ["1 Month", "Lifetime"].some(function (d) { return !!sale(e, d); }); }); }
@@ -309,13 +310,13 @@
       $("priceIntro").textContent = "The code is already filled in when you order from this page. It works on new licences and renewals.";
       $("codeWhat").textContent = pct() + (CFG.promo.base === "list" ? " the normal price" : "") + ". Tap to copy.";
       $("codeBtn").setAttribute("aria-label", "Copy code " + CFG.promo.code);
-      $("endsLbl").textContent = "Ends " + endDate() + ", 23:59 Malaysia time";
-      $("faqPromo").textContent = "It takes " + pct() + (CFG.promo.base === "list" ? " the normal price" : "") + " of every plan: BASE and PRO, 1 Month and Lifetime, new licences and renewals. It stops working on " + endDate() + " at 23:59 Malaysia time.";
+      $("endsLbl").textContent = "Ends " + endDate() + ", " + utcTime(CFG.promo.ends_at);
+      $("faqPromo").textContent = "It takes " + pct() + (CFG.promo.base === "list" ? " the normal price" : "") + " of every plan: BASE and PRO, 1 Month and Lifetime, new licences and renewals. It stops working on " + endDate() + " at " + utcTime(CFG.promo.ends_at) + ".";
       $("finalText").textContent = pct() + " every plan with " + CFG.promo.code + " until " + endDate() + ". Your key arrives by email in about a minute.";
     } else {
       var up = sl && nextUp();
       $("priceTitle").textContent = up ? up.month + " prices, until " + up.last : "Pay by the month, or once for life";
-      $("priceIntro").textContent = "Every plan is one key for one computer or VPS, with free updates." + (up ? " On " + up.day + ", " + up.text + "." : "");
+      $("priceIntro").textContent = "Every plan is one key for one computer or VPS, with free updates." + (up ? " From " + up.last + ", " + up.text + "." : "");
       $("finalText").textContent = "Your key arrives by email in about a minute.";
     }
     var best0 = 0; ["BASE", "PRO"].forEach(function (e) { ["1 Month", "Lifetime"].forEach(function (d) { var s = sale(e, d); if (s) best0 = Math.max(best0, Math.round((1 - s / list(e, d)) * 100)); }); });
@@ -544,7 +545,7 @@
   render();
   loadConfig();
 </script>
-<script>/* version 5.20 is released on 23 December 2026, 8:00 pm Malaysia time */
+<script>/* version 5.20 is released on 23 December 2026, 12:00 UTC */
 if (Date.now() >= 1798027200000) { document.querySelectorAll("[data-pre]").forEach(function (e) { e.remove(); }); document.querySelectorAll("[data-rel]").forEach(function (e) { e.hidden = false; }); document.getElementById("ex5").textContent = "GT_ProDash.ex5"; }</script>
 </body>
 </html>
