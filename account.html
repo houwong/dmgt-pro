@@ -391,7 +391,7 @@ select{appearance:none;background:#fff linear-gradient(45deg,transparent 50%,var
     if (!c || !c.ok || !c.promo || !(Date.parse(c.promo.ends_at) > Date.now())) return;
     promo = { code: c.promo.code, pct: c.promo.kind !== "fixed" ? Math.round(c.promo.amount) + "% off" : "discount" };
     $("xLabel").textContent = c.promo.label || "Christmas offer"; $("xCode").textContent = promo.code; $("xPct").textContent = promo.pct;
-    try { $("xEnd").textContent = new Date(c.promo.ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); } catch (e) {}
+    try { $("xEnd").textContent = new Date(c.promo.ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" }); } catch (e) {}
     if (data) renderLics();
   }).catch(function () {});
 

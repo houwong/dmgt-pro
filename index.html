@@ -277,8 +277,8 @@
     var p = new URLSearchParams(extra || {}); if (code()) p.set("code", code());
     var s = p.toString(); return "order" + (s ? "?" + s : "");
   }
-  function endDate() { try { return new Date(CFG.promo.ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); } catch (e) { return "1 Jan"; } }
-  function utcTime(t) { return new Date(t).toISOString().slice(11, 16) + " UTC"; }
+  function endDate() { try { return new Date(CFG.promo.ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" }); } catch (e) { return "1 Jan"; } }
+  function utcTime(t) { return new Date(new Date(t).getTime() + 288e5).toISOString().slice(11, 16) + " UTC+8"; }
   function pct() { return CFG.promo && CFG.promo.kind !== "fixed" ? Math.round(CFG.promo.amount) + "% off" : "Discount"; }
 
   function toast(t) { $("toastTxt").textContent = t; $("toast").classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { $("toast").classList.remove("on"); }, 2600); }
@@ -294,7 +294,7 @@
   function nextUp() {
     var end = Date.parse(CFG.sale_ends_at || ""), n = CFG.next_prices; if (!end || end < Date.now() || !n) return null;
     var up = ["BASE", "PRO"].filter(function (e) { return n[e] && sale(e, dur) && n[e][dur] > sale(e, dur); }); if (!up.length) return null;
-    var f = function (t, o) { o.timeZone = "UTC"; return new Date(t).toLocaleDateString("en-GB", o); };
+    var f = function (t, o) { o.timeZone = "Asia/Kuala_Lumpur"; return new Date(t).toLocaleDateString("en-GB", o); };
     return { month: f(end - 1000, { month: "long" }), last: f(end - 1000, { day: "numeric", month: "long" }) + ", " + utcTime(end - 1000), day: f(end, { day: "numeric", month: "long" }),
       text: up.map(function (e) { return e + " goes up to $" + num(n[e][dur]); }).join(" and ") };
   }
