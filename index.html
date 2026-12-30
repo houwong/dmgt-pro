@@ -295,7 +295,7 @@
     var end = Date.parse(CFG.sale_ends_at || ""), n = CFG.next_prices; if (!end || end < Date.now() || !n) return null;
     var up = ["BASE", "PRO"].filter(function (e) { return n[e] && sale(e, dur) && n[e][dur] > sale(e, dur); }); if (!up.length) return null;
     var f = function (t, o) { o.timeZone = "UTC"; return new Date(t).toLocaleDateString("en-GB", o); };
-    return { month: f(end - 1000, { month: "long" }), last: f(end - 1000, { day: "numeric", month: "long" }) + ", " + utcTime(end),
+    return { month: f(end - 1000, { month: "long" }), last: f(end - 1000, { day: "numeric", month: "long" }) + ", " + utcTime(end - 1000), day: f(end, { day: "numeric", month: "long" }),
       text: up.map(function (e) { return e + " goes up to $" + num(n[e][dur]); }).join(" and ") };
   }
   function saleOn() { return ["BASE", "PRO"].some(function (e) { return ["1 Month", "Lifetime"].some(function (d) { return !!sale(e, d); }); }); }
@@ -316,7 +316,7 @@
     } else {
       var up = sl && nextUp();
       $("priceTitle").textContent = up ? up.month + " prices, until " + up.last : "Pay by the month, or once for life";
-      $("priceIntro").textContent = "Every plan is one key for one computer or VPS, with free updates." + (up ? " From " + up.last + ", " + up.text + "." : "");
+      $("priceIntro").textContent = "Every plan is one key for one computer or VPS, with free updates." + (up ? " From " + up.day + ", " + up.text + "." : "");
       $("finalText").textContent = "Your key arrives by email in about a minute.";
     }
     var best0 = 0; ["BASE", "PRO"].forEach(function (e) { ["1 Month", "Lifetime"].forEach(function (d) { var s = sale(e, d); if (s) best0 = Math.max(best0, Math.round((1 - s / list(e, d)) * 100)); }); });
